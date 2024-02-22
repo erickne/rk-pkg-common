@@ -1,0 +1,76 @@
+import {
+  Chart,
+  ChartConstructPropsInterface,
+  ChartDirections,
+  ChartExportInterface,
+  ChartInterface,
+  ChartNumberFormat,
+  ChartTypes
+} from "../chart/chart";
+import {chartNumberFormat} from "../helpers/chart-number-format/chart-number-format";
+
+export interface MetricChartInterface {
+  comparisonValue?: number
+  value: number
+  color?: string
+}
+
+interface MetricChartConstructInterface extends ChartConstructPropsInterface {
+  ratioNumberFormat: ChartNumberFormat
+  direction: ChartDirections
+}
+
+export interface MetricChartExportInterface extends ChartExportInterface {
+  ratioNumberFormat: ChartNumberFormat
+  direction: ChartDirections
+  data: {
+    ratio?: number
+    ratioFormatted?: number | string
+    comparisonValue?: number
+    comparisonValueFormatted?: number | string
+    color?: string
+    value: number
+    valueFormatted: number | string
+  },
+}
+
+export class MetricChart extends Chart implements MetricChartInterface, ChartInterface<MetricChartExportInterface> {
+  public value: number
+  public ratio: number
+  public color?: string
+  public comparisonValue?: number
+  public ratioNumberFormat: ChartNumberFormat
+  public direction: ChartDirections
+
+
+  constructor(chartProps: MetricChartConstructInterface) {
+    super(chartProps);
+    this.ratioNumberFormat = chartProps.ratioNumberFormat
+    this.direction = chartProps.direction
+    this.type = ChartTypes.Metric
+  }
+
+  setValue({value, comparisonValue, color}: { value: number, comparisonValue?: number, color?: string }) {
+    this.value = value
+    this.comparisonValue = comparisonValue
+    this.color = color
+    this.ratio = comparisonValue ? value / comparisonValue : 0
+    return this
+  }
+
+  export(): MetricChartExportInterface {
+    return this.prepareExport<MetricChartExportInterface>({
+      direction: this.direction,
+      ratioNumberFormat: this.ratioNumberFormat,
+      data: {
+        color: this.color,
+        value: this.value,
+        comparisonValue: this.comparisonValue || null,
+        ratio: this.ratio,
+        ratioFormatted: chartNumberFormat({value: this.ratio, numberFormat: this.ratioNumberFormat}),
+        valueFormatted: this.formatValue(this.value),
+        comparisonValueFormatted: this.formatValue(this.comparisonValue),
+      },
+    })
+  }
+}
