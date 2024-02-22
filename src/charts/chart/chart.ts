@@ -1,11 +1,16 @@
-import {ChartRangeInterface} from "../helpers/chart-range-calculator/chart-range-calculator";
+import {chartNumberFormat, ChartRangeInterface} from "../helpers";
 import moment from "moment";
-import {chartNumberFormat} from "../helpers/chart-number-format/chart-number-format";
-import {ProgressChart} from "../progress-chart/progress-chart";
-import {MetricChart} from "../metric-chart/metric-chart";
-import {PieChart} from "../pie-chart/pie-chart";
-import {EvolutionChart} from "../evolution-chart/evolution-chart";
+import {ProgressChart, ProgressChartExportInterface} from "../progress-chart";
+import {MetricChart, MetricChartExportInterface} from "../metric-chart";
+import {PieChart, PieChartExportInterface} from "../pie-chart";
+import {EvolutionChart, EvolutionChartExportInterface} from "../evolution-chart";
 
+export type  ChartExportInterfaces =
+  ChartExportInterface
+  | ProgressChartExportInterface
+  | PieChartExportInterface
+  | MetricChartExportInterface
+  | EvolutionChartExportInterface
 export type  ChartClasses = ProgressChart | MetricChart | PieChart | EvolutionChart
 
 export enum ChartTypes {

@@ -1,6 +1,6 @@
 import moment from "moment";
 import {generateTimeUnitsBetweenDates} from "./generate-time-units";
-import {ChartGroupBy} from "../../chart/chart";
+import {ChartGroupBy} from "../../chart";
 
 describe('generateTimeUnitsBetweenDates', () => {
 

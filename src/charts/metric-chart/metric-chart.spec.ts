@@ -1,4 +1,4 @@
-import {ChartDirections, ChartTypes} from "../chart/chart";
+import {ChartDirections, ChartTypes} from "../chart";
 import {chartConstructPropsMock, chartNumberFormatMock} from "../chart/chart.mock";
 import {MetricChart} from "./metric-chart";
 

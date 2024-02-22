@@ -1,5 +1,5 @@
 import {PieChartExportInterface} from "./pie-chart";
-import {ChartTypes} from "../chart/chart";
+import {ChartTypes} from "../chart";
 import {chartExportMock} from "../chart/chart.mock";
 
 export const pieChartDTOMock = (data?: Partial<PieChartExportInterface>): PieChartExportInterface => {

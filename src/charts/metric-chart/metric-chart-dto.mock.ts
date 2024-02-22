@@ -1,5 +1,5 @@
 import {MetricChartExportInterface} from "./metric-chart";
-import {ChartDirections, ChartTypes} from "../chart/chart";
+import {ChartDirections, ChartTypes} from "../chart";
 import {chartExportMock, chartNumberFormatMock} from "../chart/chart.mock";
 
 export const metricChartDTOMock = (data?: Partial<MetricChartExportInterface>): MetricChartExportInterface => {

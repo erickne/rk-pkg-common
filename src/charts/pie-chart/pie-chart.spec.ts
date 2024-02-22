@@ -1,4 +1,4 @@
-import {ChartConstructPropsInterface, ChartTypes} from "../chart/chart";
+import {ChartConstructPropsInterface, ChartTypes} from "../chart";
 import {chartConstructPropsMock, chartNumberFormatMock} from "../chart/chart.mock";
 import {chartRangeCalculatorMock} from "../helpers/chart-range-calculator/chart-range-calculator.mock";
 import {PieChart} from "./pie-chart";

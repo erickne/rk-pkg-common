@@ -2,20 +2,17 @@ import {
   ChartClasses,
   ChartConstructPropsInterface,
   ChartExportInterface,
+  ChartExportInterfaces,
   ChartRangeExportInterface,
   ChartTypes
 } from "./chart";
-import {ChartRangeInterface, ChartRanges} from "../helpers/chart-range-calculator/chart-range-calculator";
-import {progressChartDTO} from "../progress-chart/progress-chart-dto";
-import {ProgressChartExportInterface} from "../progress-chart/progress-chart";
+import {ChartRangeInterface, ChartRanges} from "../helpers";
+import {progressChartDTO, ProgressChartExportInterface} from "../progress-chart";
 import {ChartException} from "./chart-exception";
 import moment from "moment";
-import {PieChartExportInterface} from "../pie-chart/pie-chart";
-import {pieChartDTO} from "../pie-chart/pie-chart-dto";
-import {MetricChartExportInterface} from "../metric-chart/metric-chart";
-import {metricChartDTO} from "../metric-chart/metric-chart-dto";
-import {evolutionChartDTO} from "../evolution-chart/evolution-chart-dto";
-import {EvolutionChartExportInterface} from "../evolution-chart/evolution-chart";
+import {pieChartDTO, PieChartExportInterface} from "../pie-chart";
+import {metricChartDTO, MetricChartExportInterface} from "../metric-chart";
+import {evolutionChartDTO, EvolutionChartExportInterface} from "../evolution-chart";
 
 
 export const chartRangeDTO = (data: ChartRangeExportInterface): ChartRangeInterface => {
@@ -66,7 +63,7 @@ export const chartConstructPropsDTO = (data: ChartExportInterface): ChartConstru
   }
 }
 
-export const chartDTO = (data: ChartExportInterface): ChartClasses => {
+export const chartDTO = (data: ChartExportInterfaces): ChartClasses => {
 
   switch (data.type) {
     case ChartTypes.Progress:

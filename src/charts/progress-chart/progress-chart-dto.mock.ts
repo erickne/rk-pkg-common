@@ -1,5 +1,5 @@
 import {ProgressChartExportInterface} from "./progress-chart";
-import {ChartTypes} from "../chart/chart";
+import {ChartTypes} from "../chart";
 import {chartExportMock} from "../chart/chart.mock";
 
 export const progressChartDTOMock = (data?: Partial<ProgressChartExportInterface>): ProgressChartExportInterface => {

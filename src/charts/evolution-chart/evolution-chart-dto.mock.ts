@@ -1,7 +1,7 @@
 import {EvolutionChartExportInterface, EvolutionChartSerie, EvolutionChartSerieTypes} from "./evolution-chart";
-import {ChartDirections, ChartGroupBy, ChartTypes} from "../chart/chart";
+import {ChartDirections, ChartGroupBy, ChartTypes} from "../chart";
 import {chartExportMock} from "../chart/chart.mock";
-import {ChartRanges} from "../helpers/chart-range-calculator/chart-range-calculator";
+import {ChartRanges} from "../helpers";
 
 export const evolutionChartDTOMock = (data?: Partial<EvolutionChartExportInterface>): EvolutionChartExportInterface => {
 

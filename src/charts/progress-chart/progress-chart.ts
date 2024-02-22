@@ -1,9 +1,10 @@
-import {Chart, ChartConstructPropsInterface, ChartExportInterface, ChartInterface, ChartTypes} from "../chart/chart";
+import {Chart, ChartConstructPropsInterface, ChartExportInterface, ChartInterface, ChartTypes} from "../chart";
 
 export interface ProgressChartInterface {
   max: number
   min: number
   value: number
+  color?: string
 }
 
 export interface ProgressChartExportInterface extends ChartExportInterface {

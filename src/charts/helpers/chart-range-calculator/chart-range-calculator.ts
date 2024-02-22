@@ -1,5 +1,5 @@
 import moment, {Moment} from "moment";
-import {ChartException} from "../../chart/chart-exception";
+import {ChartException} from "../../chart";
 
 export enum ChartRanges {
   Range7 = 'Range7',

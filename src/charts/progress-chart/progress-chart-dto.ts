@@ -1,5 +1,5 @@
 import {ProgressChart, ProgressChartExportInterface} from "./progress-chart";
-import {chartConstructPropsDTO} from "../chart/chart-dto";
+import {chartConstructPropsDTO} from "../chart";
 
 
 export const progressChartDTO = (data: ProgressChartExportInterface): ProgressChart => {

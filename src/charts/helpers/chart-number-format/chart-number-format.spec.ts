@@ -1,4 +1,4 @@
-import {ChartNumberTypes} from "../../chart/chart";
+import {ChartNumberTypes} from "../../chart";
 import {chartNumberFormat} from "./chart-number-format";
 
 describe('chartNumberFormat', () => {

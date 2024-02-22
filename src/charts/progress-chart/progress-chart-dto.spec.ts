@@ -1,8 +1,8 @@
 import {ProgressChart} from "./progress-chart";
 import {progressChartDTO} from "./progress-chart-dto";
 import {progressChartDTOMock} from "./progress-chart-dto.mock";
-import {ChartNumberTypes, ChartTypes} from "../chart/chart";
-import {ChartRanges} from "../helpers/chart-range-calculator/chart-range-calculator";
+import {ChartNumberTypes, ChartTypes} from "../chart";
+import {ChartRanges} from "../helpers";
 import * as chartDTO from "../chart/chart-dto";
 
 

@@ -1,4 +1,4 @@
-import {chartConstructPropsDTO} from "../chart/chart-dto";
+import {chartConstructPropsDTO} from "../chart";
 import {PieChart, PieChartExportInterface} from "./pie-chart";
 
 

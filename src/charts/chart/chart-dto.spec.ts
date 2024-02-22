@@ -1,18 +1,18 @@
 import moment from "moment";
 import {ChartExportInterface, ChartNumberTypes, ChartRangeExportInterface, ChartTypes} from "./chart";
-import {ChartRanges} from "../helpers/chart-range-calculator/chart-range-calculator";
+import {ChartRanges} from "../helpers";
 import * as chartDTOSpy from "./chart-dto";
 import {chartConstructPropsDTO, chartDTO, chartRangeDTO} from "./chart-dto";
-import {ProgressChart, ProgressChartExportInterface} from "../progress-chart/progress-chart";
+import {ProgressChart, ProgressChartExportInterface} from "../progress-chart";
 import {ChartException} from "./chart-exception";
 import {chartExportMock,} from "./chart.mock";
 import {progressChartDTOMock} from "../progress-chart/progress-chart-dto.mock";
 import {pieChartDTOMock} from "../pie-chart/pie-chart-dto.mock";
-import {PieChart, PieChartExportInterface} from "../pie-chart/pie-chart";
+import {PieChart, PieChartExportInterface} from "../pie-chart";
 import {metricChartDTOMock} from "../metric-chart/metric-chart-dto.mock";
-import {MetricChart, MetricChartExportInterface} from "../metric-chart/metric-chart";
+import {MetricChart, MetricChartExportInterface} from "../metric-chart";
 import {evolutionChartDTOMock} from "../evolution-chart/evolution-chart-dto.mock";
-import {EvolutionChart, EvolutionChartExportInterface} from "../evolution-chart/evolution-chart";
+import {EvolutionChart, EvolutionChartExportInterface} from "../evolution-chart";
 
 describe('chartDTO', () => {
 

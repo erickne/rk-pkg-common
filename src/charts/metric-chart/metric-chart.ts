@@ -6,8 +6,8 @@ import {
   ChartInterface,
   ChartNumberFormat,
   ChartTypes
-} from "../chart/chart";
-import {chartNumberFormat} from "../helpers/chart-number-format/chart-number-format";
+} from "../chart";
+import {chartNumberFormat} from "../helpers";
 
 export interface MetricChartInterface {
   comparisonValue?: number

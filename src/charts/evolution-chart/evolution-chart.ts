@@ -2,13 +2,13 @@ import {
   Chart,
   ChartConstructPropsInterface,
   ChartDirections,
+  ChartException,
   ChartExportInterface,
   ChartGroupBy,
   ChartInterface,
   ChartTypes
-} from "../chart/chart";
-import {generateTimeUnitsBetweenDates, TimeUnitsBetweenDates} from "../helpers/generate-time-units/generate-time-units";
-import {ChartException} from "../chart/chart-exception";
+} from "../chart";
+import {generateTimeUnitsBetweenDates, TimeUnitsBetweenDates} from "../helpers";
 
 export interface EvolutionChartInterface {
   groupBy: ChartGroupBy

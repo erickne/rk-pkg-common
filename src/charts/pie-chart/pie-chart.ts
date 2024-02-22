@@ -1,4 +1,4 @@
-import {Chart, ChartConstructPropsInterface, ChartExportInterface, ChartInterface, ChartTypes} from "../chart/chart";
+import {Chart, ChartConstructPropsInterface, ChartExportInterface, ChartInterface, ChartTypes} from "../chart";
 
 export interface PieChartInterface {
   type: ChartTypes

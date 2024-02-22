@@ -1,4 +1,4 @@
-import {ChartTypes} from "../chart/chart";
+import {ChartTypes} from "../chart";
 import {chartConstructPropsMock} from "../chart/chart.mock";
 import {ProgressChart} from "./progress-chart";
 

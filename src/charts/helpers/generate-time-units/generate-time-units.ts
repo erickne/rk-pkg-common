@@ -1,6 +1,6 @@
 import {Moment} from "moment/moment";
 import moment from "moment";
-import {ChartGroupBy} from "../../chart/chart";
+import {ChartGroupBy} from "../../chart";
 
 export interface TimeUnitsBetweenDates {
   date: Moment,
