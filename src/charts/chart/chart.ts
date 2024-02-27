@@ -106,7 +106,7 @@ export class Chart {
   public showLegend: boolean = true
   public range: ChartRangeInterface
 
-  protected constructor(props: ChartConstructPropsInterface) {
+  constructor(props: ChartConstructPropsInterface) {
 
     for (const key in props) {
       if (this.hasOwnProperty(key) && typeof this[key] !== 'function') {
