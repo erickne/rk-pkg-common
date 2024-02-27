@@ -82,6 +82,8 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
 
   addSerie(serie: EvolutionChartAddSerie) {
 
+    if (!serie) return this
+
     if (!this.xAxisValues) {
       throw new ChartException('You must have xAxisValues before adding a serie')
     }
