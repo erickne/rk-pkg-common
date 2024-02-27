@@ -56,7 +56,7 @@ export interface EvolutionChartSerie {
   }[]
 }
 
-export class EvolutionChart extends Chart implements EvolutionChartInterface, ChartInterface<EvolutionChartExportInterface> {
+export class EvolutionChart extends Chart implements EvolutionChartInterface, ChartInterface {
   public series: EvolutionChartSerie[]
   public direction: ChartDirections
   public groupBy: ChartGroupBy

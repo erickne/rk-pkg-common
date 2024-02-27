@@ -34,7 +34,7 @@ export interface MetricChartExportInterface extends ChartExportInterface {
   },
 }
 
-export class MetricChart extends Chart implements MetricChartInterface, ChartInterface<MetricChartExportInterface> {
+export class MetricChart extends Chart implements MetricChartInterface, ChartInterface {
   public value: number
   public ratio: number
   public color?: string

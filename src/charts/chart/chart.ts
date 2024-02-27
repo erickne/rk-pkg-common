@@ -89,13 +89,13 @@ export interface ChartMessage {
   type: ChartMessageTypes
 }
 
-export interface ChartInterface<P> {
+export interface ChartInterface {
   type: ChartTypes
   numberFormat: ChartNumberFormat
-  export: () => P
+  export: () => any
 }
 
-export abstract class Chart {
+export class Chart {
   public type: ChartTypes
   public messages: ChartMessage[] = []
   public numberFormat: ChartNumberFormat

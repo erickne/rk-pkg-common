@@ -25,7 +25,7 @@ interface PieChartAddSerieInterface {
   key?: string
 }
 
-export class PieChart extends Chart implements PieChartInterface, ChartInterface<PieChartExportInterface> {
+export class PieChart extends Chart implements PieChartInterface, ChartInterface {
   public series: PieChartSerieInterface[]
   public totalValue: number = 0
 

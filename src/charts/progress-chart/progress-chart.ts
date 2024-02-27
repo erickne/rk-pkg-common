@@ -16,7 +16,7 @@ export interface ProgressChartExportInterface extends ChartExportInterface {
   },
 }
 
-export class ProgressChart extends Chart implements ProgressChartInterface, ChartInterface<ProgressChartExportInterface> {
+export class ProgressChart extends Chart implements ProgressChartInterface, ChartInterface {
   public value: number
   public max: number
   public min: number
