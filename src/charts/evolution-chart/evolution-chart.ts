@@ -98,7 +98,7 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
           throw new ChartException(`Serie label '${serieValue.xLabel}' not found in xAxisValues`)
         }
         return {
-          value: serieValue.value,
+          value: +serieValue.value,
           xLabel: serieValue.xLabel,
           valueFormatted: this.formatValue(serieValue.value),
         }
