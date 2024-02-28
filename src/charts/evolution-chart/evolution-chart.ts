@@ -71,7 +71,7 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
       end: this.range.actualDateEnd,
       start: this.range.actualDateStart,
       groupBy: chartProps.groupBy,
-      // format: chartProps?.xAxisFormat
+      format: chartProps?.xAxisFormat
     }))
   }
 
