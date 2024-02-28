@@ -94,26 +94,26 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
     case ChartRanges.RangeP3M:
       return {
         key: range,
-        actualDateStart: moment().subtract(3, 'months').startOf('month').startOf('day'),
+        actualDateStart: moment().subtract(2, 'months').startOf('month').startOf('day'),
         actualDateEnd: moment().endOf('month').endOf('day'),
-        compareDateStart: moment().subtract(7, 'month').startOf('month').startOf('day'),
-        compareDateEnd: moment().subtract(4, 'month').endOf('month').endOf('day'),
+        compareDateStart: moment().subtract(5, 'month').startOf('month').startOf('day'),
+        compareDateEnd: moment().subtract(3, 'month').endOf('month').endOf('day'),
       }
     case ChartRanges.RangeP6M:
       return {
         key: range,
-        actualDateStart: moment().subtract(6, 'months').startOf('month').startOf('day'),
+        actualDateStart: moment().subtract(5, 'months').startOf('month').startOf('day'),
         actualDateEnd: moment().endOf('month').endOf('day'),
-        compareDateStart: moment().subtract(13, 'month').startOf('month').startOf('day'),
-        compareDateEnd: moment().subtract(7, 'month').endOf('month').endOf('day'),
+        compareDateStart: moment().subtract(11, 'month').startOf('month').startOf('day'),
+        compareDateEnd: moment().subtract(6, 'month').endOf('month').endOf('day'),
       }
     case ChartRanges.RangeP12M:
       return {
         key: range,
-        actualDateStart: moment().subtract(12, 'months').startOf('month').startOf('day'),
+        actualDateStart: moment().subtract(11, 'months').startOf('month').startOf('day'),
         actualDateEnd: moment().endOf('month').endOf('day'),
-        compareDateStart: moment().subtract(25, 'month').startOf('month').startOf('day'),
-        compareDateEnd: moment().subtract(13, 'month').endOf('month').endOf('day'),
+        compareDateStart: moment().subtract(23, 'month').startOf('month').startOf('day'),
+        compareDateEnd: moment().subtract(12, 'month').endOf('month').endOf('day'),
       }
     case ChartRanges.RangeTODAY:
       return {
