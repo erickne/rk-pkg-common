@@ -14,7 +14,7 @@
     "db:seed": "npx prisma db seed",
     "test:ci": "npm test -- -c jest-ci-local-config.js --coverage",
     "test:ci:jenkins": "npm test -- -c jest-ci-config.js --coverage",
-    "rk-publish": " npm version patch && yarn build && npm publish"
+    "rk-publish": "npm version patch ; yarn build ; npm publish"
   },
   "keywords": [],
   "author": "",
