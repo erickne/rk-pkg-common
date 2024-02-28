@@ -8,7 +8,7 @@ export interface TimeUnitsBetweenDates {
 }
 
 export const generateTimeUnitsBetweenDates = ({
-                                                start, end, groupBy, format
+                                                start: startInput, end: endInput, groupBy, format
                                               }: {
   start: Moment,
   end: Moment,
@@ -16,6 +16,11 @@ export const generateTimeUnitsBetweenDates = ({
   format?: string
 }): TimeUnitsBetweenDates[] => {
   const result: TimeUnitsBetweenDates[] = [];
+
+  // Duplicate variable because it was modifying the original
+  let start = moment(startInput)
+  let end = moment(endInput)
+
   if (start > end) {
     throw new Error('Start date cannot be after end date')
   }

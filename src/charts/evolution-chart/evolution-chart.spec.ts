@@ -1,6 +1,6 @@
 import {ChartDirections, ChartException, ChartGroupBy, ChartNumberTypes} from "../chart";
 import {chartConstructPropsMock, chartNumberFormatMock} from "../chart/chart.mock";
-import {ChartRanges, TimeUnitsBetweenDates} from "../helpers";
+import {chartRangeCalculator, ChartRanges, TimeUnitsBetweenDates} from "../helpers";
 import {EvolutionChart, EvolutionChartAddSerie, EvolutionChartSerieTypes} from "./evolution-chart";
 import moment from "moment";
 
@@ -21,6 +21,19 @@ const makeSut = () => {
 
 describe('EvolutionChart', () => {
 
+  test('should create a chart with correct range', () => {
+
+    const e = new EvolutionChart({
+      ...chartConstructPropsMock(),
+      direction: ChartDirections.Up,
+      groupBy: ChartGroupBy.Month,
+      numberFormat: chartNumberFormatMock(),
+      range: chartRangeCalculator(ChartRanges.RangeP3M)
+    })
+
+    expect(e.range.actualDateStart.toISOString()).toBe(moment().subtract(2, 'month').startOf('month').toISOString())
+
+  })
   test('should create an instance of EvolutionChart with valid props', () => {
 
     const sut = makeSut()
