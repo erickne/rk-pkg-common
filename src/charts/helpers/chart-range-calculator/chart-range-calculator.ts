@@ -16,6 +16,7 @@ export enum ChartRanges {
   RangeMTD = 'RangeMTD', // First day of month to actual date
   RangeYTD = 'RangeYTD', // First day of year to actual date
   RangeCustom = 'RangeCustom',
+  RangeFULL = 'RangeFULL',
 }
 
 interface ChartCustomRangeInterface {
@@ -138,6 +139,14 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         actualDateEnd: moment().endOf('day'),
         compareDateStart: moment().subtract(1, 'year').startOf('year').startOf('day'),
         compareDateEnd: moment().subtract(1, 'year').endOf('day'),
+      }
+    case ChartRanges.RangeFULL:
+      return {
+        key: range,
+        actualDateEnd: moment().add(100, 'years'),
+        actualDateStart: moment().subtract(100, 'years'),
+        compareDateStart: null,
+        compareDateEnd: null,
       }
     case ChartRanges.RangeCustom:
       if (!customRange) {

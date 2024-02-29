@@ -39,6 +39,14 @@ describe('chartRangeCalculator', () => {
     });
   });
 
+  test('should return the expected object when given ChartRanges.RangeFull', () => {
+
+    const result = chartRangeCalculator(ChartRanges.RangeFULL);
+
+    expect(result.key).toEqual(ChartRanges.RangeFULL);
+    expect(result.actualDateEnd.diff(result.actualDateStart, 'years')).toBeGreaterThanOrEqual(198);
+  });
+
 
   test('should throw call ChartRanges.RangeCustom with correct params', () => {
 
