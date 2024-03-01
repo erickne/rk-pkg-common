@@ -46,7 +46,6 @@ pipeline {
         script {
           try {
             echo 'Unit Testing'
-            sh 'yarn db'
             sh 'yarn test:ci:jenkins'
             rkPublishTestNodeAPI()
           } catch (err) {
