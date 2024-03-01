@@ -11,10 +11,9 @@ pipeline {
     SENTRY_RELEASE = "1.0.$BUILD_ID"
     SLACK_CHANNEL = '#_jenkins'
     CLICKUP_PROJECT_ID = '31586744'
-    SONAR_PROJECT_ID='rk-package_rk-node_AYuz5TJ9c0fmoqcjQOGv'
+    SONAR_PROJECT_ID='rk-package_rk-common_AY36nNedzKRWXtDx98LU'
     SONAR_TOKEN=credentials('SONAR_TOKEN')
     NPM_TOKEN=credentials('NPM_TOKEN')
-    DB_URL='mysql://db_rk_node_test:1h2e8Ww6s@topaz.rockapps.com.br:3306/db_rk_node_test'
   }
   post {
     failure { rkJobFailure() }
