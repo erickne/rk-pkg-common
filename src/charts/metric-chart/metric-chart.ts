@@ -54,7 +54,7 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
     this.value = value
     this.comparisonValue = comparisonValue
     this.color = color
-    this.ratio = comparisonValue ? value / comparisonValue : 0
+    this.ratio = comparisonValue ? ((value / comparisonValue) - 1) : null
     return this
   }
 
