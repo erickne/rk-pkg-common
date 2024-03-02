@@ -72,7 +72,7 @@ const GROUP_BY_YMD: FieldInterface = {
   ]
 }
 
-export const rangeInputFilters: RangeFilterInterface[] = [
+export const chartRangeFilters: RangeFilterInterface[] = [
   {
     value: ChartRanges.Range7,
     name: 'Range7',
