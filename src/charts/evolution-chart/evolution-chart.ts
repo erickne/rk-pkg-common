@@ -100,7 +100,7 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
       const value = serie.values.find(serieValue => serieValue.xLabel === xAxisValue.label)
 
       return {
-        value: value?.value || 0,
+        value: (+value?.value) || 0,
         xLabel: xAxisValue.label,
         valueFormatted: this.formatValue(value?.value || 0),
       }
