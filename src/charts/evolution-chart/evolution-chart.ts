@@ -112,17 +112,6 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
       color: serie.color,
       type: serie.type,
       values
-      //   : serie?.values?.map(serieValue => {
-      //   // Search in xAxisValues if all values exists
-      //   if (!this.xAxisValues.find(item => item.label === serieValue.xLabel)) {
-      //     throw new ChartException(`Serie label '${serieValue.xLabel}' not found in xAxisValues`)
-      //   }
-      //   return {
-      //     value: +serieValue.value,
-      //     xLabel: serieValue.xLabel,
-      //     valueFormatted: this.formatValue(serieValue.value),
-      //   }
-      // })
     }
 
     if (this.series?.length) {
