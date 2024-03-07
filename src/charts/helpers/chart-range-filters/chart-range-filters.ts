@@ -75,77 +75,77 @@ const GROUP_BY_YMD: FieldInterface = {
 export const chartRangeFilters: RangeFilterInterface[] = [
   {
     value: ChartRanges.Range7,
-    name: 'Range7',
-    fields: [FIELD_DATE_START, FIELD_DATE_END]
+    name: 'Últimos 7 dias',
+    fields: []
   },
   {
     value: ChartRanges.Range15,
-    name: 'Range15',
-    fields: [FIELD_DATE_START, FIELD_DATE_END]
+    name: 'Últimos 15 dias',
+    fields: []
   },
   {
     value: ChartRanges.Range30,
-    name: 'Range30',
-    fields: [FIELD_DATE_START, FIELD_DATE_END]
+    name: 'Últimos 30 dias',
+    fields: []
   },
   {
     value: ChartRanges.Range60,
-    name: 'Range60',
-    fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
+    name: 'Últimos 60 dias',
+    fields: [GROUP_BY_YMD]
   },
   {
     value: ChartRanges.Range180,
-    name: 'Range180',
-    fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
+    name: 'Últimos 180 dias',
+    fields: [GROUP_BY_YMD]
   },
   {
     value: ChartRanges.RangeP1M,
-    name: 'RangeP1M',
-    fields: [FIELD_DATE_START, FIELD_DATE_END]
+    name: 'Mês Atual',
+    fields: []
   },
   {
     value: ChartRanges.RangeP3M,
-    name: 'RangeP3M',
-    fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
+    name: 'Últimos 3 meses',
+    fields: [GROUP_BY_YMD]
   },
   {
     value: ChartRanges.RangeP6M,
-    name: 'RangeP6M',
-    fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
+    name: 'Últimos 6 meses',
+    fields: [GROUP_BY_YMD]
   },
   {
     value: ChartRanges.RangeP12M,
-    name: 'RangeP12M',
-    fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
+    name: 'Últimos 12 meses',
+    fields: [GROUP_BY_YMD]
   },
   {
     value: ChartRanges.Range365,
-    name: 'Range365',
-    fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
+    name: 'Últimos 365 dias',
+    fields: [GROUP_BY_YMD]
   },
   {
     value: ChartRanges.RangeTODAY,
-    name: 'RangeTODAY',
-    fields: [FIELD_DATE_START, FIELD_DATE_END]
+    name: 'Hoje',
+    fields: []
   },
   {
     value: ChartRanges.RangeMTD,
-    name: 'RangeMTD',
-    fields: [FIELD_DATE_START, FIELD_DATE_END]
+    name: 'Mês até a data (MTD)',
+    fields: []
   },
   {
     value: ChartRanges.RangeYTD,
-    name: 'RangeYTD',
-    fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
+    name: 'Ano até a data (YTD)',
+    fields: [GROUP_BY_YMD]
   },
   {
     value: ChartRanges.RangeCustom,
-    name: 'RangeCustom',
+    name: 'Período customizado',
     fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
   },
   {
     value: ChartRanges.RangeFULL,
-    name: 'RangeFULL',
-    fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
+    name: 'Todo o período',
+    fields: [GROUP_BY_YM]
   },
 ]
