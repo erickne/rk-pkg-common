@@ -40,7 +40,9 @@ describe('generateTimeUnitsBetweenDates', () => {
     expect(result.length).toBe(5);
 
     expect(result[0].date.format('YYYY')).toBe('2022');
+    expect(result[0].label).toBe('2022');
     expect(result[4].date.format('YYYY')).toBe('2026');
+    expect(result[4].label).toBe('2026');
     expect(result[4].date.format('YYYY-MM-DD')).toBe('2026-01-01'); // return to first day of year
   });
 

@@ -8,7 +8,7 @@ export interface TimeUnitsBetweenDates {
 }
 
 export const generateTimeUnitsBetweenDates = ({
-                                                start: startInput, end: endInput, groupBy, format
+                                                start, end, groupBy, format
                                               }: {
   start: Moment,
   end: Moment,
@@ -17,53 +17,54 @@ export const generateTimeUnitsBetweenDates = ({
 }): TimeUnitsBetweenDates[] => {
   const result: TimeUnitsBetweenDates[] = [];
 
-  // Duplicate variable because it was modifying the original
-  let start = moment.utc(startInput)
-  let end = moment.utc(endInput)
 
   if (start > end) {
     throw new Error('Start date cannot be after end date')
   }
 
   if (groupBy === ChartGroupBy.Year) {
-    while (start <= end) {
-      const newDate = moment(start).startOf('year').startOf('month').startOf('day')
+
+    start.startOf('year')
+    const diff = end.diff(start, 'year')
+
+    for (let i = 0; i <= diff; i++) {
+
       result.push({
-        date: newDate,
-        label: newDate.format(format || 'YYYY')
+        date: moment.utc(start).startOf('year'),
+        label: start.format(format || 'YYYY')
       });
       start = start.add(1, 'year');
     }
-    // It's necessary to add the last year
-    const newDate = moment(start).startOf('year').startOf('month').startOf('day')
-    result.push({
-      date: newDate,
-      label: newDate.format(format || 'YYYY')
-    });
+
   } else if (groupBy === ChartGroupBy.Month) {
-    while (start <= end) {
-      const newDate = moment(start).startOf('month').startOf('day')
+
+    start.startOf('month')
+    const diff = end.diff(start, 'month')
+
+    for (let i = 0; i <= diff; i++) {
+
       result.push({
-        date: newDate,
-        label: newDate.format(format || 'YYYY-MM-DD')
+        date: moment.utc(start).startOf('month').startOf('day'),
+        label: start.format(format || 'YYYY-MM')
       });
       start = start.add(1, 'month');
     }
-    // It's necessary to add the last month
-    const newDate = moment(start).startOf('month').startOf('day')
-    result.push({
-      date: newDate,
-      label: newDate.format(format || 'YYYY-MM-DD')
-    });
+
   } else if (groupBy === ChartGroupBy.Day) {
-    while (start <= end) {
-      const newDate = moment(start).startOf('day')
+
+
+    start.startOf('day')
+    const diff = end.diff(start, 'day')
+
+    for (let i = 0; i <= diff; i++) {
+
       result.push({
-        date: newDate,
-        label: newDate.format(format || 'YYYY-MM-DD')
+        date: moment.utc(start).startOf('day'),
+        label: start.format(format || 'YYYY-MM')
       });
       start = start.add(1, 'day');
     }
+
   }
 
   return result;
