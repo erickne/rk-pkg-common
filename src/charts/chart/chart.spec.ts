@@ -1,4 +1,4 @@
-import {ChartConstructPropsInterface, ChartMessageTypes, ChartNumberTypes} from "./chart";
+import {ChartConstructPropsInterface, ChartGroupBy, ChartMessageTypes, ChartNumberTypes} from "./chart";
 import {ChartRanges} from "../helpers";
 import {ChartStub} from "./chart.stub";
 import moment from "moment";
@@ -23,7 +23,8 @@ describe('Chart', () => {
       range: {
         key: ChartRanges.Range365,
         actualDateStart: moment(),
-        actualDateEnd: moment().add(7, 'days')
+        actualDateEnd: moment().add(7, 'days'),
+        defaultGroupBy: ChartGroupBy.Day,
       }
     };
 
@@ -45,7 +46,8 @@ describe('Chart', () => {
       range: {
         key: ChartRanges.Range365,
         actualDateStart: moment(),
-        actualDateEnd: moment().add(7, 'days')
+        actualDateEnd: moment().add(7, 'days'),
+        defaultGroupBy: ChartGroupBy.Day,
       }
     };
     const {sut} = makeSut(props)

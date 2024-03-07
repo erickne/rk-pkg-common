@@ -14,6 +14,7 @@ const makeSut = () => {
       key: ChartRanges.RangeP12M,
       actualDateStart: moment.utc("2021-01-01"),
       actualDateEnd: moment.utc("2021-12-31"),
+      defaultGroupBy: ChartGroupBy.Month,
     }
   })
 
