@@ -3,6 +3,7 @@ import {
   ChartConstructPropsInterface,
   ChartExportInterface,
   ChartExportInterfaces,
+  ChartGroupBy,
   ChartRangeExportInterface,
   ChartTypes
 } from "./chart";
@@ -46,6 +47,7 @@ export const chartRangeDTO = (data: ChartRangeExportInterface): ChartRangeInterf
     actualDateEnd: moment(data.actualDateEnd),
     compareDateStart: data?.compareDateStart ? moment(data.compareDateStart) : null,
     compareDateEnd: data?.compareDateEnd ? moment(data.compareDateEnd) : null,
+    defaultGroupBy: ChartGroupBy.Month,
   }
 }
 

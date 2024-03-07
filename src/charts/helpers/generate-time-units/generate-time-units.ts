@@ -18,8 +18,8 @@ export const generateTimeUnitsBetweenDates = ({
   const result: TimeUnitsBetweenDates[] = [];
 
   // Duplicate variable because it was modifying the original
-  let start = moment(startInput)
-  let end = moment(endInput)
+  let start = moment.utc(startInput)
+  let end = moment.utc(endInput)
 
   if (start > end) {
     throw new Error('Start date cannot be after end date')
@@ -34,6 +34,12 @@ export const generateTimeUnitsBetweenDates = ({
       });
       start = start.add(1, 'year');
     }
+    // It's necessary to add the last year
+    const newDate = moment(start).startOf('year').startOf('month').startOf('day')
+    result.push({
+      date: newDate,
+      label: newDate.format(format || 'YYYY')
+    });
   } else if (groupBy === ChartGroupBy.Month) {
     while (start <= end) {
       const newDate = moment(start).startOf('month').startOf('day')
@@ -43,6 +49,12 @@ export const generateTimeUnitsBetweenDates = ({
       });
       start = start.add(1, 'month');
     }
+    // It's necessary to add the last month
+    const newDate = moment(start).startOf('month').startOf('day')
+    result.push({
+      date: newDate,
+      label: newDate.format(format || 'YYYY-MM-DD')
+    });
   } else if (groupBy === ChartGroupBy.Day) {
     while (start <= end) {
       const newDate = moment(start).startOf('day')

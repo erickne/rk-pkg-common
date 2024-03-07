@@ -111,4 +111,48 @@ describe('generateTimeUnitsBetweenDates', () => {
     expect(result[11].label).toBe('2024/02/01');
     expect(result[12].label).toBe('2024/03/01');
   });
+
+  test('should generate an array with the correct format group by month', () => {
+
+    const start = moment('2023-09-09');
+    const end = moment('2024-03-08');
+    const unit = ChartGroupBy.Month
+    const format = 'YYYY/MM';
+
+    const result = generateTimeUnitsBetweenDates({start, end, groupBy: unit, format});
+
+    expect(result[0].label).toBe('2023/09');
+    expect(result[1].label).toBe('2023/10');
+    expect(result[2].label).toBe('2023/11');
+    expect(result[3].label).toBe('2023/12');
+    expect(result[4].label).toBe('2024/01');
+    expect(result[5].label).toBe('2024/02');
+    expect(result[6].label).toBe('2024/03');
+  });
+
+  test('should generate an array with the correct format group by day', () => {
+
+    const start = moment('2023-09-09');
+    const end = moment('2024-03-08');
+    const unit = ChartGroupBy.Day
+    const format = 'YYYY/MM/DD';
+
+    const result = generateTimeUnitsBetweenDates({start, end, groupBy: unit, format});
+
+    expect(result[0].label).toBe('2023/09/09');
+    expect(result[result.length - 1].label).toBe('2024/03/08');
+  });
+
+  test('should generate an array with the correct format group by year', () => {
+
+    const start = moment('2019-09-09');
+    const end = moment('2024-03-08');
+    const unit = ChartGroupBy.Year
+    const format = 'YYYY';
+
+    const result = generateTimeUnitsBetweenDates({start, end, groupBy: unit, format});
+
+    expect(result[0].label).toBe('2019');
+    expect(result[result.length - 1].label).toBe('2024');
+  });
 });
