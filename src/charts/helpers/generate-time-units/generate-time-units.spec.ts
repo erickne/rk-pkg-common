@@ -89,4 +89,26 @@ describe('generateTimeUnitsBetweenDates', () => {
     expect(result.length).toBe(366);
   });
 
+  test('should generate an array with the correct format for the label value when a format is provided', () => {
+    const start = moment('2023-03-08');
+    const end = moment('2024-03-08');
+    const unit = ChartGroupBy.Month
+    const format = 'YYYY/MM/DD';
+
+    const result = generateTimeUnitsBetweenDates({start, end, groupBy: unit, format});
+
+    expect(result[0].label).toBe('2023/03/01');
+    expect(result[1].label).toBe('2023/04/01');
+    expect(result[2].label).toBe('2023/05/01');
+    expect(result[3].label).toBe('2023/06/01');
+    expect(result[4].label).toBe('2023/07/01');
+    expect(result[5].label).toBe('2023/08/01');
+    expect(result[6].label).toBe('2023/09/01');
+    expect(result[7].label).toBe('2023/10/01');
+    expect(result[8].label).toBe('2023/11/01');
+    expect(result[9].label).toBe('2023/12/01');
+    expect(result[10].label).toBe('2024/01/01');
+    expect(result[11].label).toBe('2024/02/01');
+    expect(result[12].label).toBe('2024/03/01');
+  });
 });
