@@ -1,5 +1,4 @@
 import {ChartRanges} from "../chart-range-calculator/chart-range-calculator";
-import {ChartGroupBy} from "../../chart";
 
 interface FieldInterface {
   field: string
@@ -33,7 +32,7 @@ const GROUP_BY_Y: FieldInterface = {
   type: 'select',
   options: [
     {
-      value: ChartGroupBy.Year,
+      value: 'Year',
       name: 'Ano'
     }
   ]
@@ -44,11 +43,11 @@ const GROUP_BY_YM: FieldInterface = {
   type: 'select',
   options: [
     {
-      value: ChartGroupBy.Year,
+      value: 'Year',
       name: 'Ano'
     },
     {
-      value: ChartGroupBy.Month,
+      value: 'Month',
       name: 'Mês'
     }
   ]
@@ -59,15 +58,15 @@ const GROUP_BY_YMD: FieldInterface = {
   type: 'select',
   options: [
     {
-      value: ChartGroupBy.Year,
+      value: 'Year',
       name: 'Ano'
     },
     {
-      value: ChartGroupBy.Month,
+      value: 'Month',
       name: 'Mês'
     },
     {
-      value: ChartGroupBy.Day,
+      value: 'Day',
       name: 'Dia'
     }
   ]
