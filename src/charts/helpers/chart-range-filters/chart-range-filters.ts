@@ -143,9 +143,4 @@ export const chartRangeFilters: RangeFilterInterface[] = [
     name: 'Período customizado',
     fields: [FIELD_DATE_START, FIELD_DATE_END, GROUP_BY_YMD]
   },
-  {
-    value: ChartRanges.RangeFULL,
-    name: 'Todo o período',
-    fields: [GROUP_BY_YM]
-  },
 ]
