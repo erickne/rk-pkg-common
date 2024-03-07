@@ -15,7 +15,7 @@ export interface EvolutionChartInterface {
   direction: ChartDirections
 }
 
-interface EvolutionChartConstructInterface extends ChartConstructPropsInterface {
+export interface EvolutionChartConstructInterface extends ChartConstructPropsInterface {
   groupBy: ChartGroupBy
   direction: ChartDirections
   xAxisFormat?: string
@@ -88,21 +88,30 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
       throw new ChartException('You must have xAxisValues before adding a serie')
     }
 
+    for (const values of serie.values) {
+      const exist = this.xAxisValues.find(xAxisValue => xAxisValue.label === values.xLabel)
+      if (!exist) {
+        throw new ChartException(`Serie label '${values.xLabel}' not found in xAxisValues`)
+      }
+    }
+
+    const values = this.xAxisValues.map(xAxisValue => {
+
+      const value = serie.values.find(serieValue => serieValue.xLabel === xAxisValue.label)
+
+      return {
+        value: (+value?.value) || 0,
+        xLabel: xAxisValue.label,
+        valueFormatted: this.formatValue(value?.value || 0),
+      }
+
+    })
+
     const data: EvolutionChartSerie = {
       name: serie.name,
       color: serie.color,
       type: serie.type,
-      values: serie?.values?.map(serieValue => {
-        // Search in xAxisValues if all values exists
-        if (!this.xAxisValues.find(item => item.label === serieValue.xLabel)) {
-          throw new ChartException(`Serie label '${serieValue.xLabel}' not found in xAxisValues`)
-        }
-        return {
-          value: +serieValue.value,
-          xLabel: serieValue.xLabel,
-          valueFormatted: this.formatValue(serieValue.value),
-        }
-      })
+      values
     }
 
     if (this.series?.length) {

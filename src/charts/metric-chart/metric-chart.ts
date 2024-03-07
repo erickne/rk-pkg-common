@@ -18,6 +18,15 @@ export interface MetricChartInterface {
 interface MetricChartConstructInterface extends ChartConstructPropsInterface {
   ratioNumberFormat: ChartNumberFormat
   direction: ChartDirections
+  // data: {
+  //   ratio?: number
+  //   ratioFormatted?: number | string
+  //   comparisonValue?: number
+  //   comparisonValueFormatted?: number | string
+  //   color?: string
+  //   value: number
+  //   valueFormatted: number | string
+  // },
 }
 
 export interface MetricChartExportInterface extends ChartExportInterface {
