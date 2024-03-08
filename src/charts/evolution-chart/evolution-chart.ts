@@ -88,10 +88,12 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
       throw new ChartException('You must have xAxisValues before adding a serie')
     }
 
-    for (const values of serie?.values) {
-      const exist = this.xAxisValues.find(xAxisValue => xAxisValue.label === values.xLabel)
-      if (!exist) {
-        throw new ChartException(`Serie label '${values.xLabel}' not found in xAxisValues`)
+    if (serie?.values.length) {
+      for (const values of serie?.values) {
+        const exist = this.xAxisValues.find(xAxisValue => xAxisValue.label === values.xLabel)
+        if (!exist) {
+          throw new ChartException(`Serie label '${values.xLabel}' not found in xAxisValues`)
+        }
       }
     }
 
