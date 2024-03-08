@@ -60,10 +60,19 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
   }
 
   setValue({value, comparisonValue, color}: { value: number, comparisonValue?: number, color?: string }) {
+
+    let ratio = null
+    if (comparisonValue === 0) {
+      // Handle the case where comparisonValue is 0 (avoid division by zero)
+      ratio = value//Infinity;
+    } else if (comparisonValue !== null && comparisonValue !== undefined) {
+      ratio = value / comparisonValue - 1;
+    }
+
     this.value = value
     this.comparisonValue = comparisonValue
     this.color = color
-    this.ratio = comparisonValue ? ((value / comparisonValue) - 1) : null
+    this.ratio = ratio
     return this
   }
 
