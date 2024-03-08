@@ -12,6 +12,7 @@ import {chartNumberFormat} from "../helpers";
 export interface MetricChartInterface {
   comparisonValue?: number
   value: number
+  arrowDirection?: ChartDirections
   color?: string
 }
 
@@ -40,6 +41,7 @@ export interface MetricChartExportInterface extends ChartExportInterface {
     color?: string
     value: number
     valueFormatted: number | string
+    arrowDirection?: ChartDirections
   },
 }
 
@@ -50,6 +52,7 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
   public comparisonValue?: number
   public ratioNumberFormat: ChartNumberFormat
   public direction: ChartDirections
+  public arrowDirection: ChartDirections
 
 
   constructor(chartProps: MetricChartConstructInterface) {
@@ -59,7 +62,12 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
     this.type = ChartTypes.Metric
   }
 
-  setValue({value, comparisonValue, color}: { value: number, comparisonValue?: number, color?: string }) {
+  setValue({value, comparisonValue, color, arrowDirection}: {
+    value: number,
+    comparisonValue?: number,
+    color?: string,
+    arrowDirection?: ChartDirections
+  }) {
 
     let ratio = null
     if (comparisonValue === 0) {
@@ -73,6 +81,7 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
     this.comparisonValue = comparisonValue
     this.color = color
     this.ratio = ratio
+    this.arrowDirection = arrowDirection
     return this
   }
 
@@ -88,6 +97,7 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
         ratioFormatted: chartNumberFormat({value: this.ratio, numberFormat: this.ratioNumberFormat}),
         valueFormatted: this.formatValue(this.value),
         comparisonValueFormatted: this.formatValue(this.comparisonValue),
+        arrowDirection: this.arrowDirection,
       },
     })
   }
