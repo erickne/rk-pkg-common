@@ -6,129 +6,127 @@ import {
   ChartExportInterface,
   ChartGroupBy,
   ChartInterface,
-  ChartTypes
-} from "../chart";
-import {generateTimeUnitsBetweenDates, TimeUnitsBetweenDates} from "../helpers";
+  ChartTypes,
+} from '../chart';
+import { generateTimeUnitsBetweenDates, TimeUnitsBetweenDates } from '../helpers';
 
 export interface EvolutionChartInterface {
-  groupBy: ChartGroupBy
-  direction: ChartDirections
+  groupBy: ChartGroupBy;
+  direction: ChartDirections;
 }
 
 export interface EvolutionChartConstructInterface extends ChartConstructPropsInterface {
-  groupBy: ChartGroupBy
-  direction: ChartDirections
-  xAxisFormat?: string
+  groupBy: ChartGroupBy;
+  direction: ChartDirections;
+  xAxisFormat?: string;
 }
 
 export interface EvolutionChartExportInterface extends ChartExportInterface {
-  groupBy: ChartGroupBy,
-  xAxisValues: string[]
-  direction: ChartDirections
-  series: EvolutionChartSerie[],
+  groupBy: ChartGroupBy;
+  xAxisValues: string[];
+  direction: ChartDirections;
+  series: EvolutionChartSerie[];
 }
 
 export enum EvolutionChartSerieTypes {
   Bar = 'Bar',
   Line = 'Line',
-  Area = 'Area'
+  Area = 'Area',
 }
 
 export interface EvolutionChartAddSerie {
-  name: string
-  color: string
-  type: EvolutionChartSerieTypes
+  name: string;
+  color: string;
+  type: EvolutionChartSerieTypes;
   values: {
-    value: number
-    xLabel: any
-  }[]
-
+    value: number;
+    xLabel: any;
+  }[];
 }
 
 export interface EvolutionChartSerie {
-  name: string
-  color: string
-  type: EvolutionChartSerieTypes
+  name: string;
+  color: string;
+  type: EvolutionChartSerieTypes;
   values: {
-    value: number
-    xLabel: any
-    valueFormatted: number | string
-  }[]
+    value: number;
+    xLabel: any;
+    valueFormatted: number | string;
+  }[];
 }
 
 export class EvolutionChart extends Chart implements EvolutionChartInterface, ChartInterface {
-  public series: EvolutionChartSerie[]
-  public direction: ChartDirections
-  public groupBy: ChartGroupBy
-  public xAxisValues: TimeUnitsBetweenDates[]
+  public series: EvolutionChartSerie[];
+  public direction: ChartDirections;
+  public groupBy: ChartGroupBy;
+  public xAxisValues: TimeUnitsBetweenDates[];
 
   constructor(chartProps: EvolutionChartConstructInterface) {
     super(chartProps);
-    this.type = ChartTypes.Evolution
-    this.direction = chartProps.direction
-    this.groupBy = chartProps.groupBy
-    this.setXAxisValues(generateTimeUnitsBetweenDates({
-      end: this.range.actualDateEnd,
-      start: this.range.actualDateStart,
-      groupBy: chartProps.groupBy,
-      format: chartProps?.xAxisFormat
-    }))
+    this.type = ChartTypes.Evolution;
+    this.direction = chartProps.direction;
+    this.groupBy = chartProps.groupBy;
+    this.setXAxisValues(
+      generateTimeUnitsBetweenDates({
+        end: this.range.actualDateEnd,
+        start: this.range.actualDateStart,
+        groupBy: chartProps.groupBy,
+        format: chartProps?.xAxisFormat,
+      }),
+    );
   }
 
   setXAxisValues(values: TimeUnitsBetweenDates[]) {
-    this.xAxisValues = values
-    return this
+    this.xAxisValues = values;
+    return this;
   }
 
   addSerie(serie: EvolutionChartAddSerie) {
-
-    if (!serie?.name) return this
+    if (!serie?.name) return this;
 
     if (!this.xAxisValues) {
-      throw new ChartException('You must have xAxisValues before adding a serie')
+      throw new ChartException('You must have xAxisValues before adding a serie');
     }
 
     if (serie?.values?.length) {
-      for (const values of serie?.values) {
-        const exist = this.xAxisValues.find(xAxisValue => xAxisValue.label === values.xLabel)
+      for (const values of serie.values) {
+        const exist = this.xAxisValues.find((xAxisValue) => xAxisValue.label === values.xLabel);
         if (!exist) {
-          throw new ChartException(`Serie label '${values.xLabel}' not found in xAxisValues`)
+          throw new ChartException(`Serie label '${values.xLabel}' not found in xAxisValues`);
         }
       }
     }
 
-    const values = this.xAxisValues.map(xAxisValue => {
-
-      const value = serie?.values?.find(serieValue => serieValue.xLabel === xAxisValue.label)
+    const values = this.xAxisValues.map((xAxisValue) => {
+      const value = serie?.values?.find((serieValue) => serieValue.xLabel === xAxisValue.label);
 
       return {
-        value: (+value?.value) || 0,
+        value: +value?.value || 0,
         xLabel: xAxisValue.label,
         valueFormatted: this.formatValue(value?.value || 0),
-      }
-
-    })
+      };
+    });
 
     const data: EvolutionChartSerie = {
       name: serie.name,
       color: serie.color,
       type: serie.type,
-      values
-    }
+      values,
+    };
 
     if (this.series?.length) {
-      this.series.push(data)
+      this.series.push(data);
     } else {
-      this.series = [data]
+      this.series = [data];
     }
-    return this
+    return this;
   }
 
   addSeries(series: EvolutionChartAddSerie[]) {
     for (const serie of series) {
-      this.addSerie(serie)
+      this.addSerie(serie);
     }
-    return this
+    return this;
   }
 
   export(): EvolutionChartExportInterface {
@@ -136,7 +134,7 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
       direction: this.direction,
       series: this.series,
       groupBy: this.groupBy,
-      xAxisValues: this.xAxisValues.map(xAxisValue => xAxisValue.label)
-    })
+      xAxisValues: this.xAxisValues.map((xAxisValue) => xAxisValue.label),
+    });
   }
 }

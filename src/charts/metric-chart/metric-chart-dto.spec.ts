@@ -1,18 +1,16 @@
-import {metricChartDTO} from "./metric-chart-dto";
-import {ChartDirections, ChartNumberTypes, ChartTypes} from "../chart";
-import * as chartDTO from "../chart/chart-dto";
-import {metricChartDTOMock} from "./metric-chart-dto.mock";
-import {MetricChart} from "./metric-chart";
-
+import { metricChartDTO } from './metric-chart-dto';
+import { ChartDirections, ChartNumberTypes, ChartTypes } from '../chart';
+import * as chartDTO from '../chart/chart-dto';
+import { metricChartDTOMock } from './metric-chart-dto.mock';
+import { MetricChart } from './metric-chart';
 
 describe('metricChartDTO', () => {
-
   it('should return a MetricChart object with the correct values set', () => {
     // Arrange
     const data = metricChartDTOMock({
       ratioNumberFormat: {
         digits: 2,
-        type: ChartNumberTypes.Number
+        type: ChartNumberTypes.Number,
       },
       direction: ChartDirections.Up,
       data: {
@@ -22,9 +20,9 @@ describe('metricChartDTO', () => {
         comparisonValueFormatted: 100,
         color: 'blue',
         value: 50,
-        valueFormatted: 50
-      }
-    })
+        valueFormatted: 50,
+      },
+    });
 
     // Act
     const result = metricChartDTO(data);
@@ -42,10 +40,9 @@ describe('metricChartDTO', () => {
   });
 
   it('should call chartConstructPropsDTO with the correct values set', () => {
-
     // Arrange
-    const spy = jest.spyOn(chartDTO, 'chartConstructPropsDTO')
-    const data = metricChartDTOMock()
+    const spy = jest.spyOn(chartDTO, 'chartConstructPropsDTO');
+    const data = metricChartDTOMock();
 
     // Act
     metricChartDTO(data);
@@ -55,6 +52,4 @@ describe('metricChartDTO', () => {
     // Restore the original implementation
     spy.mockRestore();
   });
-
-
 });

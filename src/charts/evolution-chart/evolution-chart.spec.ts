@@ -1,8 +1,12 @@
-import {ChartDirections, ChartException, ChartGroupBy, ChartNumberTypes} from "../chart";
-import {chartConstructPropsMock, chartNumberFormatMock} from "../chart/chart.mock";
-import {chartRangeCalculator, ChartRanges, TimeUnitsBetweenDates} from "../helpers";
-import {EvolutionChart, EvolutionChartAddSerie, EvolutionChartSerieTypes} from "./evolution-chart";
-import moment from "moment";
+import { ChartDirections, ChartException, ChartGroupBy, ChartNumberTypes } from '../chart';
+import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
+import { chartRangeCalculator, ChartRanges, TimeUnitsBetweenDates } from '../helpers';
+import {
+  EvolutionChart,
+  EvolutionChartAddSerie,
+  EvolutionChartSerieTypes,
+} from './evolution-chart';
+import moment from 'moment';
 
 const makeSut = () => {
   return new EvolutionChart({
@@ -12,37 +16,33 @@ const makeSut = () => {
     numberFormat: chartNumberFormatMock(),
     range: {
       key: ChartRanges.RangeP12M,
-      actualDateStart: moment.utc("2021-01-01"),
-      actualDateEnd: moment.utc("2021-12-31"),
+      actualDateStart: moment.utc('2021-01-01'),
+      actualDateEnd: moment.utc('2021-12-31'),
       defaultGroupBy: ChartGroupBy.Month,
-    }
-  })
-
-}
+    },
+  });
+};
 
 describe('EvolutionChart', () => {
-  beforeAll(() => {
-
-  })
+  beforeAll(() => {});
   test('should create a chart with correct range', () => {
-
     const e = new EvolutionChart({
       ...chartConstructPropsMock(),
       direction: ChartDirections.Up,
       groupBy: ChartGroupBy.Month,
       numberFormat: chartNumberFormatMock(),
-      range: chartRangeCalculator(ChartRanges.RangeP3M)
-    })
+      range: chartRangeCalculator(ChartRanges.RangeP3M),
+    });
 
-    expect(e.range.actualDateStart.toISOString()).toBe(moment().subtract(2, 'month').startOf('month').toISOString())
-
-  })
+    expect(e.range.actualDateStart.toISOString()).toBe(
+      moment().subtract(2, 'month').startOf('month').toISOString(),
+    );
+  });
   test('should create an instance of EvolutionChart with valid props', () => {
-
-    const sut = makeSut()
+    const sut = makeSut();
 
     expect(sut).toBeInstanceOf(EvolutionChart);
-    expect(sut.title).toBe("Test Chart");
+    expect(sut.title).toBe('Test Chart');
     expect(sut.direction).toBe(ChartDirections.Up);
     expect(sut.groupBy).toBe(ChartGroupBy.Month);
     expect(sut.numberFormat).toEqual({
@@ -53,17 +53,16 @@ describe('EvolutionChart', () => {
   });
 
   test('should add a serie to the chart when valid props are provided', () => {
-
-    const sut = makeSut()
+    const sut = makeSut();
     const serie: EvolutionChartAddSerie = {
-      name: "Serie 1",
-      color: "blue",
+      name: 'Serie 1',
+      color: 'blue',
       type: EvolutionChartSerieTypes.Line,
       values: [
-        {value: 10, xLabel: "2021-01-01"},
-        {value: 20, xLabel: "2021-02-01"},
-        {value: 30, xLabel: "2021-03-01"}
-      ]
+        { value: 10, xLabel: '2021-01-01' },
+        { value: 20, xLabel: '2021-02-01' },
+        { value: 30, xLabel: '2021-03-01' },
+      ],
     };
 
     // Act
@@ -71,26 +70,25 @@ describe('EvolutionChart', () => {
 
     // Assert
     expect(sut.series.length).toBe(1);
-    expect(sut.series[0].name).toBe("Serie 1");
-    expect(sut.series[0].color).toBe("blue");
+    expect(sut.series[0].name).toBe('Serie 1');
+    expect(sut.series[0].color).toBe('blue');
     expect(sut.series[0].values.length).toBe(12);
     expect(sut.series[0].values[0].value).toBe(10);
-    expect(sut.series[0].values[0].xLabel).toBe("2021-01-01");
+    expect(sut.series[0].values[0].xLabel).toBe('2021-01-01');
     expect(sut.series[0].values[0].valueFormatted).toBe(10);
   });
 
   test('should add serie values as 0 if value is not provided', () => {
-
-    const sut = makeSut()
+    const sut = makeSut();
     const serie: EvolutionChartAddSerie = {
-      name: "Serie 1",
-      color: "blue",
+      name: 'Serie 1',
+      color: 'blue',
       type: EvolutionChartSerieTypes.Line,
       values: [
-        {value: 10, xLabel: "2021-01-01"},
-        {value: 20, xLabel: "2021-02-01"},
-        {value: 30, xLabel: "2021-03-01"}
-      ]
+        { value: 10, xLabel: '2021-01-01' },
+        { value: 20, xLabel: '2021-02-01' },
+        { value: 30, xLabel: '2021-03-01' },
+      ],
     };
 
     // Act
@@ -98,20 +96,19 @@ describe('EvolutionChart', () => {
 
     // Assert
     expect(sut.series.length).toBe(1);
-    expect(sut.series[0].name).toBe("Serie 1");
-    expect(sut.series[0].color).toBe("blue");
+    expect(sut.series[0].name).toBe('Serie 1');
+    expect(sut.series[0].color).toBe('blue');
     expect(sut.series[0].values.length).toBe(12);
     expect(sut.series[0].values[0].value).toBe(10);
-    expect(sut.series[0].values[0].xLabel).toBe("2021-01-01");
+    expect(sut.series[0].values[0].xLabel).toBe('2021-01-01');
     expect(sut.series[0].values[0].valueFormatted).toBe(10);
     expect(sut.series[0].values[11].value).toBe(0);
-    expect(sut.series[0].values[11].xLabel).toBe("2021-12-01");
+    expect(sut.series[0].values[11].xLabel).toBe('2021-12-01');
     expect(sut.series[0].values[11].valueFormatted).toBe(0);
   });
 
   test('should throw a ChartException when adding a serie without xAxisValues', () => {
-
-    const sut = makeSut()
+    const sut = makeSut();
 
     // Define the serie to be added
     const serie = {
@@ -119,30 +116,30 @@ describe('EvolutionChart', () => {
       color: 'blue',
       type: EvolutionChartSerieTypes.Line,
       values: [
-        {value: 10, xLabel: 'Label 1'},
-        {value: 20, xLabel: 'Label 2'},
-        {value: 30, xLabel: 'Label 3'},
+        { value: 10, xLabel: 'Label 1' },
+        { value: 20, xLabel: 'Label 2' },
+        { value: 30, xLabel: 'Label 3' },
       ],
     };
 
-    sut.xAxisValues = null
+    sut.xAxisValues = null;
 
     // Expect the ChartException to be thrown when adding the serie
     expect(() => sut.addSerie(serie)).toThrow('You must have xAxisValues before adding a serie');
   });
 
-  test('should throw a ChartException when adding a serie with an xLabel that doesn\'t exist in xAxisValues', () => {
+  test("should throw a ChartException when adding a serie with an xLabel that doesn't exist in xAxisValues", () => {
     // Create a mock of EvolutionChartConstructInterface
-    const sut = makeSut()
+    const sut = makeSut();
 
     // Create a mock of TimeUnitsBetweenDates
     const xAxisValues: TimeUnitsBetweenDates[] = [
-      {date: moment('2022-01-01'), label: 'January'},
-      {date: moment('2022-02-01'), label: 'February'},
-      {date: moment('2022-03-01'), label: 'March'},
+      { date: moment('2022-01-01'), label: 'January' },
+      { date: moment('2022-02-01'), label: 'February' },
+      { date: moment('2022-03-01'), label: 'March' },
     ];
 
-    sut.setXAxisValues(xAxisValues)
+    sut.setXAxisValues(xAxisValues);
 
     // Create a mock of EvolutionChartAddSerie with an xLabel that doesn't exist in xAxisValues
     const serie: EvolutionChartAddSerie = {
@@ -150,9 +147,9 @@ describe('EvolutionChart', () => {
       color: 'blue',
       type: EvolutionChartSerieTypes.Area,
       values: [
-        {value: 10, xLabel: 'April'},
-        {value: 20, xLabel: 'May'},
-        {value: 30, xLabel: 'June'},
+        { value: 10, xLabel: 'April' },
+        { value: 20, xLabel: 'May' },
+        { value: 30, xLabel: 'June' },
       ],
     };
 

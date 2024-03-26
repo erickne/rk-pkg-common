@@ -1,9 +1,10 @@
-import {MetricChartExportInterface} from "./metric-chart";
-import {ChartDirections, ChartTypes} from "../chart";
-import {chartExportMock, chartNumberFormatMock} from "../chart/chart.mock";
+import { MetricChartExportInterface } from './metric-chart';
+import { ChartDirections, ChartTypes } from '../chart';
+import { chartExportMock, chartNumberFormatMock } from '../chart/chart.mock';
 
-export const metricChartDTOMock = (data?: Partial<MetricChartExportInterface>): MetricChartExportInterface => {
-
+export const metricChartDTOMock = (
+  data?: Partial<MetricChartExportInterface>,
+): MetricChartExportInterface => {
   return {
     ...chartExportMock(),
     type: ChartTypes.Metric,
@@ -16,8 +17,8 @@ export const metricChartDTOMock = (data?: Partial<MetricChartExportInterface>): 
       comparisonValueFormatted: 100,
       color: 'blue',
       value: 50,
-      valueFormatted: 50
+      valueFormatted: 50,
     },
-    ...data
+    ...data,
   };
-}
+};

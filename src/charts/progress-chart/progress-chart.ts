@@ -1,41 +1,54 @@
-import {Chart, ChartConstructPropsInterface, ChartExportInterface, ChartInterface, ChartTypes} from "../chart";
+import {
+  Chart,
+  ChartConstructPropsInterface,
+  ChartExportInterface,
+  ChartInterface,
+  ChartTypes,
+} from '../chart';
 
 export interface ProgressChartInterface {
-  max: number
-  min: number
-  value: number
-  color?: string
+  max: number;
+  min: number;
+  value: number;
+  color?: string;
 }
 
 export interface ProgressChartExportInterface extends ChartExportInterface {
   data: {
-    max: number
-    min: number
-    value: number
-    valueFormatted: number | string
-  },
+    max: number;
+    min: number;
+    value: number;
+    valueFormatted: number | string;
+  };
 }
 
 export class ProgressChart extends Chart implements ProgressChartInterface, ChartInterface {
-  public value: number
-  public max: number
-  public min: number
-  public color?: string
-
+  public value: number;
+  public max: number;
+  public min: number;
+  public color?: string;
 
   constructor(chartProps: ChartConstructPropsInterface) {
     super(chartProps);
-    this.type = ChartTypes.Progress
+    this.type = ChartTypes.Progress;
   }
 
-  setValue({value, max, color, min}: {
-    value: number, max: number, color?: string, min?: number
+  setValue({
+    value,
+    max,
+    color,
+    min,
+  }: {
+    value: number;
+    max: number;
+    color?: string;
+    min?: number;
   }) {
-    this.value = value
-    this.max = max
-    this.min = min ?? 0
-    this.color = color
-    return this
+    this.value = value;
+    this.max = max;
+    this.min = min ?? 0;
+    this.color = color;
+    return this;
   }
 
   export(): ProgressChartExportInterface {
@@ -46,6 +59,6 @@ export class ProgressChart extends Chart implements ProgressChartInterface, Char
         value: this.value,
         valueFormatted: this.formatValue(this.value),
       },
-    })
+    });
   }
 }

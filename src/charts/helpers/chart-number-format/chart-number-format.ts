@@ -1,11 +1,12 @@
-import {ChartException, ChartNumberFormat, ChartNumberTypes} from "../../chart";
+import { ChartException, ChartNumberFormat, ChartNumberTypes } from '../../chart';
 
 export const chartNumberFormat = ({
-                                    value, numberFormat
-                                  }: {
-  value: number, numberFormat?: ChartNumberFormat
+  value,
+  numberFormat,
+}: {
+  value: number;
+  numberFormat?: ChartNumberFormat;
 }): string | number => {
-
   switch (numberFormat.type) {
     case ChartNumberTypes.NumberFixed:
       return value.toFixed(numberFormat.digits);
@@ -18,5 +19,4 @@ export const chartNumberFormat = ({
     default:
       throw new ChartException('Invalid number format');
   }
-
-}
+};

@@ -1,23 +1,23 @@
-import {chartNumberFormat, ChartRangeInterface} from "../helpers";
-import moment from "moment";
-import {ProgressChart, ProgressChartExportInterface} from "../progress-chart";
-import {MetricChart, MetricChartExportInterface} from "../metric-chart";
-import {PieChart, PieChartExportInterface} from "../pie-chart";
-import {EvolutionChart, EvolutionChartExportInterface} from "../evolution-chart";
+import { chartNumberFormat, ChartRangeInterface } from '../helpers';
+import moment from 'moment';
+import { ProgressChart, ProgressChartExportInterface } from '../progress-chart';
+import { MetricChart, MetricChartExportInterface } from '../metric-chart';
+import { PieChart, PieChartExportInterface } from '../pie-chart';
+import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart';
 
-export type  ChartExportInterfaces =
-  ChartExportInterface
+export type ChartExportInterfaces =
+  | ChartExportInterface
   | ProgressChartExportInterface
   | PieChartExportInterface
   | MetricChartExportInterface
-  | EvolutionChartExportInterface
-export type  ChartClasses = ProgressChart | MetricChart | PieChart | EvolutionChart
+  | EvolutionChartExportInterface;
+export type ChartClasses = ProgressChart | MetricChart | PieChart | EvolutionChart;
 
 export enum ChartTypes {
   Metric = 'Metric',
   Progress = 'Progress',
   Pie = 'Pie',
-  Evolution = 'Evolution'
+  Evolution = 'Evolution',
 }
 
 export enum ChartMessageTypes {
@@ -28,34 +28,34 @@ export enum ChartMessageTypes {
 }
 
 export interface ChartConstructPropsInterface {
-  title: string
-  subtitle?: string
-  tooltip?: string
-  numberFormat: ChartNumberFormat
-  showLegend?: boolean
-  messages?: ChartMessage[]
-  range: ChartRangeInterface
-  extra?: any
+  title: string;
+  subtitle?: string;
+  tooltip?: string;
+  numberFormat: ChartNumberFormat;
+  showLegend?: boolean;
+  messages?: ChartMessage[];
+  range: ChartRangeInterface;
+  extra?: any;
 }
 
 export interface ChartExportInterface {
-  type: ChartTypes
-  numberFormat: ChartNumberFormat
-  messages?: ChartMessage[]
-  title: string
-  subtitle?: string
-  tooltip?: string
-  showLegend: boolean
-  extra: any
-  range: ChartRangeExportInterface
+  type: ChartTypes;
+  numberFormat: ChartNumberFormat;
+  messages?: ChartMessage[];
+  title: string;
+  subtitle?: string;
+  tooltip?: string;
+  showLegend: boolean;
+  extra: any;
+  range: ChartRangeExportInterface;
 }
 
 export interface ChartRangeExportInterface {
-  key: string,
-  actualDateStart: string,
-  actualDateEnd: string,
-  compareDateStart?: string,
-  compareDateEnd?: string,
+  key: string;
+  actualDateStart: string;
+  actualDateEnd: string;
+  compareDateStart?: string;
+  compareDateEnd?: string;
 }
 
 export enum ChartNumberTypes {
@@ -78,87 +78,75 @@ export enum ChartGroupBy {
 }
 
 export interface ChartNumberFormat {
-  digits: number
-  type: ChartNumberTypes
-  currencyPrefix?: string
-  suffix?: string
+  digits: number;
+  type: ChartNumberTypes;
+  currencyPrefix?: string;
+  suffix?: string;
 }
 
 export interface ChartMessage {
-  message: string
-  type: ChartMessageTypes
+  message: string;
+  type: ChartMessageTypes;
 }
 
 export interface ChartInterface {
-  type: ChartTypes
-  numberFormat: ChartNumberFormat
-  export: () => any
+  type: ChartTypes;
+  numberFormat: ChartNumberFormat;
+  export: () => any;
 }
 
 export class Chart {
-  public type: ChartTypes
-  public messages: ChartMessage[] = []
-  public numberFormat: ChartNumberFormat
-  public extra: any
-  public title: string
-  public tooltip: string
-  public subtitle: string
-  public showLegend: boolean = true
-  public range: ChartRangeInterface
+  public type: ChartTypes;
+  public messages: ChartMessage[] = [];
+  public numberFormat: ChartNumberFormat;
+  public extra: any;
+  public title: string;
+  public tooltip: string;
+  public subtitle: string;
+  public showLegend: boolean = true;
+  public range: ChartRangeInterface;
 
   constructor(props: ChartConstructPropsInterface) {
-
     for (const key in props) {
+      // eslint-disable-next-line
       if (this.hasOwnProperty(key) && typeof this[key] !== 'function') {
         this[key] = props[key];
       }
     }
   }
 
-  addMessage({message, type}: { message: string, type: ChartMessageTypes }) {
-
-    this.messages.push({message, type})
-    return this
+  addMessage({ message, type }: { message: string; type: ChartMessageTypes }) {
+    this.messages.push({ message, type });
+    return this;
   }
 
   setTooltip(tooltip: string) {
-
-    this.tooltip = tooltip
-    return this
+    this.tooltip = tooltip;
+    return this;
   }
 
   setNumberFormat(numberFormat: ChartNumberFormat) {
-
-    this.numberFormat = numberFormat
-    return this
+    this.numberFormat = numberFormat;
+    return this;
   }
 
   formatValue(value: number): string | number {
-
-    return chartNumberFormat({value, numberFormat: this.numberFormat})
+    return chartNumberFormat({ value, numberFormat: this.numberFormat });
   }
 
   generateRandomKey(): string {
-
-    return Math.random().toString(36).substring(2, 15)
+    return Math.random().toString(36).substring(2, 15);
   }
 
   setExtra(extra: any) {
-    this.extra = extra
-    return this
+    this.extra = extra;
+    return this;
   }
 
   rangeExport(): ChartRangeExportInterface | null {
+    if (!this?.range) return null;
 
-    if (!this?.range) return null
-
-    const {
-      key,
-      actualDateStart,
-      actualDateEnd,
-      compareDateStart,
-      compareDateEnd
-    } = this.range
+    const { key, actualDateStart, actualDateEnd, compareDateStart, compareDateEnd } = this.range;
 
     return {
       key: key,
@@ -167,10 +155,8 @@ export class Chart {
       compareDateStart: compareDateStart
         ? moment(compareDateStart).format('YYYY-MM-DD HH:mm:ss')
         : null,
-      compareDateEnd: compareDateEnd
-        ? moment(compareDateEnd).format('YYYY-MM-DD HH:mm:ss')
-        : null,
-    }
+      compareDateEnd: compareDateEnd ? moment(compareDateEnd).format('YYYY-MM-DD HH:mm:ss') : null,
+    };
   }
 
   prepareExport<P>(data: any): ChartExportInterface & P {
@@ -184,7 +170,7 @@ export class Chart {
       extra: this.extra,
       tooltip: this.tooltip,
       range: this.rangeExport(),
-      ...data
-    }
+      ...data,
+    };
   }
 }

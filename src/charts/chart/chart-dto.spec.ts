@@ -1,32 +1,35 @@
-import moment from "moment";
-import {ChartExportInterface, ChartNumberTypes, ChartRangeExportInterface, ChartTypes} from "./chart";
-import {ChartRanges} from "../helpers";
-import * as chartDTOSpy from "./chart-dto";
-import {chartConstructPropsDTO, chartDTO, chartRangeDTO} from "./chart-dto";
-import {ProgressChart, ProgressChartExportInterface} from "../progress-chart";
-import {ChartException} from "./chart-exception";
-import {chartExportMock,} from "./chart.mock";
-import {progressChartDTOMock} from "../progress-chart/progress-chart-dto.mock";
-import {pieChartDTOMock} from "../pie-chart/pie-chart-dto.mock";
-import {PieChart, PieChartExportInterface} from "../pie-chart";
-import {metricChartDTOMock} from "../metric-chart/metric-chart-dto.mock";
-import {MetricChart, MetricChartExportInterface} from "../metric-chart";
-import {evolutionChartDTOMock} from "../evolution-chart/evolution-chart-dto.mock";
-import {EvolutionChart, EvolutionChartExportInterface} from "../evolution-chart";
+import moment from 'moment';
+import {
+  ChartExportInterface,
+  ChartNumberTypes,
+  ChartRangeExportInterface,
+  ChartTypes,
+} from './chart';
+import { ChartRanges } from '../helpers';
+import * as chartDTOSpy from './chart-dto';
+import { chartConstructPropsDTO, chartDTO, chartRangeDTO } from './chart-dto';
+import { ProgressChart, ProgressChartExportInterface } from '../progress-chart';
+import { ChartException } from './chart-exception';
+import { chartExportMock } from './chart.mock';
+import { progressChartDTOMock } from '../progress-chart/progress-chart-dto.mock';
+import { pieChartDTOMock } from '../pie-chart/pie-chart-dto.mock';
+import { PieChart, PieChartExportInterface } from '../pie-chart';
+import { metricChartDTOMock } from '../metric-chart/metric-chart-dto.mock';
+import { MetricChart, MetricChartExportInterface } from '../metric-chart';
+import { evolutionChartDTOMock } from '../evolution-chart/evolution-chart-dto.mock';
+import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart';
 
 describe('chartDTO', () => {
-
   describe('chartConstructPropsDTO', () => {
-
     it('should return a ChartConstructInterface object with the correct values set', () => {
       // Arrange
       const data = {
         extra: {
-          v: 1
+          v: 1,
         },
         numberFormat: {
           digits: 2,
-          type: ChartNumberTypes.NumberFixed
+          type: ChartNumberTypes.NumberFixed,
         },
         range: {
           key: ChartRanges.Range7,
@@ -34,10 +37,10 @@ describe('chartDTO', () => {
           actualDateEnd: '2022-01-01',
         },
         showLegend: false,
-        subtitle: "subtitle",
-        title: "Title",
-        type: ChartTypes.Progress // any ChartTypes...
-      }
+        subtitle: 'subtitle',
+        title: 'Title',
+        type: ChartTypes.Progress, // any ChartTypes...
+      };
 
       // Act
       const result = chartConstructPropsDTO(data);
@@ -45,8 +48,8 @@ describe('chartDTO', () => {
       // Assert
       expect(result.title).toBe('Title');
       expect(result.subtitle).toBe('subtitle');
-      expect(result.numberFormat.digits).toBe(2)
-      expect(result.numberFormat.type).toBe(ChartNumberTypes.NumberFixed)
+      expect(result.numberFormat.digits).toBe(2);
+      expect(result.numberFormat.type).toBe(ChartNumberTypes.NumberFixed);
       expect(result.extra?.v).toBe(1);
     });
 
@@ -54,11 +57,11 @@ describe('chartDTO', () => {
       // Arrange
       const data = {
         extra: {
-          v: 1
+          v: 1,
         },
         numberFormat: {
           digits: 2,
-          type: ChartNumberTypes.NumberFixed
+          type: ChartNumberTypes.NumberFixed,
         },
         range: {
           key: ChartRanges.Range7,
@@ -66,11 +69,11 @@ describe('chartDTO', () => {
           actualDateEnd: '2022-01-01',
         },
         showLegend: false,
-        subtitle: "subtitle",
-        title: "Title",
-        type: ChartTypes.Progress // any ChartTypes...
-      }
-      const spy = jest.spyOn(chartDTOSpy, 'chartRangeDTO')
+        subtitle: 'subtitle',
+        title: 'Title',
+        type: ChartTypes.Progress, // any ChartTypes...
+      };
+      const spy = jest.spyOn(chartDTOSpy, 'chartRangeDTO');
 
       // Act
       chartConstructPropsDTO(data);
@@ -79,11 +82,9 @@ describe('chartDTO', () => {
       expect(spy).toHaveBeenCalledWith(data.range);
       spy.mockRestore();
     });
-
-  })
+  });
 
   describe('chartRangeDTO', () => {
-
     it('should return a ChartRangeInterface object with the correct key, actualDateStart, and actualDateEnd properties', () => {
       // Arrange
       const data: ChartRangeExportInterface = {
@@ -215,11 +216,9 @@ describe('chartDTO', () => {
       // Act & Assert
       expect(() => chartRangeDTO(data)).toThrowError('Invalid compare date end');
     });
-
   });
 
   describe('chartDTO', () => {
-
     it('should return a ProgressChart instance when given valid data for a Progress chart', () => {
       // Arrange
       const data: ProgressChartExportInterface = progressChartDTOMock();
@@ -233,7 +232,7 @@ describe('chartDTO', () => {
 
     it('should return a PieChart instance when given valid data for a Pie chart', () => {
       // Arrange
-      const data: PieChartExportInterface = pieChartDTOMock()
+      const data: PieChartExportInterface = pieChartDTOMock();
 
       // Act
       const result = chartDTO(data);
@@ -268,14 +267,12 @@ describe('chartDTO', () => {
     it('should throw a ChartException with an error message when given invalid data for a chart type', () => {
       // Arrange
       const data: ChartExportInterface = chartExportMock({
-        type: 'any_type' as ChartTypes
+        type: 'any_type' as ChartTypes,
       });
 
       // Act & Assert
       expect(() => chartDTO(data)).toThrow(ChartException);
       expect(() => chartDTO(data)).toThrow('Invalid chart type');
     });
-
-  })
-
+  });
 });

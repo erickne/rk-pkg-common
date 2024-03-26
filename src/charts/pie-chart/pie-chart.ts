@@ -1,67 +1,73 @@
-import {Chart, ChartConstructPropsInterface, ChartExportInterface, ChartInterface, ChartTypes} from "../chart";
+import {
+  Chart,
+  ChartConstructPropsInterface,
+  ChartExportInterface,
+  ChartInterface,
+  ChartTypes,
+} from '../chart';
 
 export interface PieChartInterface {
-  type: ChartTypes
-  series: PieChartSerieInterface[]
+  type: ChartTypes;
+  series: PieChartSerieInterface[];
 }
 
 export interface PieChartExportInterface extends ChartExportInterface {
-  series: PieChartSerieInterface[]
-  totalValue: number
+  series: PieChartSerieInterface[];
+  totalValue: number;
 }
 
 export interface PieChartSerieInterface {
-  key: string
-  name: string
-  color: string
-  value: number
-  valueFormatted: number | string
+  key: string;
+  name: string;
+  color: string;
+  value: number;
+  valueFormatted: number | string;
 }
 
 interface PieChartAddSerieInterface {
-  value: number,
-  name: string,
-  color: string,
-  key?: string
+  value: number;
+  name: string;
+  color: string;
+  key?: string;
 }
 
 export class PieChart extends Chart implements PieChartInterface, ChartInterface {
-  public series: PieChartSerieInterface[]
-  public totalValue: number = 0
+  public series: PieChartSerieInterface[];
+  public totalValue: number = 0;
 
   constructor(chartProps: ChartConstructPropsInterface) {
     super(chartProps);
-    this.type = ChartTypes.Pie
+    this.type = ChartTypes.Pie;
   }
 
-  addSerie({value, name, color, key}: PieChartAddSerieInterface) {
+  addSerie({ value, name, color, key }: PieChartAddSerieInterface) {
     const data = {
       key: key ?? this.generateRandomKey(),
       value,
       valueFormatted: this.formatValue(value),
       name,
-      color
-    }
+      color,
+    };
     if (this.series?.length) {
-      this.series.push(data)
+      this.series.push(data);
     } else {
-      this.series = [data]
+      this.series = [data];
     }
-    this.totalValue += value
-    return this
+    this.totalValue += value;
+    return this;
   }
 
   addSeries(series: PieChartAddSerieInterface[]) {
     for (const serie of series) {
-      this.addSerie(serie)
+      this.addSerie(serie);
     }
-    return this
+    return this;
   }
 
   export(): PieChartExportInterface {
     return this.prepareExport<PieChartExportInterface>({
       series: this.series,
       totalValue: this.totalValue,
-    })
+    });
   }
 }

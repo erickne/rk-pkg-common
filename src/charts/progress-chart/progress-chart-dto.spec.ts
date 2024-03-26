@@ -1,22 +1,20 @@
-import {ProgressChart} from "./progress-chart";
-import {progressChartDTO} from "./progress-chart-dto";
-import {progressChartDTOMock} from "./progress-chart-dto.mock";
-import {ChartNumberTypes, ChartTypes} from "../chart";
-import {ChartRanges} from "../helpers";
-import * as chartDTO from "../chart/chart-dto";
-
+import { ProgressChart } from './progress-chart';
+import { progressChartDTO } from './progress-chart-dto';
+import { progressChartDTOMock } from './progress-chart-dto.mock';
+import { ChartNumberTypes, ChartTypes } from '../chart';
+import { ChartRanges } from '../helpers';
+import * as chartDTO from '../chart/chart-dto';
 
 describe('progressChartDTO', () => {
-
   it('should return a ProgressChart object with the correct values set', () => {
     // Arrange
     const data = progressChartDTOMock({
       extra: {
-        v: 1
+        v: 1,
       },
       numberFormat: {
         digits: 2,
-        type: ChartNumberTypes.NumberFixed
+        type: ChartNumberTypes.NumberFixed,
       },
       range: {
         key: ChartRanges.Range7,
@@ -24,16 +22,16 @@ describe('progressChartDTO', () => {
         actualDateEnd: '2022-01-01',
       },
       showLegend: false,
-      subtitle: "subtitle",
-      title: "Title",
+      subtitle: 'subtitle',
+      title: 'Title',
       type: ChartTypes.Progress,
       data: {
         max: 100,
         min: 0,
         value: 50,
-        valueFormatted: "50.00",
+        valueFormatted: '50.00',
       },
-    })
+    });
 
     // Act
     const result = progressChartDTO(data);
@@ -55,16 +53,15 @@ describe('progressChartDTO', () => {
   });
 
   it('should call chartConstructPropsDTO with the correct values set', () => {
-
     // Arrange
-    const spy = jest.spyOn(chartDTO, 'chartConstructPropsDTO')
+    const spy = jest.spyOn(chartDTO, 'chartConstructPropsDTO');
     const data = progressChartDTOMock({
       extra: {
-        v: 1
+        v: 1,
       },
       numberFormat: {
         digits: 2,
-        type: ChartNumberTypes.NumberFixed
+        type: ChartNumberTypes.NumberFixed,
       },
       range: {
         key: ChartRanges.Range7,
@@ -72,16 +69,16 @@ describe('progressChartDTO', () => {
         actualDateEnd: '2022-01-01',
       },
       showLegend: false,
-      subtitle: "subtitle",
-      title: "Title",
+      subtitle: 'subtitle',
+      title: 'Title',
       type: ChartTypes.Progress,
       data: {
         max: 100,
         min: 0,
         value: 50,
-        valueFormatted: "50.00",
+        valueFormatted: '50.00',
       },
-    })
+    });
 
     // Act
     progressChartDTO(data);
@@ -91,6 +88,4 @@ describe('progressChartDTO', () => {
     // Restore the original implementation
     spy.mockRestore();
   });
-
-
 });

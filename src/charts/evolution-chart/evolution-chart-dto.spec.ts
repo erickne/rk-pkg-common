@@ -1,13 +1,11 @@
-import {evolutionChartDTO} from "./evolution-chart-dto";
-import {ChartDirections, ChartGroupBy, ChartTypes} from "../chart";
-import * as chartDTO from "../chart/chart-dto";
-import {EvolutionChart, EvolutionChartSerieTypes} from "./evolution-chart";
-import {evolutionChartDTOMock} from "./evolution-chart-dto.mock";
-import {ChartRanges} from "../helpers";
-
+import { evolutionChartDTO } from './evolution-chart-dto';
+import { ChartDirections, ChartGroupBy, ChartTypes } from '../chart';
+import * as chartDTO from '../chart/chart-dto';
+import { EvolutionChart, EvolutionChartSerieTypes } from './evolution-chart';
+import { evolutionChartDTOMock } from './evolution-chart-dto.mock';
+import { ChartRanges } from '../helpers';
 
 describe('evolutionChartDTO', () => {
-
   it('should return a EvolutionChart object with the correct values set', () => {
     // Arrange
     const data = evolutionChartDTOMock({
@@ -19,37 +17,43 @@ describe('evolutionChartDTO', () => {
           name: 'Serie 1',
           color: 'blue',
           type: EvolutionChartSerieTypes.Line,
-          values: [{
-            value: 10,
-            xLabel: '2021-01-01',
-            valueFormatted: 10
-          }, {
-            value: 20,
-            xLabel: '2021-01-02',
-            valueFormatted: 20
-          }]
+          values: [
+            {
+              value: 10,
+              xLabel: '2021-01-01',
+              valueFormatted: 10,
+            },
+            {
+              value: 20,
+              xLabel: '2021-01-02',
+              valueFormatted: 20,
+            },
+          ],
         },
         {
           name: 'Serie 2',
           color: 'blue',
           type: EvolutionChartSerieTypes.Line,
-          values: [{
-            value: 10,
-            xLabel: '2021-01-01',
-            valueFormatted: 10
-          }, {
-            value: 20,
-            xLabel: '2021-01-02',
-            valueFormatted: 20
-          }]
+          values: [
+            {
+              value: 10,
+              xLabel: '2021-01-01',
+              valueFormatted: 10,
+            },
+            {
+              value: 20,
+              xLabel: '2021-01-02',
+              valueFormatted: 20,
+            },
+          ],
         },
       ],
       range: {
         key: ChartRanges.Range7,
         actualDateStart: '2021-01-01',
         actualDateEnd: '2021-01-07',
-      }
-    })
+      },
+    });
 
     // Act
     const result = evolutionChartDTO(data);
@@ -60,21 +64,19 @@ describe('evolutionChartDTO', () => {
     expect(result.direction).toBe(ChartDirections.Up);
     expect(result.series.length).toBe(2);
 
-    expect(result.xAxisValues[0].date.format('YYYY-MM-DD')).toBe('2021-01-01')
-    expect(result.xAxisValues[1].date.format('YYYY-MM-DD')).toBe('2021-01-02')
-    expect(result.xAxisValues[2].date.format('YYYY-MM-DD')).toBe('2021-01-03')
-    expect(result.xAxisValues[3].date.format('YYYY-MM-DD')).toBe('2021-01-04')
-    expect(result.xAxisValues[4].date.format('YYYY-MM-DD')).toBe('2021-01-05')
-    expect(result.xAxisValues[5].date.format('YYYY-MM-DD')).toBe('2021-01-06')
-    expect(result.xAxisValues[6].date.format('YYYY-MM-DD')).toBe('2021-01-07')
-
+    expect(result.xAxisValues[0].date.format('YYYY-MM-DD')).toBe('2021-01-01');
+    expect(result.xAxisValues[1].date.format('YYYY-MM-DD')).toBe('2021-01-02');
+    expect(result.xAxisValues[2].date.format('YYYY-MM-DD')).toBe('2021-01-03');
+    expect(result.xAxisValues[3].date.format('YYYY-MM-DD')).toBe('2021-01-04');
+    expect(result.xAxisValues[4].date.format('YYYY-MM-DD')).toBe('2021-01-05');
+    expect(result.xAxisValues[5].date.format('YYYY-MM-DD')).toBe('2021-01-06');
+    expect(result.xAxisValues[6].date.format('YYYY-MM-DD')).toBe('2021-01-07');
   });
 
   it('should call chartConstructPropsDTO with the correct values set', () => {
-
     // Arrange
-    const spy = jest.spyOn(chartDTO, 'chartConstructPropsDTO')
-    const data = evolutionChartDTOMock()
+    const spy = jest.spyOn(chartDTO, 'chartConstructPropsDTO');
+    const data = evolutionChartDTOMock();
 
     // Act
     evolutionChartDTO(data);
@@ -84,6 +86,4 @@ describe('evolutionChartDTO', () => {
     // Restore the original implementation
     spy.mockRestore();
   });
-
-
 });

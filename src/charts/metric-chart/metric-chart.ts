@@ -5,20 +5,20 @@ import {
   ChartExportInterface,
   ChartInterface,
   ChartNumberFormat,
-  ChartTypes
-} from "../chart";
-import {chartNumberFormat} from "../helpers";
+  ChartTypes,
+} from '../chart';
+import { chartNumberFormat } from '../helpers';
 
 export interface MetricChartInterface {
-  comparisonValue?: number
-  value: number
-  arrowDirection?: ChartDirections
-  color?: string
+  comparisonValue?: number;
+  value: number;
+  arrowDirection?: ChartDirections;
+  color?: string;
 }
 
 interface MetricChartConstructInterface extends ChartConstructPropsInterface {
-  ratioNumberFormat: ChartNumberFormat
-  direction: ChartDirections
+  ratioNumberFormat: ChartNumberFormat;
+  direction: ChartDirections;
   // data: {
   //   ratio?: number
   //   ratioFormatted?: number | string
@@ -31,58 +31,61 @@ interface MetricChartConstructInterface extends ChartConstructPropsInterface {
 }
 
 export interface MetricChartExportInterface extends ChartExportInterface {
-  ratioNumberFormat: ChartNumberFormat
-  direction: ChartDirections
+  ratioNumberFormat: ChartNumberFormat;
+  direction: ChartDirections;
   data: {
-    ratio?: number
-    ratioFormatted?: number | string
-    comparisonValue?: number
-    comparisonValueFormatted?: number | string
-    color?: string
-    value: number
-    valueFormatted: number | string
-    arrowDirection?: ChartDirections
-  },
+    ratio?: number;
+    ratioFormatted?: number | string;
+    comparisonValue?: number;
+    comparisonValueFormatted?: number | string;
+    color?: string;
+    value: number;
+    valueFormatted: number | string;
+    arrowDirection?: ChartDirections;
+  };
 }
 
 export class MetricChart extends Chart implements MetricChartInterface, ChartInterface {
-  public value: number
-  public ratio: number
-  public color?: string
-  public comparisonValue?: number
-  public ratioNumberFormat: ChartNumberFormat
-  public direction: ChartDirections
-  public arrowDirection: ChartDirections
-
+  public value: number;
+  public ratio: number;
+  public color?: string;
+  public comparisonValue?: number;
+  public ratioNumberFormat: ChartNumberFormat;
+  public direction: ChartDirections;
+  public arrowDirection: ChartDirections;
 
   constructor(chartProps: MetricChartConstructInterface) {
     super(chartProps);
-    this.ratioNumberFormat = chartProps.ratioNumberFormat
-    this.direction = chartProps.direction
-    this.type = ChartTypes.Metric
+    this.ratioNumberFormat = chartProps.ratioNumberFormat;
+    this.direction = chartProps.direction;
+    this.type = ChartTypes.Metric;
   }
 
-  setValue({value, comparisonValue, color, arrowDirection}: {
-    value: number,
-    comparisonValue?: number,
-    color?: string,
-    arrowDirection?: ChartDirections
+  setValue({
+    value,
+    comparisonValue,
+    color,
+    arrowDirection,
+  }: {
+    value: number;
+    comparisonValue?: number;
+    color?: string;
+    arrowDirection?: ChartDirections;
   }) {
-
-    let ratio = null
+    let ratio = null;
     if (comparisonValue === 0) {
       // Handle the case where comparisonValue is 0 (avoid division by zero)
-      ratio = value//Infinity;
+      ratio = value; //Infinity;
     } else if (comparisonValue !== null && comparisonValue !== undefined) {
       ratio = value / comparisonValue - 1;
     }
 
-    this.value = value
-    this.comparisonValue = comparisonValue
-    this.color = color
-    this.ratio = ratio
-    this.arrowDirection = arrowDirection
-    return this
+    this.value = value;
+    this.comparisonValue = comparisonValue;
+    this.color = color;
+    this.ratio = ratio;
+    this.arrowDirection = arrowDirection;
+    return this;
   }
 
   export(): MetricChartExportInterface {
@@ -94,11 +97,14 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
         value: this.value,
         comparisonValue: this.comparisonValue ?? (this.comparisonValue === 0 ? 0 : null),
         ratio: this.ratio,
-        ratioFormatted: chartNumberFormat({value: this.ratio, numberFormat: this.ratioNumberFormat}),
+        ratioFormatted: chartNumberFormat({
+          value: this.ratio,
+          numberFormat: this.ratioNumberFormat,
+        }),
         valueFormatted: this.formatValue(this.value),
         comparisonValueFormatted: this.formatValue(this.comparisonValue),
         arrowDirection: this.arrowDirection,
       },
-    })
+    });
   }
 }

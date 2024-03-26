@@ -1,10 +1,15 @@
-import {EvolutionChartExportInterface, EvolutionChartSerie, EvolutionChartSerieTypes} from "./evolution-chart";
-import {ChartDirections, ChartGroupBy, ChartTypes} from "../chart";
-import {chartExportMock} from "../chart/chart.mock";
-import {ChartRanges} from "../helpers";
+import {
+  EvolutionChartExportInterface,
+  EvolutionChartSerie,
+  EvolutionChartSerieTypes,
+} from './evolution-chart';
+import { ChartDirections, ChartGroupBy, ChartTypes } from '../chart';
+import { chartExportMock } from '../chart/chart.mock';
+import { ChartRanges } from '../helpers';
 
-export const evolutionChartDTOMock = (data?: Partial<EvolutionChartExportInterface>): EvolutionChartExportInterface => {
-
+export const evolutionChartDTOMock = (
+  data?: Partial<EvolutionChartExportInterface>,
+): EvolutionChartExportInterface => {
   return {
     ...chartExportMock(),
     range: {
@@ -16,28 +21,28 @@ export const evolutionChartDTOMock = (data?: Partial<EvolutionChartExportInterfa
     groupBy: ChartGroupBy.Day,
     xAxisValues: ['2021-01-01', '2021-02-01'],
     direction: ChartDirections.Up,
-    series: [
-      evolutionChartSerieMock(),
-      evolutionChartSerieMock(),
-    ],
-    ...data
+    series: [evolutionChartSerieMock(), evolutionChartSerieMock()],
+    ...data,
   };
-}
+};
 
 export const evolutionChartSerieMock = (data?: EvolutionChartSerie): EvolutionChartSerie => {
   return {
     name: 'Serie 1',
     color: 'blue',
     type: EvolutionChartSerieTypes.Line,
-    values: [{
-      value: 10,
-      xLabel: '2021-01-01',
-      valueFormatted: 10
-    }, {
-      value: 20,
-      xLabel: '2021-01-02',
-      valueFormatted: 20
-    }],
-    ...data
-  }
-}
+    values: [
+      {
+        value: 10,
+        xLabel: '2021-01-01',
+        valueFormatted: 10,
+      },
+      {
+        value: 20,
+        xLabel: '2021-01-02',
+        valueFormatted: 20,
+      },
+    ],
+    ...data,
+  };
+};

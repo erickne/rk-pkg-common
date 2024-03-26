@@ -1,2 +1,2 @@
-export * from './progress-chart-dto'
-export * from './progress-chart'
+export * from './progress-chart';
+export * from './progress-chart-dto';

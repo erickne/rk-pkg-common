@@ -15,16 +15,17 @@ module.exports = {
   // testEnvironment: 'node',
   // preset: 'ts-jest',
   transform: {
-    '.+\\.ts$': 'ts-jest'
+      '.+\\.ts$': 'ts-jest',
   },
-  testResultsProcessor: "jest-junit",
+    testResultsProcessor: 'jest-junit',
   reporters: [
     'default',
     [
-      'jest-junit', {
-      outputDirectory: 'test-reports',
-      outputName: 'jest-junit.xml',
-    }
-    ]
-  ]
-}
+        'jest-junit',
+        {
+            outputDirectory: 'test-reports',
+            outputName: 'jest-junit.xml',
+        },
+    ],
+  ],
+};

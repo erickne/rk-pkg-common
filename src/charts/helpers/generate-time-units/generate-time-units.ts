@@ -1,71 +1,63 @@
-import {Moment} from "moment/moment";
-import moment from "moment";
-import {ChartGroupBy} from "../../chart";
+import { Moment } from 'moment/moment';
+import moment from 'moment';
+import { ChartGroupBy } from '../../chart';
 
 export interface TimeUnitsBetweenDates {
-  date: Moment,
-  label: string
+  date: Moment;
+  label: string;
 }
 
 export const generateTimeUnitsBetweenDates = ({
-                                                start, end, groupBy, format
-                                              }: {
-  start: Moment,
-  end: Moment,
-  groupBy: ChartGroupBy,
-  format?: string
+  start,
+  end,
+  groupBy,
+  format,
+}: {
+  start: Moment;
+  end: Moment;
+  groupBy: ChartGroupBy;
+  format?: string;
 }): TimeUnitsBetweenDates[] => {
   const result: TimeUnitsBetweenDates[] = [];
 
-
   if (start > end) {
-    throw new Error('Start date cannot be after end date')
+    throw new Error('Start date cannot be after end date');
   }
 
   if (groupBy === ChartGroupBy.Year) {
-
-    start.startOf('year')
-    const diff = end.diff(start, 'year')
+    start.startOf('year');
+    const diff = end.diff(start, 'year');
 
     for (let i = 0; i <= diff; i++) {
-
       result.push({
         date: moment.utc(start).startOf('year'),
-        label: start.format(format || 'YYYY')
+        label: start.format(format || 'YYYY'),
       });
       start = start.add(1, 'year');
     }
-
   } else if (groupBy === ChartGroupBy.Month) {
-
-    start.startOf('month')
-    const diff = end.diff(start, 'month')
+    start.startOf('month');
+    const diff = end.diff(start, 'month');
 
     for (let i = 0; i <= diff; i++) {
-
       result.push({
         date: moment.utc(start).startOf('month').startOf('day'),
-        label: start.format(format || 'YYYY-MM')
+        label: start.format(format || 'YYYY-MM'),
       });
       start = start.add(1, 'month');
     }
-
   } else if (groupBy === ChartGroupBy.Day) {
-
-
-    start.startOf('day')
-    const diff = end.diff(start, 'day')
+    start.startOf('day');
+    const diff = end.diff(start, 'day');
 
     for (let i = 0; i <= diff; i++) {
-
       result.push({
         date: moment.utc(start).startOf('day'),
-        label: start.format(format || 'YYYY-MM')
+        label: start.format(format || 'YYYY-MM'),
       });
       start = start.add(1, 'day');
     }
-
   }
 
   return result;
-}
+};
