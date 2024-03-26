@@ -35,3 +35,4 @@ lib
 /test-reports
 /test-reports/*
 /junit.xml
+/.npmrc
