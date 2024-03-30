@@ -36,3 +36,5 @@ lib
 /test-reports/*
 /junit.xml
 /.npmrc
+
+jest-erick-config.js
