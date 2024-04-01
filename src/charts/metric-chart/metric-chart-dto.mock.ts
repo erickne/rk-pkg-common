@@ -18,6 +18,7 @@ export const metricChartDTOMock = (
       color: 'blue',
       value: 50,
       valueFormatted: 50,
+      arrowDirection: ChartDirections.Up,
     },
     ...data,
   };
