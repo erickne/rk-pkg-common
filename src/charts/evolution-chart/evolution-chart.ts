@@ -37,6 +37,11 @@ export enum EvolutionChartSerieTypes {
 export interface EvolutionChartAddSerie {
   name: string;
   color: string;
+  colorOpacity?: number;
+  strokeDash?: number;
+  strokeWidth?: number;
+  strokeCurve?: strokeCurve;
+  makerSize?: number;
   type: EvolutionChartSerieTypes;
   values: {
     value: number;
@@ -44,9 +49,16 @@ export interface EvolutionChartAddSerie {
   }[];
 }
 
+export type strokeCurve = 'smooth' | 'straight' | 'stepline' | 'linestep' | 'monotoneCubic';
+
 export interface EvolutionChartSerie {
   name: string;
   color: string;
+  strokeWidth: number;
+  strokeCurve?: strokeCurve;
+  colorOpacity?: number;
+  makerSize?: number;
+  strokeDash?: number;
   type: EvolutionChartSerieTypes;
   values: {
     value: number;
@@ -110,6 +122,11 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
     const data: EvolutionChartSerie = {
       name: serie.name,
       color: serie.color,
+      strokeWidth: serie?.strokeWidth ?? 2,
+      strokeCurve: serie?.strokeCurve ?? 'smooth',
+      strokeDash: serie?.strokeDash ?? 0,
+      makerSize: serie?.makerSize ?? 0,
+      colorOpacity: serie?.colorOpacity ?? 0.8,
       type: serie.type,
       values,
     };
