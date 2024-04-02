@@ -7,6 +7,7 @@ export const chartNumberFormat = ({
   value: number;
   numberFormat?: ChartNumberFormat;
 }): string | number => {
+  if (!value) return '';
   switch (numberFormat.type) {
     case ChartNumberTypes.NumberFixed:
       return value.toFixed(numberFormat.digits);
