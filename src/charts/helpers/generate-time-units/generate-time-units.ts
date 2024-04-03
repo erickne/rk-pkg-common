@@ -53,7 +53,7 @@ export const generateTimeUnitsBetweenDates = ({
     for (let i = 0; i <= diff; i++) {
       result.push({
         date: moment.utc(start).startOf('day'),
-        label: start.format(format || 'YYYY-MM'),
+        label: start.format(format || 'YYYY-MM-DD'),
       });
       start = start.add(1, 'day');
     }

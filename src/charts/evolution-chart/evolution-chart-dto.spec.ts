@@ -10,7 +10,6 @@ describe('evolutionChartDTO', () => {
     // Arrange
     const data = evolutionChartDTOMock({
       groupBy: ChartGroupBy.Day,
-      xAxisValues: ['2021-01-01', '2021-02-01'],
       direction: ChartDirections.Up,
       series: [
         {
