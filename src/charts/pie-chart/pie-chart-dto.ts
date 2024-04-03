@@ -1,5 +1,5 @@
-import { chartConstructPropsDTO } from '../chart';
 import { PieChart, PieChartExportInterface } from './pie-chart';
+import { chartConstructPropsDTO } from '../chart/chart-dto';
 
 export const pieChartDTO = (data: PieChartExportInterface): PieChart => {
   const chart = new PieChart(chartConstructPropsDTO(data));

@@ -1,7 +1,7 @@
-import { ChartConstructPropsInterface, ChartTypes } from '../chart';
 import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
 import { chartRangeCalculatorMock } from '../helpers/chart-range-calculator/chart-range-calculator.mock';
 import { PieChart } from './pie-chart';
+import { ChartConstructPropsInterface, ChartTypes } from '../chart/chart';
 
 describe('PieChart', () => {
   test('should set the type property to "Pie" when creating a new instance', () => {
@@ -11,6 +11,7 @@ describe('PieChart', () => {
       range: chartRangeCalculatorMock(),
     };
     const pieChart = new PieChart(chartProps);
+
     expect(pieChart).toBeInstanceOf(PieChart);
     expect(pieChart.type).toBe(ChartTypes.Pie);
   });

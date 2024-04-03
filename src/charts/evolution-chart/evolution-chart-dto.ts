@@ -1,5 +1,5 @@
-import { chartConstructPropsDTO } from '../chart';
 import { EvolutionChart, EvolutionChartExportInterface } from './evolution-chart';
+import { chartConstructPropsDTO } from '../chart/chart-dto';
 
 export const evolutionChartDTO = (data: EvolutionChartExportInterface): EvolutionChart => {
   const chart = new EvolutionChart({

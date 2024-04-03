@@ -1,8 +1,8 @@
 import { pieChartDTO } from './pie-chart-dto';
-import { ChartTypes } from '../chart';
 import * as chartDTO from '../chart/chart-dto';
 import { pieChartDTOMock } from './pie-chart-dto.mock';
 import { PieChart } from './pie-chart';
+import { ChartTypes } from '../chart/chart';
 
 describe('pieChartDTO', () => {
   it('should return a PieChart object with the correct values set', () => {

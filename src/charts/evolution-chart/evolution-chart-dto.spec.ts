@@ -1,9 +1,9 @@
 import { evolutionChartDTO } from './evolution-chart-dto';
-import { ChartDirections, ChartGroupBy, ChartTypes } from '../chart';
 import * as chartDTO from '../chart/chart-dto';
 import { EvolutionChart, EvolutionChartSerieTypes } from './evolution-chart';
 import { evolutionChartDTOMock } from './evolution-chart-dto.mock';
-import { ChartRanges } from '../helpers';
+import { ChartDirections, ChartGroupBy, ChartTypes } from '../chart/chart';
+import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
 
 describe('evolutionChartDTO', () => {
   it('should return a EvolutionChart object with the correct values set', () => {

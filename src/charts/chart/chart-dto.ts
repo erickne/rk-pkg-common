@@ -3,17 +3,24 @@ import {
   ChartConstructPropsInterface,
   ChartExportInterface,
   ChartExportInterfaces,
-  ChartGroupBy,
   ChartRangeExportInterface,
   ChartTypes,
 } from './chart';
-import { ChartRangeInterface, ChartRanges } from '../helpers';
-import { progressChartDTO, ProgressChartExportInterface } from '../progress-chart';
 import { ChartException } from './chart-exception';
+import {
+  chartRangeCalculator,
+  ChartRangeInterface,
+  ChartRanges,
+} from '../helpers/chart-range-calculator/chart-range-calculator';
+import { progressChartDTO } from '../progress-chart/progress-chart-dto';
+import { pieChartDTO } from '../pie-chart/pie-chart-dto';
+import { metricChartDTO } from '../metric-chart/metric-chart-dto';
+import { evolutionChartDTO } from '../evolution-chart/evolution-chart-dto';
 import moment from 'moment';
-import { pieChartDTO, PieChartExportInterface } from '../pie-chart';
-import { metricChartDTO, MetricChartExportInterface } from '../metric-chart';
-import { evolutionChartDTO, EvolutionChartExportInterface } from '../evolution-chart';
+import { ProgressChartExportInterface } from '../progress-chart/progress-chart';
+import { PieChartExportInterface } from '../pie-chart/pie-chart';
+import { MetricChartExportInterface } from '../metric-chart/metric-chart';
+import { EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
 
 export const chartRangeDTO = (data: ChartRangeExportInterface): ChartRangeInterface => {
   if (!moment(data.actualDateStart).isValid()) {
@@ -38,14 +45,14 @@ export const chartRangeDTO = (data: ChartRangeExportInterface): ChartRangeInterf
   if (!data.actualDateEnd) {
     throw new ChartException('Invalid actual date end');
   }
-
+  const { defaultGroupBy } = chartRangeCalculator(ChartRanges[data.key]);
   return {
     key: ChartRanges[data.key],
     actualDateStart: moment(data.actualDateStart),
     actualDateEnd: moment(data.actualDateEnd),
     compareDateStart: data?.compareDateStart ? moment(data.compareDateStart) : null,
     compareDateEnd: data?.compareDateEnd ? moment(data.compareDateEnd) : null,
-    defaultGroupBy: ChartGroupBy.Month,
+    defaultGroupBy,
   };
 };
 

@@ -1,12 +1,18 @@
-import { ChartDirections, ChartException, ChartGroupBy, ChartNumberTypes } from '../chart';
 import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
-import { chartRangeCalculator, ChartRanges, TimeUnitsBetweenDates } from '../helpers';
+
 import {
   EvolutionChart,
   EvolutionChartAddSerie,
   EvolutionChartSerieTypes,
 } from './evolution-chart';
 import moment from 'moment';
+import { ChartDirections, ChartGroupBy, ChartNumberTypes } from '../chart/chart';
+import {
+  chartRangeCalculator,
+  ChartRanges,
+} from '../helpers/chart-range-calculator/chart-range-calculator';
+import { TimeUnitsBetweenDates } from '../helpers/generate-time-units/generate-time-units';
+import { ChartException } from '../chart/chart-exception';
 
 const makeSut = () => {
   return new EvolutionChart({

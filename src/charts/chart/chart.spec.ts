@@ -4,11 +4,11 @@ import {
   ChartMessageTypes,
   ChartNumberTypes,
 } from './chart';
-import { ChartRanges } from '../helpers';
 import { ChartStub } from './chart.stub';
 import moment from 'moment';
 import { chartConstructPropsMock } from './chart.mock';
 import { ChartException } from './chart-exception';
+import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
 
 const makeSut = (chartProps: ChartConstructPropsInterface) => {
   return {

@@ -1,5 +1,6 @@
 import moment, { Moment } from 'moment';
-import { ChartException, ChartGroupBy } from '../../chart';
+import { ChartGroupBy } from '../../chart/chart';
+import { ChartException } from '../../chart/chart-exception';
 
 export enum ChartRanges {
   Range7 = 'Range7',

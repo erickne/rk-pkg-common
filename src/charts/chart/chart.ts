@@ -1,9 +1,10 @@
-import { chartNumberFormat, ChartRangeInterface } from '../helpers';
 import moment from 'moment';
-import { ProgressChart, ProgressChartExportInterface } from '../progress-chart';
-import { MetricChart, MetricChartExportInterface } from '../metric-chart';
-import { PieChart, PieChartExportInterface } from '../pie-chart';
-import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart';
+import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
+import { ProgressChart, ProgressChartExportInterface } from '../progress-chart/progress-chart';
+import { PieChart, PieChartExportInterface } from '../pie-chart/pie-chart';
+import { MetricChart, MetricChartExportInterface } from '../metric-chart/metric-chart';
+import { ChartRangeInterface } from '../helpers/chart-range-calculator/chart-range-calculator';
+import { chartNumberFormat } from '../helpers/chart-number-format/chart-number-format';
 
 export type ChartExportInterfaces =
   | ChartExportInterface

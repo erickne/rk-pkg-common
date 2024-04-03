@@ -1,6 +1,6 @@
-import { ChartTypes } from '../chart';
 import { chartConstructPropsMock } from '../chart/chart.mock';
 import { ProgressChart } from './progress-chart';
+import { ChartTypes } from '../chart/chart';
 
 describe('ProgressChart', () => {
   test('should instantiate ProgressChart with ChartConstructInterface object', () => {

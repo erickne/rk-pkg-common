@@ -1,5 +1,5 @@
 import { chartRangeCalculator, ChartRangeInterface, ChartRanges } from './chart-range-calculator';
-import { ChartRangeExportInterface } from '../../chart';
+import { ChartRangeExportInterface } from '../../chart/chart';
 
 export const chartRangeCalculatorMock = (): ChartRangeInterface => {
   return chartRangeCalculator(ChartRanges.Range365);

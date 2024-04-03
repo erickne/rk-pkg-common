@@ -1,23 +1,26 @@
 import moment from 'moment';
 import {
   ChartExportInterface,
+  ChartGroupBy,
   ChartNumberTypes,
   ChartRangeExportInterface,
   ChartTypes,
 } from './chart';
-import { ChartRanges } from '../helpers';
+
 import * as chartDTOSpy from './chart-dto';
 import { chartConstructPropsDTO, chartDTO, chartRangeDTO } from './chart-dto';
-import { ProgressChart, ProgressChartExportInterface } from '../progress-chart';
+
 import { ChartException } from './chart-exception';
 import { chartExportMock } from './chart.mock';
 import { progressChartDTOMock } from '../progress-chart/progress-chart-dto.mock';
 import { pieChartDTOMock } from '../pie-chart/pie-chart-dto.mock';
-import { PieChart, PieChartExportInterface } from '../pie-chart';
 import { metricChartDTOMock } from '../metric-chart/metric-chart-dto.mock';
-import { MetricChart, MetricChartExportInterface } from '../metric-chart';
 import { evolutionChartDTOMock } from '../evolution-chart/evolution-chart-dto.mock';
-import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart';
+import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
+import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
+import { ProgressChart, ProgressChartExportInterface } from '../progress-chart/progress-chart';
+import { PieChart, PieChartExportInterface } from '../pie-chart/pie-chart';
+import { MetricChart, MetricChartExportInterface } from '../metric-chart/metric-chart';
 
 describe('chartDTO', () => {
   describe('chartConstructPropsDTO', () => {
@@ -88,7 +91,7 @@ describe('chartDTO', () => {
     it('should return a ChartRangeInterface object with the correct key, actualDateStart, and actualDateEnd properties', () => {
       // Arrange
       const data: ChartRangeExportInterface = {
-        key: 'Range7',
+        key: ChartRanges.Range7,
         actualDateStart: '2021-01-01',
         actualDateEnd: '2021-01-07',
       };
@@ -99,6 +102,7 @@ describe('chartDTO', () => {
       // Assert
       expect(result).toEqual({
         key: ChartRanges.Range7,
+        defaultGroupBy: ChartGroupBy.Day,
         actualDateStart: moment('2021-01-01'),
         actualDateEnd: moment('2021-01-07'),
         compareDateStart: null,
@@ -109,7 +113,7 @@ describe('chartDTO', () => {
     it('should return a ChartRangeInterface object with the correct compareDateStart and compareDateEnd properties', () => {
       // Arrange
       const data: ChartRangeExportInterface = {
-        key: 'Range7',
+        key: ChartRanges.Range7,
         actualDateStart: '2021-01-01',
         actualDateEnd: '2021-01-07',
         compareDateStart: '2020-12-25',
@@ -122,6 +126,7 @@ describe('chartDTO', () => {
       // Assert
       expect(result).toEqual({
         key: ChartRanges.Range7,
+        defaultGroupBy: ChartGroupBy.Day,
         actualDateStart: moment('2021-01-01'),
         actualDateEnd: moment('2021-01-07'),
         compareDateStart: moment('2020-12-25'),

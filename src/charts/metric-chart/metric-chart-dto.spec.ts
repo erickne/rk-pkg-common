@@ -1,8 +1,8 @@
 import { metricChartDTO } from './metric-chart-dto';
-import { ChartDirections, ChartNumberTypes, ChartTypes } from '../chart';
 import * as chartDTO from '../chart/chart-dto';
 import { metricChartDTOMock } from './metric-chart-dto.mock';
 import { MetricChart } from './metric-chart';
+import { ChartDirections, ChartNumberTypes, ChartTypes } from '../chart/chart';
 
 describe('metricChartDTO', () => {
   it('should return a MetricChart object with the correct values set', () => {

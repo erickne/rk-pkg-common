@@ -1,4 +1,5 @@
-import { ChartException, ChartNumberFormat, ChartNumberTypes } from '../../chart';
+import { ChartNumberFormat, ChartNumberTypes } from '../../chart/chart';
+import { ChartException } from '../../chart/chart-exception';
 
 export const chartNumberFormat = ({
   value,

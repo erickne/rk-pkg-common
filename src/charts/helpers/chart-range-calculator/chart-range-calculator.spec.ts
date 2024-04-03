@@ -1,5 +1,6 @@
 import { chartRangeCalculator, ChartRanges } from './chart-range-calculator';
 import moment from 'moment';
+import { ChartGroupBy } from '../../chart/chart';
 
 describe('chartRangeCalculator', () => {
   test('should return the expected object when given ChartRanges.Range7', () => {
@@ -7,6 +8,7 @@ describe('chartRangeCalculator', () => {
 
     expect(result).toEqual({
       key: ChartRanges.Range7,
+      defaultGroupBy: ChartGroupBy.Day,
       actualDateStart: moment().subtract(7, 'days').startOf('day'),
       actualDateEnd: moment().endOf('days'),
       compareDateStart: moment().subtract(15, 'days').startOf('day'),
@@ -29,6 +31,7 @@ describe('chartRangeCalculator', () => {
 
     expect(result).toEqual({
       key: ChartRanges.RangeCustom,
+      defaultGroupBy: ChartGroupBy.Month,
       actualDateStart,
       actualDateEnd,
       compareDateStart,

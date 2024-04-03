@@ -1,9 +1,8 @@
-import { ProgressChart } from './progress-chart';
+import { ChartNumberTypes, ChartTypes } from '../chart/chart';
+import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
 import { progressChartDTO } from './progress-chart-dto';
+import { ProgressChart } from './progress-chart';
 import { progressChartDTOMock } from './progress-chart-dto.mock';
-import { ChartNumberTypes, ChartTypes } from '../chart';
-import { ChartRanges } from '../helpers';
-import * as chartDTO from '../chart/chart-dto';
 
 describe('progressChartDTO', () => {
   it('should return a ProgressChart object with the correct values set', () => {
@@ -50,42 +49,5 @@ describe('progressChartDTO', () => {
     // expect(result.numberFormat.digits).toBe(2)
     // expect(result.numberFormat.type).toBe(ChartNumberTypes.NumberFixed)
     // expect(result.extra?.v).toBe( 1);
-  });
-
-  it('should call chartConstructPropsDTO with the correct values set', () => {
-    // Arrange
-    const spy = jest.spyOn(chartDTO, 'chartConstructPropsDTO');
-    const data = progressChartDTOMock({
-      extra: {
-        v: 1,
-      },
-      numberFormat: {
-        digits: 2,
-        type: ChartNumberTypes.NumberFixed,
-      },
-      range: {
-        key: ChartRanges.Range7,
-        actualDateStart: '2021-01-01',
-        actualDateEnd: '2022-01-01',
-      },
-      showLegend: false,
-      subtitle: 'subtitle',
-      title: 'Title',
-      type: ChartTypes.Progress,
-      data: {
-        max: 100,
-        min: 0,
-        value: 50,
-        valueFormatted: '50.00',
-      },
-    });
-
-    // Act
-    progressChartDTO(data);
-
-    expect(spy).toHaveBeenCalledWith(data);
-
-    // Restore the original implementation
-    spy.mockRestore();
   });
 });

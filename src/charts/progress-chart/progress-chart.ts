@@ -4,7 +4,7 @@ import {
   ChartExportInterface,
   ChartInterface,
   ChartTypes,
-} from '../chart';
+} from '../chart/chart';
 
 export interface ProgressChartInterface {
   max: number;
