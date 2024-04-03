@@ -1,4 +1,5 @@
 import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
+import * as chartDTOSpy from '../chart/chart-dto';
 
 import {
   EvolutionChart,
@@ -6,13 +7,14 @@ import {
   EvolutionChartSerieTypes,
 } from './evolution-chart';
 import moment from 'moment';
-import { ChartDirections, ChartGroupBy, ChartNumberTypes } from '../chart/chart';
+import { ChartDirections, ChartGroupBy, ChartNumberTypes, ChartTypes } from '../chart/chart';
 import {
   chartRangeCalculator,
   ChartRanges,
 } from '../helpers/chart-range-calculator/chart-range-calculator';
 import { TimeUnitsBetweenDates } from '../helpers/generate-time-units/generate-time-units';
 import { ChartException } from '../chart/chart-exception';
+import { evolutionChartMock } from './evolution-chart.mock';
 
 const makeSut = () => {
   return new EvolutionChart({
@@ -42,6 +44,7 @@ describe('EvolutionChart', () => {
 
     expect(e.range.actualDateStart).toBeInstanceOf(moment);
   });
+
   test('should create an instance of EvolutionChart with valid props', () => {
     const sut = makeSut();
 
@@ -159,5 +162,87 @@ describe('EvolutionChart', () => {
 
     // Expect the addSerie method to throw a ChartException
     expect(() => sut.addSerie(serie)).toThrow(ChartException);
+  });
+
+  describe('parse', () => {
+    it('should return a EvolutionChart object with the correct values set', () => {
+      // Arrange
+      const data = evolutionChartMock({
+        groupBy: ChartGroupBy.Day,
+        direction: ChartDirections.Up,
+        series: [
+          {
+            name: 'Serie 1',
+            color: 'blue',
+            type: EvolutionChartSerieTypes.Line,
+            values: [
+              {
+                value: 10,
+                xLabel: '2021-01-01',
+                valueFormatted: 10,
+              },
+              {
+                value: 20,
+                xLabel: '2021-01-02',
+                valueFormatted: 20,
+              },
+            ],
+          },
+          {
+            name: 'Serie 2',
+            color: 'blue',
+            type: EvolutionChartSerieTypes.Line,
+            values: [
+              {
+                value: 10,
+                xLabel: '2021-01-01',
+                valueFormatted: 10,
+              },
+              {
+                value: 20,
+                xLabel: '2021-01-02',
+                valueFormatted: 20,
+              },
+            ],
+          },
+        ],
+        range: {
+          key: ChartRanges.Range7,
+          actualDateStart: '2021-01-01',
+          actualDateEnd: '2021-01-07',
+        },
+      });
+
+      // Act
+      const result = EvolutionChart.parse(data);
+
+      // Assert
+      expect(result).toBeInstanceOf(EvolutionChart);
+      expect(result.type).toBe(ChartTypes.Evolution);
+      expect(result.direction).toBe(ChartDirections.Up);
+      expect(result.series.length).toBe(2);
+
+      expect(result.xAxisValues[0].date.format('YYYY-MM-DD')).toBe('2021-01-01');
+      expect(result.xAxisValues[1].date.format('YYYY-MM-DD')).toBe('2021-01-02');
+      expect(result.xAxisValues[2].date.format('YYYY-MM-DD')).toBe('2021-01-03');
+      expect(result.xAxisValues[3].date.format('YYYY-MM-DD')).toBe('2021-01-04');
+      expect(result.xAxisValues[4].date.format('YYYY-MM-DD')).toBe('2021-01-05');
+      expect(result.xAxisValues[5].date.format('YYYY-MM-DD')).toBe('2021-01-06');
+      expect(result.xAxisValues[6].date.format('YYYY-MM-DD')).toBe('2021-01-07');
+    });
+
+    it('should call chartConstructPropsDTO with the correct values set', () => {
+      // Arrange
+      const spy = jest.spyOn(chartDTOSpy, 'chartConstructPropsDTO');
+      const data = evolutionChartMock();
+
+      // Act
+      EvolutionChart.parse(data);
+
+      expect(spy).toHaveBeenCalledWith(data);
+
+      // Restore the original implementation
+      spy.mockRestore();
+    });
   });
 });

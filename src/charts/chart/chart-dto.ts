@@ -15,12 +15,11 @@ import {
 import { progressChartDTO } from '../progress-chart/progress-chart-dto';
 import { pieChartDTO } from '../pie-chart/pie-chart-dto';
 import { metricChartDTO } from '../metric-chart/metric-chart-dto';
-import { evolutionChartDTO } from '../evolution-chart/evolution-chart-dto';
 import moment from 'moment';
 import { ProgressChartExportInterface } from '../progress-chart/progress-chart';
 import { PieChartExportInterface } from '../pie-chart/pie-chart';
 import { MetricChartExportInterface } from '../metric-chart/metric-chart';
-import { EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
+import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
 
 export const chartRangeDTO = (data: ChartRangeExportInterface): ChartRangeInterface => {
   if (!moment(data.actualDateStart).isValid()) {
@@ -80,7 +79,7 @@ export const chartDTO = (data: ChartExportInterfaces): ChartClasses => {
     case ChartTypes.Metric:
       return metricChartDTO(data as MetricChartExportInterface);
     case ChartTypes.Evolution:
-      return evolutionChartDTO(data as EvolutionChartExportInterface);
+      return EvolutionChart.parse(data as EvolutionChartExportInterface);
     default:
       throw new ChartException('Invalid chart type');
   }

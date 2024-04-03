@@ -12,6 +12,7 @@ import {
   TimeUnitsBetweenDates,
 } from '../helpers/generate-time-units/generate-time-units';
 import { ChartException } from '../chart/chart-exception';
+import { chartConstructPropsDTO } from '../chart/chart-dto';
 
 export interface EvolutionChartInterface {
   groupBy: ChartGroupBy;
@@ -89,6 +90,20 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
         format: chartProps?.xAxisFormat,
       }),
     );
+  }
+
+  static parse(data: EvolutionChartExportInterface): EvolutionChart {
+    const chart = new EvolutionChart({
+      ...chartConstructPropsDTO(data),
+      direction: data.direction,
+      groupBy: data.groupBy,
+    });
+
+    for (const serie of data.series) {
+      chart.addSerie(serie);
+    }
+
+    return chart;
   }
 
   setXAxisValues(values: TimeUnitsBetweenDates[]) {

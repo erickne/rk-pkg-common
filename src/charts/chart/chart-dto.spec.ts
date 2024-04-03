@@ -15,7 +15,7 @@ import { chartExportMock } from './chart.mock';
 import { progressChartDTOMock } from '../progress-chart/progress-chart-dto.mock';
 import { pieChartDTOMock } from '../pie-chart/pie-chart-dto.mock';
 import { metricChartDTOMock } from '../metric-chart/metric-chart-dto.mock';
-import { evolutionChartDTOMock } from '../evolution-chart/evolution-chart-dto.mock';
+import { evolutionChartMock } from '../evolution-chart/evolution-chart.mock';
 import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
 import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
 import { ProgressChart, ProgressChartExportInterface } from '../progress-chart/progress-chart';
@@ -259,7 +259,7 @@ describe('chartDTO', () => {
 
     it('should return a EvolutionChart instance when given valid data for a Evolution chart', () => {
       // Arrange
-      const data: EvolutionChartExportInterface = evolutionChartDTOMock();
+      const data: EvolutionChartExportInterface = evolutionChartMock();
 
       // Act
       const result = chartDTO(data);
