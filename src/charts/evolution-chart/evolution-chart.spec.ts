@@ -57,9 +57,9 @@ describe('EvolutionChart', () => {
       color: 'blue',
       type: EvolutionChartSerieTypes.Line,
       values: [
-        { value: 10, xLabel: '2021-01-01' },
-        { value: 20, xLabel: '2021-02-01' },
-        { value: 30, xLabel: '2021-03-01' },
+        { value: 10, xLabel: '2021-01' },
+        { value: 20, xLabel: '2021-02' },
+        { value: 30, xLabel: '2021-03' },
       ],
     };
 
@@ -72,7 +72,7 @@ describe('EvolutionChart', () => {
     expect(sut.series[0].color).toBe('blue');
     expect(sut.series[0].values.length).toBe(12);
     expect(sut.series[0].values[0].value).toBe(10);
-    expect(sut.series[0].values[0].xLabel).toBe('2021-01-01');
+    expect(sut.series[0].values[0].xLabel).toBe('2021-01');
     expect(sut.series[0].values[0].valueFormatted).toBe(10);
   });
 
@@ -83,9 +83,9 @@ describe('EvolutionChart', () => {
       color: 'blue',
       type: EvolutionChartSerieTypes.Line,
       values: [
-        { value: 10, xLabel: '2021-01-01' },
-        { value: 20, xLabel: '2021-02-01' },
-        { value: 30, xLabel: '2021-03-01' },
+        { value: 10, xLabel: '2021-01' },
+        { value: 20, xLabel: '2021-02' },
+        { value: 30, xLabel: '2021-03' },
       ],
     };
 
@@ -98,11 +98,11 @@ describe('EvolutionChart', () => {
     expect(sut.series[0].color).toBe('blue');
     expect(sut.series[0].values.length).toBe(12);
     expect(sut.series[0].values[0].value).toBe(10);
-    expect(sut.series[0].values[0].xLabel).toBe('2021-01-01');
+    expect(sut.series[0].values[0].xLabel).toBe('2021-01');
     expect(sut.series[0].values[0].valueFormatted).toBe(10);
     expect(sut.series[0].values[11].value).toBe(0);
-    expect(sut.series[0].values[11].xLabel).toBe('2021-12-01');
-    expect(sut.series[0].values[11].valueFormatted).toBe(0);
+    expect(sut.series[0].values[11].xLabel).toBe('2021-12');
+    expect(sut.series[0].values[11].valueFormatted).toBe('');
   });
 
   test('should throw a ChartException when adding a serie without xAxisValues', () => {

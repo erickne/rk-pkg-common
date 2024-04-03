@@ -54,7 +54,7 @@ export type strokeCurve = 'smooth' | 'straight' | 'stepline' | 'linestep' | 'mon
 export interface EvolutionChartSerie {
   name: string;
   color: string;
-  strokeWidth: number;
+  strokeWidth?: number;
   strokeCurve?: strokeCurve;
   colorOpacity?: number;
   makerSize?: number;
