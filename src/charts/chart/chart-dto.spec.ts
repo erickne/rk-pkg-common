@@ -13,7 +13,7 @@ import { chartConstructPropsDTO, chartDTO, chartRangeDTO } from './chart-dto';
 import { ChartException } from './chart-exception';
 import { chartExportMock } from './chart.mock';
 import { progressChartDTOMock } from '../progress-chart/progress-chart-dto.mock';
-import { pieChartDTOMock } from '../pie-chart/pie-chart-dto.mock';
+import { pieChartMock } from '../pie-chart/pie-chart.mock';
 import { metricChartDTOMock } from '../metric-chart/metric-chart-dto.mock';
 import { evolutionChartMock } from '../evolution-chart/evolution-chart.mock';
 import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
@@ -237,7 +237,7 @@ describe('chartDTO', () => {
 
     it('should return a PieChart instance when given valid data for a Pie chart', () => {
       // Arrange
-      const data: PieChartExportInterface = pieChartDTOMock();
+      const data: PieChartExportInterface = pieChartMock();
 
       // Act
       const result = chartDTO(data);

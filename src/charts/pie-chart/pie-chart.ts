@@ -5,6 +5,7 @@ import {
   ChartInterface,
   ChartTypes,
 } from '../chart/chart';
+import { chartConstructPropsDTO } from '../chart/chart-dto';
 
 export interface PieChartInterface {
   type: ChartTypes;
@@ -38,6 +39,16 @@ export class PieChart extends Chart implements PieChartInterface, ChartInterface
   constructor(chartProps: ChartConstructPropsInterface) {
     super(chartProps);
     this.type = ChartTypes.Pie;
+  }
+
+  static parse(data: PieChartExportInterface): PieChart {
+    const chart = new PieChart(chartConstructPropsDTO(data));
+
+    for (const serie of data.series) {
+      chart.addSerie(serie);
+    }
+
+    return chart;
   }
 
   addSerie({ value, name, color, key }: PieChartAddSerieInterface) {

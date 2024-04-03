@@ -3,9 +3,7 @@ import { chartExportMock } from '../chart/chart.mock';
 import { faker } from '@faker-js/faker';
 import { ChartTypes } from '../chart/chart';
 
-export const pieChartDTOMock = (
-  data?: Partial<PieChartExportInterface>,
-): PieChartExportInterface => {
+export const pieChartMock = (data?: Partial<PieChartExportInterface>): PieChartExportInterface => {
   const series = data?.series || [pieChartSerieMock(), pieChartSerieMock()];
   return {
     ...chartExportMock(),
