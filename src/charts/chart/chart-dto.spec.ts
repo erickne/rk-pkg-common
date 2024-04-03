@@ -14,7 +14,7 @@ import { ChartException } from './chart-exception';
 import { chartExportMock } from './chart.mock';
 import { progressChartMock } from '../progress-chart/progress-chart.mock';
 import { pieChartMock } from '../pie-chart/pie-chart.mock';
-import { metricChartDTOMock } from '../metric-chart/metric-chart-dto.mock';
+import { metricChartMock } from '../metric-chart/metric-chart.mock';
 import { evolutionChartMock } from '../evolution-chart/evolution-chart.mock';
 import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
 import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
@@ -248,7 +248,7 @@ describe('chartDTO', () => {
 
     it('should return a MetricChart instance when given valid data for a Metric chart', () => {
       // Arrange
-      const data: MetricChartExportInterface = metricChartDTOMock();
+      const data: MetricChartExportInterface = metricChartMock();
 
       // Act
       const result = chartDTO(data);

@@ -12,11 +12,10 @@ import {
   ChartRangeInterface,
   ChartRanges,
 } from '../helpers/chart-range-calculator/chart-range-calculator';
-import { metricChartDTO } from '../metric-chart/metric-chart-dto';
 import moment from 'moment';
 import { ProgressChart, ProgressChartExportInterface } from '../progress-chart/progress-chart';
 import { PieChart, PieChartExportInterface } from '../pie-chart/pie-chart';
-import { MetricChartExportInterface } from '../metric-chart/metric-chart';
+import { MetricChart, MetricChartExportInterface } from '../metric-chart/metric-chart';
 import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
 
 export const chartRangeDTO = (data: ChartRangeExportInterface): ChartRangeInterface => {
@@ -75,7 +74,7 @@ export const chartDTO = (data: ChartExportInterfaces): ChartClasses => {
     case ChartTypes.Pie:
       return PieChart.parse(data as PieChartExportInterface);
     case ChartTypes.Metric:
-      return metricChartDTO(data as MetricChartExportInterface);
+      return MetricChart.parse(data as MetricChartExportInterface);
     case ChartTypes.Evolution:
       return EvolutionChart.parse(data as EvolutionChartExportInterface);
     default:

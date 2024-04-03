@@ -10,8 +10,7 @@ export * from './charts/helpers/chart-range-calculator/chart-range-calculator.mo
 export * from './charts/helpers/chart-range-filters/chart-range-filters';
 export * from './charts/helpers/generate-time-units/generate-time-units';
 export * from './charts/metric-chart/metric-chart';
-export * from './charts/metric-chart/metric-chart-dto';
-export * from './charts/metric-chart/metric-chart-dto.mock';
+export * from './charts/metric-chart/metric-chart.mock';
 export * from './charts/pie-chart/pie-chart';
 export * from './charts/pie-chart/pie-chart.mock';
 export * from './charts/progress-chart/progress-chart';

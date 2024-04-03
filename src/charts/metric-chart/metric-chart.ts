@@ -8,6 +8,7 @@ import {
   ChartTypes,
 } from '../chart/chart';
 import { chartNumberFormat } from '../helpers/chart-number-format/chart-number-format';
+import { chartConstructPropsDTO } from '../chart/chart-dto';
 
 export interface MetricChartInterface {
   comparisonValue?: number;
@@ -59,6 +60,18 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
     this.ratioNumberFormat = chartProps.ratioNumberFormat;
     this.direction = chartProps.direction;
     this.type = ChartTypes.Metric;
+  }
+
+  static parse(data: MetricChartExportInterface): MetricChart {
+    const chart = new MetricChart({
+      ...chartConstructPropsDTO(data),
+      direction: data.direction,
+      ratioNumberFormat: data.ratioNumberFormat,
+    });
+
+    chart.setValue(data.data);
+
+    return chart;
   }
 
   setValue({

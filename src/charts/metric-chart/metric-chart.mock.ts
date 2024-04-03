@@ -2,7 +2,7 @@ import { MetricChartExportInterface } from './metric-chart';
 import { chartExportMock, chartNumberFormatMock } from '../chart/chart.mock';
 import { ChartDirections, ChartTypes } from '../chart/chart';
 
-export const metricChartDTOMock = (
+export const metricChartMock = (
   data?: Partial<MetricChartExportInterface>,
 ): MetricChartExportInterface => {
   return {
