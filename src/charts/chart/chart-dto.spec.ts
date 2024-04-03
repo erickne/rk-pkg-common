@@ -12,7 +12,7 @@ import { chartConstructPropsDTO, chartDTO, chartRangeDTO } from './chart-dto';
 
 import { ChartException } from './chart-exception';
 import { chartExportMock } from './chart.mock';
-import { progressChartDTOMock } from '../progress-chart/progress-chart-dto.mock';
+import { progressChartMock } from '../progress-chart/progress-chart.mock';
 import { pieChartMock } from '../pie-chart/pie-chart.mock';
 import { metricChartDTOMock } from '../metric-chart/metric-chart-dto.mock';
 import { evolutionChartMock } from '../evolution-chart/evolution-chart.mock';
@@ -226,7 +226,7 @@ describe('chartDTO', () => {
   describe('chartDTO', () => {
     it('should return a ProgressChart instance when given valid data for a Progress chart', () => {
       // Arrange
-      const data: ProgressChartExportInterface = progressChartDTOMock();
+      const data: ProgressChartExportInterface = progressChartMock();
 
       // Act
       const result = chartDTO(data);

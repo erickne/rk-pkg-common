@@ -2,7 +2,7 @@ import { ProgressChartExportInterface } from './progress-chart';
 import { chartExportMock } from '../chart/chart.mock';
 import { ChartTypes } from '../chart/chart';
 
-export const progressChartDTOMock = (
+export const progressChartMock = (
   data?: Partial<ProgressChartExportInterface>,
 ): ProgressChartExportInterface => {
   return {

@@ -15,5 +15,4 @@ export * from './charts/metric-chart/metric-chart-dto.mock';
 export * from './charts/pie-chart/pie-chart';
 export * from './charts/pie-chart/pie-chart.mock';
 export * from './charts/progress-chart/progress-chart';
-export * from './charts/progress-chart/progress-chart-dto';
-export * from './charts/progress-chart/progress-chart-dto.mock';
+export * from './charts/progress-chart/progress-chart.mock';

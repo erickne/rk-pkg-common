@@ -5,6 +5,7 @@ import {
   ChartInterface,
   ChartTypes,
 } from '../chart/chart';
+import { chartConstructPropsDTO } from '../chart/chart-dto';
 
 export interface ProgressChartInterface {
   max: number;
@@ -31,6 +32,14 @@ export class ProgressChart extends Chart implements ProgressChartInterface, Char
   constructor(chartProps: ChartConstructPropsInterface) {
     super(chartProps);
     this.type = ChartTypes.Progress;
+  }
+
+  static parse(data: ProgressChartExportInterface): ProgressChart {
+    const chart = new ProgressChart(chartConstructPropsDTO(data));
+
+    chart.setValue(data.data);
+
+    return chart;
   }
 
   setValue({
