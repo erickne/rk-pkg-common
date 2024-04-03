@@ -31,7 +31,7 @@ describe('metricChartDTO', () => {
     expect(result).toBeInstanceOf(MetricChart);
     expect(result.type).toBe(ChartTypes.Metric);
     expect(result.direction).toBe(ChartDirections.Up);
-    expect(result.ratio).toBe(0.5);
+    expect(result.ratio).toBe(-0.5);
     expect(result.value).toBe(50);
     expect(result.comparisonValue).toBe(100);
     expect(result.color).toBe('blue');

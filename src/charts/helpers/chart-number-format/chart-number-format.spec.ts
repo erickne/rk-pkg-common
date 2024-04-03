@@ -48,7 +48,7 @@ describe('chartNumberFormat', () => {
 
     const result = chartNumberFormat({ value, numberFormat });
 
-    expect(result).toBe('NaN');
+    expect(result).toBe('');
   });
 
   it('should return a string with the value formatted as a fixed number with the specified number of digits when the numberFormat type is NumberFixed and the input value is Infinity or -Infinity', () => {

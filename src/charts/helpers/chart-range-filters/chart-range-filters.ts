@@ -11,7 +11,7 @@ interface FieldInterface {
 }
 
 export interface RangeFilterInterface {
-  value: string;
+  value: ChartRanges;
   name: string;
   fields: FieldInterface[];
 }
