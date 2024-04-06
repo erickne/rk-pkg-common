@@ -1,20 +1,4 @@
 import * as Helpers from './helpers';
+import * as Charts from './charts';
 
-export { Helpers };
-export * from './charts/chart/chart';
-export * from './charts/chart/chart-dto';
-export * from './charts/chart/chart-exception';
-export * from './charts/evolution-chart/evolution-chart';
-export * from './charts/evolution-chart/evolution-chart';
-export * from './charts/evolution-chart/evolution-chart.mock';
-export * from './charts/helpers/chart-number-format/chart-number-format';
-export * from './charts/helpers/chart-range-calculator/chart-range-calculator';
-export * from './charts/helpers/chart-range-calculator/chart-range-calculator.mock';
-export * from './charts/helpers/chart-range-filters/chart-range-filters';
-export * from './charts/helpers/generate-time-units/generate-time-units';
-export * from './charts/metric-chart/metric-chart';
-export * from './charts/metric-chart/metric-chart.mock';
-export * from './charts/pie-chart/pie-chart';
-export * from './charts/pie-chart/pie-chart.mock';
-export * from './charts/progress-chart/progress-chart';
-export * from './charts/progress-chart/progress-chart.mock';
+export { Charts, Helpers };
