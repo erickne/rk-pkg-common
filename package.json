@@ -12,7 +12,8 @@
     "test:ci:jenkins": "npm test -- -c jest-ci-config.js --coverage",
     "rk-publish": "npm version patch ; yarn build ; npm publish",
     "prepare": "husky install",
-    "typedoc": "typedoc src/index.ts"
+    "typedoc": "typedoc src/index.ts",
+    "circular-deps": "dpdm --no-warning --no-tree ./src/index.ts"
   },
   "keywords": [],
   "author": "",
