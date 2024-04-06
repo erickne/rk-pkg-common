@@ -1,3 +1,6 @@
+import * as Helpers from './helpers';
+
+export { Helpers };
 export * from './charts/chart/chart';
 export * from './charts/chart/chart-dto';
 export * from './charts/chart/chart-exception';
