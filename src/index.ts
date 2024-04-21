@@ -1,1 +1,5 @@
-export * from './charts'
+import * as Charts from './charts';
+
+export {
+  Charts
+}
