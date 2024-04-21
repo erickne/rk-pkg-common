@@ -1,4 +1,4 @@
-import { FilesizeConverter } from './filesize-converter';
+import {FilesizeConverter} from './filesize-converter';
 
 describe('FileSizeConverter', () => {
   // Should convert bytes to KB

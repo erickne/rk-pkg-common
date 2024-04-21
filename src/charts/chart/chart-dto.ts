@@ -6,17 +6,17 @@ import {
   ChartRangeExportInterface,
   ChartTypes,
 } from './chart';
-import { ChartException } from './chart-exception';
+import {ChartException} from './chart-exception';
 import {
   chartRangeCalculator,
   ChartRangeInterface,
   ChartRanges,
 } from '../helpers/chart-range-calculator/chart-range-calculator';
 import moment from 'moment';
-import { ProgressChart, ProgressChartExportInterface } from '../progress-chart/progress-chart';
-import { PieChart, PieChartExportInterface } from '../pie-chart/pie-chart';
-import { MetricChart, MetricChartExportInterface } from '../metric-chart/metric-chart';
-import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
+import {ProgressChart, ProgressChartExportInterface} from '../progress-chart/progress-chart';
+import {PieChart, PieChartExportInterface} from '../pie-chart/pie-chart';
+import {MetricChart, MetricChartExportInterface} from '../metric-chart/metric-chart';
+import {EvolutionChart, EvolutionChartExportInterface} from '../evolution-chart/evolution-chart';
 
 export const chartRangeDTO = (data: ChartRangeExportInterface): ChartRangeInterface => {
   if (!moment(data.actualDateStart).isValid()) {

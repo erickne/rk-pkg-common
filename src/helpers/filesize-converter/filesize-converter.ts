@@ -1,4 +1,4 @@
-import { NumberFormatter } from '../number-formatter/number-formatter';
+import {NumberFormatter} from '../number-formatter/number-formatter';
 
 export class FilesizeConverter {
   /**

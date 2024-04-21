@@ -1,9 +1,3 @@
-import {MetricChart, MetricChartExportInterface, MetricChartInterface} from './metric-chart'
-import {metricChartDTO} from './metric-chart-dto'
+import {MetricChart, MetricChartExportInterface, MetricChartInterface} from './metric-chart';
 
-export {
-  MetricChart,
-  MetricChartInterface,
-  MetricChartExportInterface,
-  metricChartDTO
-}
+export {MetricChart, MetricChartExportInterface, MetricChartInterface};

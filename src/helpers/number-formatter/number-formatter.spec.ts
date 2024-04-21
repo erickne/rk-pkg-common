@@ -1,4 +1,4 @@
-import { NumberFormatter, NumberFormatTypes } from './number-formatter';
+import {NumberFormatter, NumberFormatTypes} from './number-formatter';
 
 describe('NumberFormatter', () => {
   describe('format', () => {

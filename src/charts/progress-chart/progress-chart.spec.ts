@@ -1,8 +1,8 @@
-import { chartConstructPropsMock } from '../chart/chart.mock';
-import { ProgressChart } from './progress-chart';
-import { ChartNumberTypes, ChartTypes } from '../chart/chart';
-import { progressChartMock } from './progress-chart.mock';
-import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
+import {chartConstructPropsMock} from '../chart/chart.mock';
+import {ProgressChart} from './progress-chart';
+import {ChartNumberTypes, ChartTypes} from '../chart/chart';
+import {progressChartMock} from './progress-chart.mock';
+import {ChartRanges} from '../helpers/chart-range-calculator/chart-range-calculator';
 
 describe('ProgressChart', () => {
   test('should instantiate ProgressChart with ChartConstructInterface object', () => {

@@ -12,28 +12,28 @@ import {
   ChartNumberFormat,
   ChartNumberTypes,
   ChartRangeExportInterface,
-  ChartTypes
-} from './chart'
-import {chartConstructPropsDTO, chartDTO, chartRangeDTO} from './chart-dto'
-import {ChartException} from './chart-exception'
+  ChartTypes,
+} from './chart';
+import {chartConstructPropsDTO, chartDTO, chartRangeDTO} from './chart-dto';
+import {ChartException} from './chart-exception';
 
 export {
   Chart,
   ChartClasses,
+  chartConstructPropsDTO,
   ChartConstructPropsInterface,
-  ChartExportInterface,
   ChartDirections,
-  ChartGroupBy,
+  chartDTO,
+  ChartException,
+  ChartExportInterface,
   ChartExportInterfaces,
+  ChartGroupBy,
   ChartInterface,
   ChartMessage,
   ChartMessageTypes,
-  ChartNumberTypes,
-  ChartTypes,
   ChartNumberFormat,
-  ChartRangeExportInterface,
-  chartConstructPropsDTO,
-  chartDTO,
+  ChartNumberTypes,
   chartRangeDTO,
-  ChartException
-}
+  ChartRangeExportInterface,
+  ChartTypes,
+};

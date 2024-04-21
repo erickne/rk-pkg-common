@@ -1,4 +1,4 @@
-import { EnvironmentVariables } from '../environment-variables/environment-variables';
+import {EnvironmentVariables} from '../environment-variables/environment-variables';
 
 export enum NumberFormatTypes {
   Number = 'number',

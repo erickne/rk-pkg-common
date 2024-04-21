@@ -1,6 +1,6 @@
-import { MetricChartExportInterface } from './metric-chart';
-import { chartExportMock, chartNumberFormatMock } from '../chart/chart.mock';
-import { ChartDirections, ChartTypes } from '../chart/chart';
+import {MetricChartExportInterface} from './metric-chart';
+import {chartExportMock, chartNumberFormatMock} from '../chart/chart.mock';
+import {ChartDirections, ChartTypes} from '../chart/chart';
 
 export const metricChartMock = (
   data?: Partial<MetricChartExportInterface>,

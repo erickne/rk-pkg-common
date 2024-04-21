@@ -1,7 +1,3 @@
-import {PieChart, PieChartExportInterface, PieChartInterface, PieChartSerieInterface} from './pie-chart'
-import {pieChartDTO} from './pie-chart-dto'
+import {PieChart, PieChartExportInterface, PieChartInterface, PieChartSerieInterface,} from './pie-chart';
 
-export {
-  pieChartDTO,
-  PieChart, PieChartInterface, PieChartExportInterface, PieChartSerieInterface
-}
+export {PieChart, PieChartExportInterface, PieChartInterface, PieChartSerieInterface};

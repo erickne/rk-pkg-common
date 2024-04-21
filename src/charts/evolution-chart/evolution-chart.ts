@@ -11,8 +11,8 @@ import {
   generateTimeUnitsBetweenDates,
   TimeUnitsBetweenDates,
 } from '../helpers/generate-time-units/generate-time-units';
-import { ChartException } from '../chart/chart-exception';
-import { chartConstructPropsDTO } from '../chart/chart-dto';
+import {ChartException} from '../chart/chart-exception';
+import {chartConstructPropsDTO} from '../chart/chart-dto';
 
 export interface EvolutionChartInterface {
   groupBy: ChartGroupBy;

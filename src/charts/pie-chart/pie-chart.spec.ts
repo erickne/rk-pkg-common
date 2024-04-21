@@ -1,8 +1,8 @@
-import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
-import { chartRangeCalculatorMock } from '../helpers/chart-range-calculator/chart-range-calculator.mock';
-import { PieChart } from './pie-chart';
-import { ChartConstructPropsInterface, ChartTypes } from '../chart/chart';
-import { pieChartMock } from './pie-chart.mock';
+import {chartConstructPropsMock, chartNumberFormatMock} from '../chart/chart.mock';
+import {chartRangeCalculatorMock} from '../helpers/chart-range-calculator/chart-range-calculator.mock';
+import {PieChart} from './pie-chart';
+import {ChartConstructPropsInterface, ChartTypes} from '../chart/chart';
+import {pieChartMock} from './pie-chart.mock';
 import * as chartDTOSpy from '../chart/chart-dto';
 
 describe('PieChart', () => {

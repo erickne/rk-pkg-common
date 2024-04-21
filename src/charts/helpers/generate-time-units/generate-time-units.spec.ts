@@ -1,6 +1,6 @@
 import moment from 'moment';
-import { generateTimeUnitsBetweenDates } from './generate-time-units';
-import { ChartGroupBy } from '../../chart/chart';
+import {generateTimeUnitsBetweenDates} from './generate-time-units';
+import {ChartGroupBy} from '../../chart/chart';
 
 describe('generateTimeUnitsBetweenDates', () => {
   test('should generate an array with the correct length when the time unit is "days"', () => {

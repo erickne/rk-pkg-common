@@ -1,7 +1,7 @@
-import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
-import { MetricChart } from './metric-chart';
-import { ChartDirections, ChartNumberTypes, ChartTypes } from '../chart/chart';
-import { metricChartMock } from './metric-chart.mock';
+import {chartConstructPropsMock, chartNumberFormatMock} from '../chart/chart.mock';
+import {MetricChart} from './metric-chart';
+import {ChartDirections, ChartNumberTypes, ChartTypes} from '../chart/chart';
+import {metricChartMock} from './metric-chart.mock';
 import * as chartDTOSpy from '../chart/chart-dto';
 
 const makeSut = () => {

@@ -1,7 +1,7 @@
-import { PieChartExportInterface, PieChartSerieInterface } from './pie-chart';
-import { chartExportMock } from '../chart/chart.mock';
-import { faker } from '@faker-js/faker';
-import { ChartTypes } from '../chart/chart';
+import {PieChartExportInterface, PieChartSerieInterface} from './pie-chart';
+import {chartExportMock} from '../chart/chart.mock';
+import {faker} from '@faker-js/faker';
+import {ChartTypes} from '../chart/chart';
 
 export const pieChartMock = (data?: Partial<PieChartExportInterface>): PieChartExportInterface => {
   const series = data?.series || [pieChartSerieMock(), pieChartSerieMock()];

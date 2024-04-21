@@ -1,5 +1,5 @@
-import { chartNumberFormat } from './chart-number-format';
-import { ChartNumberTypes } from '../../chart/chart';
+import {chartNumberFormat} from './chart-number-format';
+import {ChartNumberTypes} from '../../chart/chart';
 
 describe('chartNumberFormat', () => {
   it('should return a string with the value formatted as a fixed number with the specified number of digits when the numberFormat type is NumberFixed', () => {

@@ -1,26 +1,20 @@
 import moment from 'moment';
-import {
-  ChartExportInterface,
-  ChartGroupBy,
-  ChartNumberTypes,
-  ChartRangeExportInterface,
-  ChartTypes,
-} from './chart';
+import {ChartExportInterface, ChartGroupBy, ChartNumberTypes, ChartRangeExportInterface, ChartTypes,} from './chart';
 
 import * as chartDTOSpy from './chart-dto';
-import { chartConstructPropsDTO, chartDTO, chartRangeDTO } from './chart-dto';
+import {chartConstructPropsDTO, chartDTO, chartRangeDTO} from './chart-dto';
 
-import { ChartException } from './chart-exception';
-import { chartExportMock } from './chart.mock';
-import { progressChartMock } from '../progress-chart/progress-chart.mock';
-import { pieChartMock } from '../pie-chart/pie-chart.mock';
-import { metricChartMock } from '../metric-chart/metric-chart.mock';
-import { evolutionChartMock } from '../evolution-chart/evolution-chart.mock';
-import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
-import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
-import { ProgressChart, ProgressChartExportInterface } from '../progress-chart/progress-chart';
-import { PieChart, PieChartExportInterface } from '../pie-chart/pie-chart';
-import { MetricChart, MetricChartExportInterface } from '../metric-chart/metric-chart';
+import {ChartException} from './chart-exception';
+import {chartExportMock} from './chart.mock';
+import {progressChartMock} from '../progress-chart/progress-chart.mock';
+import {pieChartMock} from '../pie-chart/pie-chart.mock';
+import {metricChartMock} from '../metric-chart/metric-chart.mock';
+import {evolutionChartMock} from '../evolution-chart/evolution-chart.mock';
+import {EvolutionChart, EvolutionChartExportInterface} from '../evolution-chart/evolution-chart';
+import {ChartRanges} from '../helpers/chart-range-calculator/chart-range-calculator';
+import {ProgressChart, ProgressChartExportInterface} from '../progress-chart/progress-chart';
+import {PieChart, PieChartExportInterface} from '../pie-chart/pie-chart';
+import {MetricChart, MetricChartExportInterface} from '../metric-chart/metric-chart';
 
 describe('chartDTO', () => {
   describe('chartConstructPropsDTO', () => {

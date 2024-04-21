@@ -5,17 +5,15 @@ import {
   EvolutionChartExportInterface,
   EvolutionChartInterface,
   EvolutionChartSerie,
-  EvolutionChartSerieTypes
-} from './evolution-chart'
-import {evolutionChartDTO} from './evolution-chart-dto'
+  EvolutionChartSerieTypes,
+} from './evolution-chart';
 
 export {
   EvolutionChart,
   EvolutionChartAddSerie,
-  EvolutionChartSerieTypes,
   EvolutionChartConstructInterface,
   EvolutionChartExportInterface,
   EvolutionChartInterface,
   EvolutionChartSerie,
-  evolutionChartDTO
-}
+  EvolutionChartSerieTypes,
+};

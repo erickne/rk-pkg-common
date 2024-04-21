@@ -7,8 +7,8 @@ import {
   ChartNumberFormat,
   ChartTypes,
 } from '../chart/chart';
-import { chartNumberFormat } from '../helpers/chart-number-format/chart-number-format';
-import { chartConstructPropsDTO } from '../chart/chart-dto';
+import {chartNumberFormat} from '../helpers/chart-number-format/chart-number-format';
+import {chartConstructPropsDTO} from '../chart/chart-dto';
 
 export interface MetricChartInterface {
   comparisonValue?: number;

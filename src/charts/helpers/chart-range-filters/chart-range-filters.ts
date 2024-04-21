@@ -1,4 +1,4 @@
-import { ChartRanges } from '../chart-range-calculator/chart-range-calculator';
+import {ChartRanges} from '../chart-range-calculator/chart-range-calculator';
 
 interface FieldInterface {
   field: string;
