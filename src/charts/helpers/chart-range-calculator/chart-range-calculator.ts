@@ -1,5 +1,6 @@
-import moment, {Moment} from "moment";
-import {ChartException, ChartGroupBy} from "../../chart";
+import moment, { Moment } from 'moment';
+import { ChartGroupBy } from '../../chart/chart';
+import { ChartException } from '../../chart/chart-exception';
 
 export enum ChartRanges {
   Range7 = 'Range7',
@@ -20,22 +21,25 @@ export enum ChartRanges {
 }
 
 interface ChartCustomRangeInterface {
-  actualDateStart: Moment
-  actualDateEnd: Moment
-  compareDateStart?: Moment | null
-  compareDateEnd?: Moment | null
+  actualDateStart: Moment;
+  actualDateEnd: Moment;
+  compareDateStart?: Moment | null;
+  compareDateEnd?: Moment | null;
 }
 
 export interface ChartRangeInterface {
-  key: ChartRanges
-  actualDateStart: Moment
-  actualDateEnd: Moment
-  compareDateStart?: Moment | null
-  compareDateEnd?: Moment | null
-  defaultGroupBy: ChartGroupBy
+  key: ChartRanges;
+  actualDateStart: Moment;
+  actualDateEnd: Moment;
+  compareDateStart?: Moment | null;
+  compareDateEnd?: Moment | null;
+  defaultGroupBy: ChartGroupBy;
 }
 
-export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCustomRangeInterface): ChartRangeInterface => {
+export const chartRangeCalculator = (
+  range: ChartRanges,
+  customRange?: ChartCustomRangeInterface,
+): ChartRangeInterface => {
   switch (range) {
     case ChartRanges.Range7:
       return {
@@ -45,7 +49,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(15, 'days').startOf('day'),
         compareDateEnd: moment().subtract(8, 'days').endOf('days'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.Range15:
       return {
         key: range,
@@ -54,7 +58,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(31, 'days').startOf('day'),
         compareDateEnd: moment().subtract(16, 'days').endOf('days'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.Range30:
       return {
         key: range,
@@ -63,7 +67,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(61, 'days').startOf('day'),
         compareDateEnd: moment().subtract(31, 'days').endOf('days'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.Range60:
       return {
         key: range,
@@ -72,25 +76,33 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(121, 'days').startOf('day'),
         compareDateEnd: moment().subtract(61, 'days').endOf('days'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.Range180:
       return {
         key: range,
         actualDateStart: moment().subtract(180, 'days').startOf('day'),
         actualDateEnd: moment().endOf('days'),
-        compareDateStart: moment().subtract(180 * 2 + 1, 'days').startOf('day'),
-        compareDateEnd: moment().subtract(180 + 1, 'days').endOf('days'),
+        compareDateStart: moment()
+          .subtract(180 * 2 + 1, 'days')
+          .startOf('day'),
+        compareDateEnd: moment()
+          .subtract(180 + 1, 'days')
+          .endOf('days'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.Range365:
       return {
         key: range,
         actualDateStart: moment().subtract(365, 'days').startOf('day'),
         actualDateEnd: moment().endOf('days'),
-        compareDateStart: moment().subtract(365 * 2 + 1, 'days').startOf('day'),
-        compareDateEnd: moment().subtract(365 + 1, 'days').endOf('days'),
+        compareDateStart: moment()
+          .subtract(365 * 2 + 1, 'days')
+          .startOf('day'),
+        compareDateEnd: moment()
+          .subtract(365 + 1, 'days')
+          .endOf('days'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.RangeP1M:
       return {
         key: range,
@@ -99,7 +111,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(1, 'month').startOf('month').startOf('day'),
         compareDateEnd: moment().subtract(1, 'month').endOf('month').endOf('day'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.RangeP3M:
       return {
         key: range,
@@ -108,7 +120,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(5, 'month').startOf('month').startOf('day'),
         compareDateEnd: moment().subtract(3, 'month').endOf('month').endOf('day'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.RangeP6M:
       return {
         key: range,
@@ -117,7 +129,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(11, 'month').startOf('month').startOf('day'),
         compareDateEnd: moment().subtract(6, 'month').endOf('month').endOf('day'),
         defaultGroupBy: ChartGroupBy.Month,
-      }
+      };
     case ChartRanges.RangeP12M:
       return {
         key: range,
@@ -126,7 +138,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(23, 'month').startOf('month').startOf('day'),
         compareDateEnd: moment().subtract(12, 'month').endOf('month').endOf('day'),
         defaultGroupBy: ChartGroupBy.Month,
-      }
+      };
     case ChartRanges.RangeTODAY:
       return {
         key: range,
@@ -135,7 +147,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(1, 'day').startOf('day'),
         compareDateEnd: moment().subtract(1, 'day').endOf('day'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.RangeMTD:
       return {
         key: range,
@@ -144,7 +156,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(1, 'month').startOf('day'),
         compareDateEnd: moment().subtract(1, 'month').endOf('day'),
         defaultGroupBy: ChartGroupBy.Day,
-      }
+      };
     case ChartRanges.RangeYTD:
       return {
         key: range,
@@ -153,7 +165,7 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: moment().subtract(1, 'year').startOf('year').startOf('day'),
         compareDateEnd: moment().subtract(1, 'year').endOf('day'),
         defaultGroupBy: ChartGroupBy.Month,
-      }
+      };
     case ChartRanges.RangeFULL:
       return {
         key: range,
@@ -162,10 +174,10 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: null,
         compareDateEnd: null,
         defaultGroupBy: ChartGroupBy.Year,
-      }
+      };
     case ChartRanges.RangeCustom:
       if (!customRange) {
-        throw new ChartException('Custom range must receive a customRange object')
+        throw new ChartException('Custom range must receive a customRange object');
       }
       return {
         key: range,
@@ -174,9 +186,8 @@ export const chartRangeCalculator = (range: ChartRanges, customRange?: ChartCust
         compareDateStart: customRange.compareDateStart,
         compareDateEnd: customRange.compareDateEnd,
         defaultGroupBy: ChartGroupBy.Month,
-      }
+      };
     default:
-      throw new ChartException('Invalid range calculation')
-
+      throw new ChartException('Invalid range calculation');
   }
-}
+};

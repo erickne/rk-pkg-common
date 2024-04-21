@@ -1,33 +1,62 @@
 {
   "name": "rk-common",
-  "version": "1.1.40",
+  "version": "1.1.39",
   "description": "",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc; yarn typedoc",
     "test": "jest --passWithNoTests --silent --noStackTrace --runInBand",
     "test:unit": "echo \"unit test\"",
     "test:ci": "npm test -- -c jest-ci-local-config.js --coverage",
     "test:ci:jenkins": "npm test -- -c jest-ci-config.js --coverage",
-    "rk-publish": "npm version patch ; yarn build ; npm publish"
+    "rk-publish": "npm version patch ; yarn build ; npm publish",
+    "prepare": "husky install",
+    "typedoc": "typedoc src/index.ts",
+    "circular-deps": "dpdm --no-warning --no-tree ./src/index.ts"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "@faker-js/faker": "^8.4.1",
     "@sentry/node": "^7.102.1",
     "@types/debug": "^4.1.12",
     "@types/jest": "^29.5.12",
     "@types/lodash": "^4.14.202",
     "@types/node": "^20.7.0",
+    "@typescript-eslint/eslint-plugin": "^7.4.0",
+    "@typescript-eslint/parser": "^7.4.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jest": "^27.9.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "eslint-plugin-simple-import-sort": "^12.0.0",
+    "eslint-plugin-tsdoc": "^0.2.17",
+    "husky": "^8.0.0",
     "jest": "^29.7.0",
     "jest-junit": "^16.0.0",
+    "lint-staged": "^15.2.2",
     "lodash": "^4.17.21",
     "moment": "^2.29.4",
+    "prettier": "^3.2.5",
     "ts-jest": "^29.1.2",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
+    "typedoc": "^0.25.12",
     "typescript": "^5.3.3"
-  }
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "**/*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --fix --max-warnings 0 ."
+    ]
+  },
+  "dependencies": {}
 }

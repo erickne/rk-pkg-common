@@ -1,2 +1,4 @@
 src
 .env
+test-reports
+docs

@@ -1,6 +1,8 @@
-import {ChartDirections, ChartTypes} from "../chart";
-import {chartConstructPropsMock, chartNumberFormatMock} from "../chart/chart.mock";
-import {MetricChart} from "./metric-chart";
+import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
+import { MetricChart } from './metric-chart';
+import { ChartDirections, ChartNumberTypes, ChartTypes } from '../chart/chart';
+import { metricChartMock } from './metric-chart.mock';
+import * as chartDTOSpy from '../chart/chart-dto';
 
 const makeSut = () => {
   return new MetricChart({
@@ -11,26 +13,22 @@ const makeSut = () => {
     //   value
     // }
   });
-}
-
+};
 
 describe('MetricChart', () => {
-
   test('should instantiate MetricChart with ChartConstructInterface object', () => {
-
-    const sut = makeSut()
+    const sut = makeSut();
     expect(sut).toBeInstanceOf(MetricChart);
     expect(sut.type).toBe(ChartTypes.Metric);
     expect(sut.direction).toBe(ChartDirections.Up);
   });
 
   test('should set value, comparison, and color properties of the instance - negative', () => {
-
-    const sut = makeSut()
+    const sut = makeSut();
     const value = 50;
     const comparisonValue = 70;
     const color = 'blue';
-    sut.setValue({value, comparisonValue, color});
+    sut.setValue({ value, comparisonValue, color });
     expect(sut.value).toBe(value);
     expect(sut.comparisonValue).toBe(comparisonValue);
     expect(sut.ratio.toFixed(2)).toBe('-0.29');
@@ -38,12 +36,11 @@ describe('MetricChart', () => {
   });
 
   test('should set value, comparison, and color properties of the instance - positive', () => {
-
-    const sut = makeSut()
+    const sut = makeSut();
     const value = 50;
     const comparisonValue = 30;
     const color = 'blue';
-    sut.setValue({value, comparisonValue, color});
+    sut.setValue({ value, comparisonValue, color });
     expect(sut.value).toBe(value);
     expect(sut.comparisonValue).toBe(comparisonValue);
     expect(sut.ratio.toFixed(2)).toBe('0.67');
@@ -51,14 +48,61 @@ describe('MetricChart', () => {
   });
 
   test('should return null if not comparison value is provided', () => {
-
-    const sut = makeSut()
+    const sut = makeSut();
     const value = 50;
-    sut.setValue({value});
+    sut.setValue({ value });
     expect(sut.value).toBe(value);
     expect(sut.comparisonValue).toBe(undefined);
     expect(sut.ratio).toBe(null);
   });
 
+  describe('parse', () => {
+    it('should return a MetricChart object with the correct values set', () => {
+      // Arrange
+      const data = metricChartMock({
+        ratioNumberFormat: {
+          digits: 2,
+          type: ChartNumberTypes.Number,
+        },
+        direction: ChartDirections.Up,
+        data: {
+          ratio: 0.5,
+          ratioFormatted: '50%',
+          comparisonValue: 100,
+          comparisonValueFormatted: 100,
+          color: 'blue',
+          value: 50,
+          valueFormatted: 50,
+        },
+      });
 
+      // Act
+      const result = MetricChart.parse(data);
+
+      // Assert
+      expect(result).toBeInstanceOf(MetricChart);
+      expect(result.type).toBe(ChartTypes.Metric);
+      expect(result.direction).toBe(ChartDirections.Up);
+      expect(result.ratio).toBe(-0.5);
+      expect(result.value).toBe(50);
+      expect(result.comparisonValue).toBe(100);
+      expect(result.color).toBe('blue');
+      expect(result.ratioNumberFormat.type).toBe(ChartNumberTypes.Number);
+      expect(result.ratioNumberFormat.digits).toBe(2);
+    });
+
+    it('should call chartConstructPropsDTO with the correct values set', () => {
+      // Arrange
+      const spy = jest.spyOn(chartDTOSpy, 'chartConstructPropsDTO');
+      const data = metricChartMock();
+
+      // Act
+      MetricChart.parse(data);
+
+      expect(spy).toHaveBeenCalledWith(data);
+
+      // Restore the original implementation
+      spy.mockRestore();
+    });
+  });
 });
