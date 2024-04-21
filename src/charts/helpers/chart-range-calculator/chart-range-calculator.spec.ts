@@ -1,6 +1,6 @@
-import { chartRangeCalculator, ChartRanges } from './chart-range-calculator';
+import {chartRangeCalculator, ChartRanges} from './chart-range-calculator';
 import moment from 'moment';
-import { ChartGroupBy } from '../../chart/chart';
+import {ChartGroupBy} from '../../chart/chart';
 
 describe('chartRangeCalculator', () => {
   test('should return the expected object when given ChartRanges.Range7', () => {

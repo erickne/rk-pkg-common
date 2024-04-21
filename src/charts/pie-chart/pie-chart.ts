@@ -1,11 +1,5 @@
-import {
-  Chart,
-  ChartConstructPropsInterface,
-  ChartExportInterface,
-  ChartInterface,
-  ChartTypes,
-} from '../chart/chart';
-import { chartConstructPropsDTO } from '../chart/chart-dto';
+import {Chart, ChartConstructPropsInterface, ChartExportInterface, ChartInterface, ChartTypes,} from '../chart/chart';
+import {chartConstructPropsDTO} from '../chart/chart-dto';
 
 export interface PieChartInterface {
   type: ChartTypes;
