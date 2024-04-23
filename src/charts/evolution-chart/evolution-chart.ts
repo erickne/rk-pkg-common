@@ -76,11 +76,13 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
   public direction: ChartDirections;
   public groupBy: ChartGroupBy;
   public xAxisValues: TimeUnitsBetweenDates[];
+  public xAxisFormat: string;
 
   constructor(chartProps: EvolutionChartConstructInterface) {
     super(chartProps);
     this.type = ChartTypes.Evolution;
     this.direction = chartProps.direction;
+    this.groupBy = chartProps.groupBy;
     this.groupBy = chartProps.groupBy;
 
     let xAxisFormat = chartProps?.xAxisFormat
@@ -97,6 +99,7 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
           break
       }
     }
+    this.xAxisFormat = xAxisFormat
 
     this.setXAxisValues(
       generateTimeUnitsBetweenDates({
