@@ -82,12 +82,28 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
     this.type = ChartTypes.Evolution;
     this.direction = chartProps.direction;
     this.groupBy = chartProps.groupBy;
+
+    let xAxisFormat = chartProps?.xAxisFormat
+    if (!xAxisFormat) {
+      switch (chartProps.groupBy) {
+        case ChartGroupBy.Month:
+          xAxisFormat = 'MM/YY'
+          break
+        case ChartGroupBy.Day:
+          xAxisFormat = 'DD/MM/YY'
+          break
+        case ChartGroupBy.Year:
+          xAxisFormat = 'YYYY'
+          break
+      }
+    }
+
     this.setXAxisValues(
       generateTimeUnitsBetweenDates({
         end: this.range.actualDateEnd,
         start: this.range.actualDateStart,
         groupBy: chartProps.groupBy,
-        format: chartProps?.xAxisFormat,
+        format: xAxisFormat,
       }),
     );
   }
