@@ -14,6 +14,8 @@ import {
 import {ChartException} from '../chart/chart-exception';
 import {chartConstructPropsDTO} from '../chart/chart-dto';
 
+const log = require('debug')('rk-common:evolution-chart');
+
 export interface EvolutionChartInterface {
   groupBy: ChartGroupBy;
   direction: ChartDirections;
@@ -83,7 +85,6 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
     this.type = ChartTypes.Evolution;
     this.direction = chartProps.direction;
     this.groupBy = chartProps.groupBy;
-    this.groupBy = chartProps.groupBy;
 
     let xAxisFormat = chartProps?.xAxisFormat
     if (!xAxisFormat) {
@@ -141,6 +142,14 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
       for (const values of serie.values) {
         const exist = this.xAxisValues.find((xAxisValue) => xAxisValue.label === values.xLabel);
         if (!exist) {
+          log(`Serie label ${values.xLabel} not found in xAxisValues`, {
+            end: this.range.actualDateEnd,
+            start: this.range.actualDateStart,
+            groupBy: this.groupBy,
+            xAxisFormat: this.xAxisFormat,
+            xAxisValues: this.xAxisValues,
+            values,
+          })
           throw new ChartException(`Serie label '${values.xLabel}' not found in xAxisValues`);
         }
       }

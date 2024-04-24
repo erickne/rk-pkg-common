@@ -58,5 +58,7 @@
       "eslint --fix --max-warnings 0 ."
     ]
   },
-  "dependencies": {}
+  "dependencies": {
+    "debug": "^4.3.4"
+  }
 }
