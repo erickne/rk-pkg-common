@@ -15,6 +15,15 @@ describe('NumberFormatter', () => {
       expect(result).toBe('12.323,46');
     });
 
+    // should format a number as string if no props are passed
+    it('should format a number as string if no props are passed', () => {
+      const value = 12323.456789;
+
+      const result = NumberFormatter.format(value);
+
+      expect(result).toBe('12323.456789');
+    });
+
     // Should format a number as currency correctly
     it('should format a number as currency correctly when valid format is provided', () => {
       const value = 123.456789;

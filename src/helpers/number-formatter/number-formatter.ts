@@ -44,8 +44,12 @@ export class NumberFormatter {
    * ```
    *
    */
-  static format(value: number, format: NumberFormatInterface): string {
+  static format(value: number, format?: NumberFormatInterface): string {
     if (value === undefined || value === null || isNaN(value)) return '';
+
+    if (!format) {
+      return value.toString();
+    }
 
     const locale = EnvironmentVariables.locale();
 
@@ -61,6 +65,7 @@ export class NumberFormatter {
       maximumFractionDigits: format.digits,
       minimumFractionDigits: format.digits,
     });
+
 
     switch (format.type) {
       case NumberFormatTypes.NumberFixed:
