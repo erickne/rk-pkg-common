@@ -13,7 +13,7 @@ export const chartNumberFormat = ({
     case ChartNumberTypes.NumberFixed:
       return value.toFixed(numberFormat.digits);
     case ChartNumberTypes.Currency:
-      return `${numberFormat.currencyPrefix}${value.toFixed(numberFormat.digits)}`;
+      return `${numberFormat.currencyPrefix}${formatter.format(value)}`;
     case ChartNumberTypes.Percentage:
       return `${(value * 100).toFixed(numberFormat.digits)}%`;
     case ChartNumberTypes.Number:
@@ -22,3 +22,8 @@ export const chartNumberFormat = ({
       throw new ChartException('Invalid number format');
   }
 };
+
+const formatter = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+});
