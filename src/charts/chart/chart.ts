@@ -1,10 +1,10 @@
 import moment from 'moment';
-import {EvolutionChart, EvolutionChartExportInterface} from '../evolution-chart/evolution-chart';
-import {ProgressChart, ProgressChartExportInterface} from '../progress-chart/progress-chart';
-import {PieChart, PieChartExportInterface} from '../pie-chart/pie-chart';
-import {MetricChart, MetricChartExportInterface} from '../metric-chart/metric-chart';
-import {ChartRangeInterface} from '../helpers/chart-range-calculator/chart-range-calculator';
-import {chartNumberFormat} from '../helpers/chart-number-format/chart-number-format';
+import {EvolutionChart, EvolutionChartExportInterface} from '../evolution-chart';
+import {ProgressChart, ProgressChartExportInterface} from '../progress-chart';
+import {PieChart, PieChartExportInterface} from '../pie-chart';
+import {MetricChart, MetricChartExportInterface} from '../metric-chart';
+import {ChartRangeInterface} from '../helpers';
+import {NumberFormatInterface, NumberFormatter,} from "../../helpers/number-formatter/number-formatter";
 
 export type ChartExportInterfaces =
   | ChartExportInterface
@@ -32,7 +32,7 @@ export interface ChartConstructPropsInterface {
   title: string;
   subtitle?: string;
   tooltip?: string;
-  numberFormat: ChartNumberFormat;
+  numberFormat: NumberFormatInterface;
   showLegend?: boolean;
   messages?: ChartMessage[];
   range: ChartRangeInterface;
@@ -41,7 +41,7 @@ export interface ChartConstructPropsInterface {
 
 export interface ChartExportInterface {
   type: ChartTypes;
-  numberFormat: ChartNumberFormat;
+  numberFormat: NumberFormatInterface;
   messages?: ChartMessage[];
   title: string;
   subtitle?: string;
@@ -59,13 +59,6 @@ export interface ChartRangeExportInterface {
   compareDateEnd?: string;
 }
 
-export enum ChartNumberTypes {
-  Number = 'number',
-  NumberFixed = 'number-fixed',
-  Currency = 'currency',
-  Percentage = 'percentage',
-}
-
 export enum ChartDirections {
   Up = 'Up',
   Down = 'Down',
@@ -78,13 +71,6 @@ export enum ChartGroupBy {
   Year = 'Year',
 }
 
-export interface ChartNumberFormat {
-  digits: number;
-  type: ChartNumberTypes;
-  currencyPrefix?: string;
-  suffix?: string;
-}
-
 export interface ChartMessage {
   message: string;
   type: ChartMessageTypes;
@@ -92,14 +78,14 @@ export interface ChartMessage {
 
 export interface ChartInterface {
   type: ChartTypes;
-  numberFormat: ChartNumberFormat;
+  numberFormat: NumberFormatInterface;
   export: () => any;
 }
 
 export class Chart {
   public type: ChartTypes;
   public messages: ChartMessage[] = [];
-  public numberFormat: ChartNumberFormat;
+  public numberFormat: NumberFormatInterface;
   public extra: any;
   public title: string;
   public tooltip: string;
@@ -126,13 +112,13 @@ export class Chart {
     return this;
   }
 
-  setNumberFormat(numberFormat: ChartNumberFormat) {
+  setNumberFormat(numberFormat: NumberFormatInterface) {
     this.numberFormat = numberFormat;
     return this;
   }
 
   formatValue(value: number): string | number {
-    return chartNumberFormat({ value, numberFormat: this.numberFormat });
+    return NumberFormatter.format(value, this.numberFormat);
   }
 
   generateRandomKey(): string {

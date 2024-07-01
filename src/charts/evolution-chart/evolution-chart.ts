@@ -138,9 +138,24 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
       throw new ChartException('You must have xAxisValues before adding a serie');
     }
 
+    let defaultDateFormat = ''
+    switch (this.groupBy) {
+      case ChartGroupBy.Month:
+        defaultDateFormat = 'YYYY-MM'
+        break
+      case ChartGroupBy.Day:
+        defaultDateFormat = 'YYYY-MM-DD'
+        break
+      case ChartGroupBy.Year:
+        defaultDateFormat = 'YYYY'
+        break
+    }
+
     if (serie?.values?.length) {
+
       for (const values of serie.values) {
-        const exist = this.xAxisValues.find((xAxisValue) => xAxisValue.label === values.xLabel);
+        // const exist = this.xAxisValues.find((xAxisValue) => xAxisValue.label === values.xLabel);
+        const exist = this.xAxisValues.find((xAxisValue) => xAxisValue.date.format(defaultDateFormat) === values.xLabel);
         if (!exist) {
           log(`Serie label ${values.xLabel} not found in xAxisValues`, {
             end: this.range.actualDateEnd,
@@ -156,7 +171,7 @@ export class EvolutionChart extends Chart implements EvolutionChartInterface, Ch
     }
 
     const values = this.xAxisValues.map((xAxisValue) => {
-      const value = serie?.values?.find((serieValue) => serieValue.xLabel === xAxisValue.label);
+      const value = serie?.values?.find((serieValue) => serieValue.xLabel === xAxisValue.date.format(defaultDateFormat));
 
       return {
         value: +value?.value || 0,

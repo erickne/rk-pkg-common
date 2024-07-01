@@ -1,8 +1,9 @@
 import {chartConstructPropsMock, chartNumberFormatMock} from '../chart/chart.mock';
 import {MetricChart} from './metric-chart';
-import {ChartDirections, ChartNumberTypes, ChartTypes} from '../chart/chart';
+import {ChartDirections, ChartTypes} from '../chart';
 import {metricChartMock} from './metric-chart.mock';
 import * as chartDTOSpy from '../chart/chart-dto';
+import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
 
 const makeSut = () => {
   return new MetricChart({
@@ -62,7 +63,7 @@ describe('MetricChart', () => {
       const data = metricChartMock({
         ratioNumberFormat: {
           digits: 2,
-          type: ChartNumberTypes.Number,
+          type: NumberFormatTypes.Number,
         },
         direction: ChartDirections.Up,
         data: {
@@ -87,7 +88,7 @@ describe('MetricChart', () => {
       expect(result.value).toBe(50);
       expect(result.comparisonValue).toBe(100);
       expect(result.color).toBe('blue');
-      expect(result.ratioNumberFormat.type).toBe(ChartNumberTypes.Number);
+      expect(result.ratioNumberFormat.type).toBe(NumberFormatTypes.Number);
       expect(result.ratioNumberFormat.digits).toBe(2);
     });
 

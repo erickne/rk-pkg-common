@@ -1,9 +1,9 @@
-import {ChartConstructPropsInterface, ChartGroupBy, ChartMessageTypes, ChartNumberTypes,} from './chart';
+import {ChartConstructPropsInterface, ChartGroupBy, ChartMessageTypes} from './chart';
 import {ChartStub} from './chart.stub';
 import moment from 'moment';
 import {chartConstructPropsMock} from './chart.mock';
-import {ChartException} from './chart-exception';
-import {ChartRanges} from '../helpers/chart-range-calculator/chart-range-calculator';
+import {ChartRanges} from '../helpers';
+import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
 
 const makeSut = (chartProps: ChartConstructPropsInterface) => {
   return {
@@ -17,7 +17,7 @@ describe('Chart', () => {
       title: 'Test Chart',
       numberFormat: {
         digits: 2,
-        type: ChartNumberTypes.Number,
+        type: NumberFormatTypes.Number,
       },
       range: {
         key: ChartRanges.Range365,
@@ -39,7 +39,7 @@ describe('Chart', () => {
       title: 'Test Chart',
       numberFormat: {
         digits: 2,
-        type: 'invalid' as ChartNumberTypes, // Invalid number format
+        type: 'invalid' as NumberFormatTypes, // Invalid number format
       },
       range: {
         key: ChartRanges.Range365,
@@ -50,7 +50,7 @@ describe('Chart', () => {
     };
     const { sut } = makeSut(props);
 
-    expect(() => sut.formatValue(10)).toThrow(ChartException);
+    expect(() => sut.formatValue(10)).toThrow(Error);
   });
 
   test('should add message calling addMessage', () => {
@@ -64,13 +64,13 @@ describe('Chart', () => {
       ...chartConstructPropsMock(),
       numberFormat: {
         digits: 2,
-        type: ChartNumberTypes.Number,
+        type: NumberFormatTypes.Number,
       },
     };
 
     const { sut } = makeSut(props);
 
-    expect(sut.formatValue(10.1)).toBe(10.1);
+    expect(sut.formatValue(10.1)).toBe("10.1");
   });
 
   test('should format value fixed', () => {
@@ -78,14 +78,14 @@ describe('Chart', () => {
       ...chartConstructPropsMock(),
       numberFormat: {
         digits: 3,
-        type: ChartNumberTypes.NumberFixed,
+        type: NumberFormatTypes.NumberFixed,
       },
     };
 
     const { sut } = makeSut(props);
 
-    expect(sut.formatValue(10.1)).toBe('10.100');
-    expect(sut.formatValue(12.3456)).toBe('12.346');
+    expect(sut.formatValue(10.1)).toBe('10,100');
+    expect(sut.formatValue(12.3456)).toBe('12,346');
   });
 
   test('should format value currency', () => {
@@ -93,14 +93,14 @@ describe('Chart', () => {
       ...chartConstructPropsMock(),
       numberFormat: {
         digits: 3,
-        type: ChartNumberTypes.Currency,
+        type: NumberFormatTypes.Currency,
         currencyPrefix: 'R$ ',
       },
     };
 
     const { sut } = makeSut(props);
 
-    expect(sut.formatValue(10.1)).toBe('R$ 10.100');
+    expect(sut.formatValue(10.1)).toBe('R$ 10,100');
   });
 
   test('should format value percent', () => {
@@ -108,12 +108,12 @@ describe('Chart', () => {
       ...chartConstructPropsMock(),
       numberFormat: {
         digits: 3,
-        type: ChartNumberTypes.Percentage,
+        type: NumberFormatTypes.Percentage,
       },
     };
 
     const { sut } = makeSut(props);
 
-    expect(sut.formatValue(0.101)).toBe('10.100%');
+    expect(sut.formatValue(0.101)).toBe('10,100%');
   });
 });

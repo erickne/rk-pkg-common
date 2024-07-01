@@ -1,8 +1,9 @@
 import {chartConstructPropsMock} from '../chart/chart.mock';
 import {ProgressChart} from './progress-chart';
-import {ChartNumberTypes, ChartTypes} from '../chart/chart';
+import {ChartTypes} from '../chart';
 import {progressChartMock} from './progress-chart.mock';
-import {ChartRanges} from '../helpers/chart-range-calculator/chart-range-calculator';
+import {ChartRanges} from '../helpers';
+import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
 
 describe('ProgressChart', () => {
   test('should instantiate ProgressChart with ChartConstructInterface object', () => {
@@ -43,7 +44,7 @@ describe('ProgressChart', () => {
         },
         numberFormat: {
           digits: 2,
-          type: ChartNumberTypes.NumberFixed,
+          type: NumberFormatTypes.NumberFixed,
         },
         range: {
           key: ChartRanges.Range7,

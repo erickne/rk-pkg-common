@@ -1,19 +1,14 @@
-import {
-  ChartConstructPropsInterface,
-  ChartExportInterface,
-  ChartNumberFormat,
-  ChartNumberTypes,
-  ChartTypes,
-} from './chart';
+import {ChartConstructPropsInterface, ChartExportInterface, ChartTypes,} from './chart';
 import {
   chartRangeCalculatorMock,
   chartRangeExportMock,
 } from '../helpers/chart-range-calculator/chart-range-calculator.mock';
+import {NumberFormatInterface, NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
 
-export const chartNumberFormatMock = (): ChartNumberFormat => {
+export const chartNumberFormatMock = (): NumberFormatInterface => {
   return {
     digits: 2,
-    type: ChartNumberTypes.Number,
+    type: NumberFormatTypes.Number,
   };
 };
 

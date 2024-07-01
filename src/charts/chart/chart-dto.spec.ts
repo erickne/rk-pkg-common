@@ -1,5 +1,5 @@
 import moment from 'moment';
-import {ChartExportInterface, ChartGroupBy, ChartNumberTypes, ChartRangeExportInterface, ChartTypes,} from './chart';
+import {ChartExportInterface, ChartGroupBy, ChartRangeExportInterface, ChartTypes,} from './chart';
 
 import * as chartDTOSpy from './chart-dto';
 import {chartConstructPropsDTO, chartDTO, chartRangeDTO} from './chart-dto';
@@ -10,11 +10,12 @@ import {progressChartMock} from '../progress-chart/progress-chart.mock';
 import {pieChartMock} from '../pie-chart/pie-chart.mock';
 import {metricChartMock} from '../metric-chart/metric-chart.mock';
 import {evolutionChartMock} from '../evolution-chart/evolution-chart.mock';
-import {EvolutionChart, EvolutionChartExportInterface} from '../evolution-chart/evolution-chart';
-import {ChartRanges} from '../helpers/chart-range-calculator/chart-range-calculator';
-import {ProgressChart, ProgressChartExportInterface} from '../progress-chart/progress-chart';
-import {PieChart, PieChartExportInterface} from '../pie-chart/pie-chart';
-import {MetricChart, MetricChartExportInterface} from '../metric-chart/metric-chart';
+import {EvolutionChart, EvolutionChartExportInterface} from '../evolution-chart';
+import {ChartRanges} from '../helpers';
+import {ProgressChart, ProgressChartExportInterface} from '../progress-chart';
+import {PieChart, PieChartExportInterface} from '../pie-chart';
+import {MetricChart, MetricChartExportInterface} from '../metric-chart';
+import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
 
 describe('chartDTO', () => {
   describe('chartConstructPropsDTO', () => {
@@ -26,7 +27,7 @@ describe('chartDTO', () => {
         },
         numberFormat: {
           digits: 2,
-          type: ChartNumberTypes.NumberFixed,
+          type: NumberFormatTypes.NumberFixed,
         },
         range: {
           key: ChartRanges.Range7,
@@ -46,7 +47,7 @@ describe('chartDTO', () => {
       expect(result.title).toBe('Title');
       expect(result.subtitle).toBe('subtitle');
       expect(result.numberFormat.digits).toBe(2);
-      expect(result.numberFormat.type).toBe(ChartNumberTypes.NumberFixed);
+      expect(result.numberFormat.type).toBe(NumberFormatTypes.NumberFixed);
       expect(result.extra?.v).toBe(1);
     });
 
@@ -58,7 +59,7 @@ describe('chartDTO', () => {
         },
         numberFormat: {
           digits: 2,
-          type: ChartNumberTypes.NumberFixed,
+          type: NumberFormatTypes.NumberFixed,
         },
         range: {
           key: ChartRanges.Range7,

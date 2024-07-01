@@ -9,8 +9,6 @@ import {
   ChartInterface,
   ChartMessage,
   ChartMessageTypes,
-  ChartNumberFormat,
-  ChartNumberTypes,
   ChartRangeExportInterface,
   ChartTypes,
 } from './chart';
@@ -31,8 +29,6 @@ export {
   ChartInterface,
   ChartMessage,
   ChartMessageTypes,
-  ChartNumberFormat,
-  ChartNumberTypes,
   chartRangeDTO,
   ChartRangeExportInterface,
   ChartTypes,

@@ -3,11 +3,12 @@ import * as chartDTOSpy from '../chart/chart-dto';
 
 import {EvolutionChart, EvolutionChartAddSerie, EvolutionChartSerieTypes,} from './evolution-chart';
 import moment from 'moment';
-import {ChartDirections, ChartGroupBy, ChartNumberTypes, ChartTypes} from '../chart/chart';
+import {ChartDirections, ChartGroupBy, ChartTypes} from '../chart/chart';
 import {chartRangeCalculator, ChartRanges,} from '../helpers/chart-range-calculator/chart-range-calculator';
 import {TimeUnitsBetweenDates} from '../helpers/generate-time-units/generate-time-units';
 import {ChartException} from '../chart/chart-exception';
 import {evolutionChartMock} from './evolution-chart.mock';
+import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
 
 const makeSut = () => {
   return new EvolutionChart({
@@ -46,7 +47,7 @@ describe('EvolutionChart', () => {
     expect(sut.direction).toBe(ChartDirections.Up);
     expect(sut.groupBy).toBe(ChartGroupBy.Month);
     expect(sut.numberFormat).toEqual({
-      type: ChartNumberTypes.Number,
+      type: NumberFormatTypes.Number,
       digits: 2,
     });
     expect(sut.range).toBeTruthy();
@@ -74,8 +75,8 @@ describe('EvolutionChart', () => {
     expect(sut.series[0].color).toBe('blue');
     expect(sut.series[0].values.length).toBe(12);
     expect(sut.series[0].values[0].value).toBe(10);
-    expect(sut.series[0].values[0].xLabel).toBe('2021-01');
-    expect(sut.series[0].values[0].valueFormatted).toBe(10);
+    expect(sut.series[0].values[0].xLabel).toBe('01/21');
+    expect(sut.series[0].values[0].valueFormatted).toBe("10");
   });
 
   test('should add serie values as 0 if value is not provided', () => {
@@ -100,11 +101,11 @@ describe('EvolutionChart', () => {
     expect(sut.series[0].color).toBe('blue');
     expect(sut.series[0].values.length).toBe(12);
     expect(sut.series[0].values[0].value).toBe(10);
-    expect(sut.series[0].values[0].xLabel).toBe('2021-01');
-    expect(sut.series[0].values[0].valueFormatted).toBe(10);
+    expect(sut.series[0].values[0].xLabel).toBe('01/21');
+    expect(sut.series[0].values[0].valueFormatted).toBe("10");
     expect(sut.series[0].values[11].value).toBe(0);
-    expect(sut.series[0].values[11].xLabel).toBe('2021-12');
-    expect(sut.series[0].values[11].valueFormatted).toBe('');
+    expect(sut.series[0].values[11].xLabel).toBe('12/21');
+    expect(sut.series[0].values[11].valueFormatted).toBe('0');
   });
 
   test('should throw a ChartException when adding a serie without xAxisValues', () => {

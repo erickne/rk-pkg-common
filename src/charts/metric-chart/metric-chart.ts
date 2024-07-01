@@ -4,11 +4,10 @@ import {
   ChartDirections,
   ChartExportInterface,
   ChartInterface,
-  ChartNumberFormat,
   ChartTypes,
 } from '../chart/chart';
-import {chartNumberFormat} from '../helpers/chart-number-format/chart-number-format';
 import {chartConstructPropsDTO} from '../chart/chart-dto';
+import {NumberFormatInterface} from "../../helpers/number-formatter/number-formatter";
 
 export interface MetricChartInterface {
   comparisonValue?: number;
@@ -18,7 +17,7 @@ export interface MetricChartInterface {
 }
 
 interface MetricChartConstructInterface extends ChartConstructPropsInterface {
-  ratioNumberFormat: ChartNumberFormat;
+  ratioNumberFormat: NumberFormatInterface;
   direction: ChartDirections;
   // data: {
   //   ratio?: number
@@ -32,7 +31,7 @@ interface MetricChartConstructInterface extends ChartConstructPropsInterface {
 }
 
 export interface MetricChartExportInterface extends ChartExportInterface {
-  ratioNumberFormat: ChartNumberFormat;
+  ratioNumberFormat: NumberFormatInterface;
   direction: ChartDirections;
   data: {
     ratio?: number;
@@ -51,7 +50,7 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
   public ratio: number;
   public color?: string;
   public comparisonValue?: number;
-  public ratioNumberFormat: ChartNumberFormat;
+  public ratioNumberFormat: NumberFormatInterface;
   public direction: ChartDirections;
   public arrowDirection: ChartDirections;
 
@@ -110,10 +109,10 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
         value: this.value,
         comparisonValue: this.comparisonValue ?? (this.comparisonValue === 0 ? 0 : null),
         ratio: this.ratio,
-        ratioFormatted: chartNumberFormat({
+        ratioFormatted: {
           value: this.ratio,
           numberFormat: this.ratioNumberFormat,
-        }),
+        },
         valueFormatted: this.formatValue(this.value),
         comparisonValueFormatted: this.formatValue(this.comparisonValue),
         arrowDirection: this.arrowDirection,
