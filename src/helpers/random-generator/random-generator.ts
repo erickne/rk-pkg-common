@@ -1,4 +1,4 @@
-import moment from 'moment';
+import moment, {Moment} from 'moment';
 
 export class RandomGenerator {
   /**
@@ -13,9 +13,7 @@ export class RandomGenerator {
    *
    */
   static generateString(length = 12): string {
-    return Math.random()
-      .toString(36)
-      .substring(2, length + 2);
+    return Array.from({length}, () => Math.random().toString(36)[2]).join('');
   }
 
   /**
@@ -61,5 +59,12 @@ export class RandomGenerator {
    */
   static generateTimestamp(): number {
     return moment().unix();
+  }
+
+  static generateDateBetween(date1: Moment, date2: Moment): Moment {
+    const startDate = moment.min(date1, date2);
+    const endDate = moment.max(date1, date2);
+    const randomTime = startDate.valueOf() + Math.random() * (endDate.valueOf() - startDate.valueOf());
+    return moment(randomTime)
   }
 }
