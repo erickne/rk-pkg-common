@@ -1,9 +1,10 @@
-import {ChartConstructPropsInterface, ChartGroupBy, ChartMessageTypes} from './chart';
-import {ChartStub} from './chart.stub';
+import { ChartConstructPropsInterface, ChartGroupBy, ChartMessageTypes } from './chart';
+import { ChartStub } from './chart.stub';
 import moment from 'moment';
-import {chartConstructPropsMock} from './chart.mock';
-import {ChartRanges} from '../helpers';
-import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
+import { chartConstructPropsMock } from './chart.mock';
+import { ChartRanges } from '../helpers';
+import { NumberFormatTypes } from '../../helpers/number-formatter/number-formatter';
+import { NumberFormatFactory } from '../../helpers/number-format-factory/number-format-factory';
 
 const makeSut = (chartProps: ChartConstructPropsInterface) => {
   return {
@@ -70,7 +71,7 @@ describe('Chart', () => {
 
     const { sut } = makeSut(props);
 
-    expect(sut.formatValue(10.1)).toBe("10.1");
+    expect(sut.formatValue(10.1)).toBe('10.1');
   });
 
   test('should format value fixed', () => {
@@ -115,5 +116,39 @@ describe('Chart', () => {
     const { sut } = makeSut(props);
 
     expect(sut.formatValue(0.101)).toBe('10,100%');
+  });
+
+  test('should set tooltip', () => {
+    const { sut } = makeSut(chartConstructPropsMock());
+
+    sut.setTooltip('Test Tooltip');
+    expect(sut.tooltip).toBe('Test Tooltip');
+  });
+
+  test('should set numberFormat', () => {
+    const { sut } = makeSut(chartConstructPropsMock());
+
+    sut.setNumberFormat(NumberFormatFactory.numberMinFixedFactory());
+    expect(sut.numberFormat.type).toBe(NumberFormatTypes.NumberMinFixed);
+  });
+
+  test('should set extra', () => {
+    const { sut } = makeSut(chartConstructPropsMock());
+
+    sut.setExtra({ prop: 'value' });
+    expect(sut.extra.prop).toBe('value');
+  });
+
+  test('should export range', () => {
+    const { sut } = makeSut(chartConstructPropsMock());
+
+    const rangeExport = sut.rangeExport();
+    expect(rangeExport.key).toBeTruthy();
+  });
+  test('should prepare export', () => {
+    const { sut } = makeSut(chartConstructPropsMock());
+
+    const prepareExport = sut.prepareExport({ prop: 'value' });
+    expect(prepareExport.range).toBeTruthy();
   });
 });

@@ -1,21 +1,23 @@
 import moment from 'moment';
-import {ChartExportInterface, ChartGroupBy, ChartRangeExportInterface, ChartTypes,} from './chart';
+import { ChartExportInterface, ChartGroupBy, ChartRangeExportInterface, ChartTypes } from './chart';
 
 import * as chartDTOSpy from './chart-dto';
-import {chartConstructPropsDTO, chartDTO, chartRangeDTO} from './chart-dto';
+import { chartConstructPropsDTO, chartDTO, chartRangeDTO } from './chart-dto';
 
-import {ChartException} from './chart-exception';
-import {chartExportMock} from './chart.mock';
-import {progressChartMock} from '../progress-chart/progress-chart.mock';
-import {pieChartMock} from '../pie-chart/pie-chart.mock';
-import {metricChartMock} from '../metric-chart/metric-chart.mock';
-import {evolutionChartMock} from '../evolution-chart/evolution-chart.mock';
-import {EvolutionChart, EvolutionChartExportInterface} from '../evolution-chart';
-import {ChartRanges} from '../helpers';
-import {ProgressChart, ProgressChartExportInterface} from '../progress-chart';
-import {PieChart, PieChartExportInterface} from '../pie-chart';
-import {MetricChart, MetricChartExportInterface} from '../metric-chart';
-import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
+import { ChartException } from './chart-exception';
+import { chartExportMock } from './chart.mock';
+import { progressChartMock } from '../progress-chart/progress-chart.mock';
+import { pieChartMock } from '../pie-chart/pie-chart.mock';
+import { metricChartMock } from '../metric-chart/metric-chart.mock';
+import { evolutionChartMock } from '../evolution-chart/evolution-chart.mock';
+import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart';
+import { ChartRanges } from '../helpers';
+import { ProgressChart, ProgressChartExportInterface } from '../progress-chart';
+import { PieChart, PieChartExportInterface } from '../pie-chart';
+import { MetricChart, MetricChartExportInterface } from '../metric-chart';
+import { NumberFormatTypes } from '../../helpers/number-formatter/number-formatter';
+import { funnelChartMock } from '../funnel-chart/funnel-chart.mock';
+import { FunnelChart, FunnelChartExportInterface } from '../funnel-chart';
 
 describe('chartDTO', () => {
   describe('chartConstructPropsDTO', () => {
@@ -138,7 +140,7 @@ describe('chartDTO', () => {
       };
 
       // Act & Assert
-      expect(() => chartRangeDTO(data)).toThrowError('Invalid chart range');
+      expect(() => chartRangeDTO(data)).toThrow('Invalid chart range');
     });
 
     it('should throw an error when the actualDateStart property is not present', () => {
@@ -150,7 +152,7 @@ describe('chartDTO', () => {
       };
 
       // Act & Assert
-      expect(() => chartRangeDTO(data)).toThrowError('Invalid actual date start');
+      expect(() => chartRangeDTO(data)).toThrow('Invalid actual date start');
     });
 
     it('should throw an error when the actualDateEnd property is not present', () => {
@@ -162,7 +164,7 @@ describe('chartDTO', () => {
       };
 
       // Act & Assert
-      expect(() => chartRangeDTO(data)).toThrowError('Invalid actual date end');
+      expect(() => chartRangeDTO(data)).toThrow('Invalid actual date end');
     });
 
     it('should throw an error when the actualDateStart property is not a valid date string', () => {
@@ -174,7 +176,19 @@ describe('chartDTO', () => {
       };
 
       // Act & Assert
-      expect(() => chartRangeDTO(data)).toThrowError('Invalid actual date start');
+      expect(() => chartRangeDTO(data)).toThrow('Invalid actual date start');
+    });
+
+    it('should throw an error when the actualDateStart property is empty', () => {
+      // Arrange
+      const data: ChartRangeExportInterface = {
+        key: 'Range7',
+        actualDateStart: null,
+        actualDateEnd: '2021-01-07',
+      };
+
+      // Act & Assert
+      expect(() => chartRangeDTO(data)).toThrow('Invalid actual date start');
     });
 
     it('should throw an error when the actualDateEnd property is not a valid date string', () => {
@@ -186,7 +200,19 @@ describe('chartDTO', () => {
       };
 
       // Act & Assert
-      expect(() => chartRangeDTO(data)).toThrowError('Invalid actual date end');
+      expect(() => chartRangeDTO(data)).toThrow('Invalid actual date end');
+    });
+
+    it('should throw an error when the actualDateEnd property is empty', () => {
+      // Arrange
+      const data: ChartRangeExportInterface = {
+        key: ChartRanges.RangeCustom,
+        actualDateStart: '2021-01-01',
+        actualDateEnd: null,
+      };
+
+      // Act & Assert
+      expect(() => chartRangeDTO(data)).toThrow('Invalid actual date end');
     });
 
     it('should throw an error when the compareDateStart property is not a valid date string', () => {
@@ -200,7 +226,7 @@ describe('chartDTO', () => {
       };
 
       // Act & Assert
-      expect(() => chartRangeDTO(data)).toThrowError('Invalid compare date start');
+      expect(() => chartRangeDTO(data)).toThrow('Invalid compare date start');
     });
 
     it('should throw an error when the compareDateEnd property is not a valid date string', () => {
@@ -214,7 +240,7 @@ describe('chartDTO', () => {
       };
 
       // Act & Assert
-      expect(() => chartRangeDTO(data)).toThrowError('Invalid compare date end');
+      expect(() => chartRangeDTO(data)).toThrow('Invalid compare date end');
     });
   });
 
@@ -261,6 +287,17 @@ describe('chartDTO', () => {
 
       // Assert
       expect(result).toBeInstanceOf(EvolutionChart);
+    });
+
+    it('should return a FunnelChart instance when given valid data for a Funnel chart', () => {
+      // Arrange
+      const data: FunnelChartExportInterface = funnelChartMock();
+
+      // Act
+      const result = chartDTO(data);
+
+      // Assert
+      expect(result).toBeInstanceOf(FunnelChart);
     });
 
     // Given invalid data for a chart type, it should throw a ChartException with an error message

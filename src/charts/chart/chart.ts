@@ -1,10 +1,13 @@
 import moment from 'moment';
-import {EvolutionChart, EvolutionChartExportInterface} from '../evolution-chart';
-import {ProgressChart, ProgressChartExportInterface} from '../progress-chart';
-import {PieChart, PieChartExportInterface} from '../pie-chart';
-import {MetricChart, MetricChartExportInterface} from '../metric-chart';
-import {ChartRangeInterface} from '../helpers';
-import {NumberFormatInterface, NumberFormatter,} from "../../helpers/number-formatter/number-formatter";
+import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart';
+import { ProgressChart, ProgressChartExportInterface } from '../progress-chart';
+import { PieChart, PieChartExportInterface } from '../pie-chart';
+import { MetricChart, MetricChartExportInterface } from '../metric-chart';
+import { ChartRangeInterface } from '../helpers';
+import {
+  NumberFormatInterface,
+  NumberFormatter,
+} from '../../helpers/number-formatter/number-formatter';
 
 export type ChartExportInterfaces =
   | ChartExportInterface
@@ -19,6 +22,7 @@ export enum ChartTypes {
   Progress = 'Progress',
   Pie = 'Pie',
   Evolution = 'Evolution',
+  Funnel = 'Funnel',
 }
 
 export enum ChartMessageTypes {
@@ -119,10 +123,6 @@ export class Chart {
 
   formatValue(value: number): string | number {
     return NumberFormatter.format(value, this.numberFormat);
-  }
-
-  generateRandomKey(): string {
-    return Math.random().toString(36).substring(2, 15);
   }
 
   setExtra(extra: any) {
