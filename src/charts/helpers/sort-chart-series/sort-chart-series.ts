@@ -1,27 +1,27 @@
 import { FunnelChartSerieInterface } from '../../funnel-chart';
 import { PieChartSerieInterface } from '../../pie-chart';
-import { ChartDirections } from '../../chart';
+import { ChartDirections, ChartDirectionsTypes, ChartLabelDirections } from '../../chart/chart';
 
 type SeriesTypes = FunnelChartSerieInterface | PieChartSerieInterface;
+
 export const sortChartSeries = ({
   series,
   direction,
 }: {
   series: SeriesTypes[];
-  direction: ChartDirections;
+  direction: ChartDirectionsTypes;
 }): SeriesTypes[] => {
-  if (direction === ChartDirections.Neutral) {
-    return series;
+  switch (direction) {
+    case ChartDirections.Up:
+      return series.sort((a, b) => a.value - b.value);
+    case ChartDirections.Down:
+      return series.sort((a, b) => b.value - a.value);
+    case ChartLabelDirections.LabelAsc:
+      return series.sort((a, b) => a.name.localeCompare(b.name));
+    case ChartLabelDirections.LabelDesc:
+      return series.sort((a, b) => b.name.localeCompare(a.name));
+    case ChartDirections.Neutral:
+    default:
+      return series;
   }
-
-  const sortDirection: string = direction === ChartDirections.Up ? 'asc' : 'desc';
-
-  const result: SeriesTypes[] = series.sort((a, b) => {
-    if (sortDirection === 'asc') {
-      return a.value - b.value;
-    }
-    return b.value - a.value;
-  });
-
-  return result;
 };
