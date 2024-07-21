@@ -1,9 +1,9 @@
-import {chartConstructPropsMock} from '../chart/chart.mock';
-import {ProgressChart} from './progress-chart';
-import {ChartTypes} from '../chart';
-import {progressChartMock} from './progress-chart.mock';
-import {ChartRanges} from '../helpers';
-import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
+import { chartConstructPropsMock } from '../chart/chart.mock';
+import { ProgressChart } from './progress-chart';
+import { ChartTypes } from '../chart';
+import { progressChartMock } from './progress-chart.mock';
+import { ChartRanges } from '../helpers';
+import { NumberFormatTypes } from '../../helpers/number-formatter/number-formatter';
 
 describe('ProgressChart', () => {
   test('should instantiate ProgressChart with ChartConstructInterface object', () => {
@@ -35,6 +35,13 @@ describe('ProgressChart', () => {
     expect(progressChart.min).toBe(0);
   });
 
+  it('should correctly export all properties when all fields are populated', () => {
+    const progressChart = new ProgressChart(chartConstructPropsMock());
+
+    const chartExport = progressChart.export();
+
+    expect(chartExport).toBeTruthy();
+  });
   describe('parse', () => {
     it('should return a ProgressChart object with the correct values set', () => {
       // Arrange

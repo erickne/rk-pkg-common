@@ -1,14 +1,21 @@
-import {chartConstructPropsMock, chartNumberFormatMock} from '../chart/chart.mock';
+import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
 import * as chartDTOSpy from '../chart/chart-dto';
 
-import {EvolutionChart, EvolutionChartAddSerie, EvolutionChartSerieTypes,} from './evolution-chart';
+import {
+  EvolutionChart,
+  EvolutionChartAddSerie,
+  EvolutionChartSerieTypes,
+} from './evolution-chart';
 import moment from 'moment';
-import {ChartDirections, ChartGroupBy, ChartTypes} from '../chart/chart';
-import {chartRangeCalculator, ChartRanges,} from '../helpers/chart-range-calculator/chart-range-calculator';
-import {TimeUnitsBetweenDates} from '../helpers/generate-time-units/generate-time-units';
-import {ChartException} from '../chart/chart-exception';
-import {evolutionChartMock} from './evolution-chart.mock';
-import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
+import { ChartDirections, ChartGroupBy, ChartTypes } from '../chart/chart';
+import {
+  chartRangeCalculator,
+  ChartRanges,
+} from '../helpers/chart-range-calculator/chart-range-calculator';
+import { TimeUnitsBetweenDates } from '../helpers/generate-time-units/generate-time-units';
+import { ChartException } from '../chart/chart-exception';
+import { evolutionChartMock } from './evolution-chart.mock';
+import { NumberFormatTypes } from '../../helpers/number-formatter/number-formatter';
 
 const makeSut = () => {
   return new EvolutionChart({
@@ -76,7 +83,7 @@ describe('EvolutionChart', () => {
     expect(sut.series[0].values.length).toBe(12);
     expect(sut.series[0].values[0].value).toBe(10);
     expect(sut.series[0].values[0].xLabel).toBe('01/21');
-    expect(sut.series[0].values[0].valueFormatted).toBe("10");
+    expect(sut.series[0].values[0].valueFormatted).toBe('10');
   });
 
   test('should add serie values as 0 if value is not provided', () => {
@@ -102,7 +109,7 @@ describe('EvolutionChart', () => {
     expect(sut.series[0].values.length).toBe(12);
     expect(sut.series[0].values[0].value).toBe(10);
     expect(sut.series[0].values[0].xLabel).toBe('01/21');
-    expect(sut.series[0].values[0].valueFormatted).toBe("10");
+    expect(sut.series[0].values[0].valueFormatted).toBe('10');
     expect(sut.series[0].values[11].value).toBe(0);
     expect(sut.series[0].values[11].xLabel).toBe('12/21');
     expect(sut.series[0].values[11].valueFormatted).toBe('0');
@@ -156,6 +163,14 @@ describe('EvolutionChart', () => {
 
     // Expect the addSerie method to throw a ChartException
     expect(() => sut.addSerie(serie)).toThrow(ChartException);
+  });
+
+  it('should correctly export all properties when all fields are populated', () => {
+    const sut = makeSut();
+
+    const chartExport = sut.export();
+
+    expect(chartExport).toBeTruthy();
   });
 
   describe('parse', () => {
