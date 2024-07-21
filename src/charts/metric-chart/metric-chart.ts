@@ -1,13 +1,15 @@
 import {
   Chart,
+  chartConstructPropsDTO,
   ChartConstructPropsInterface,
   ChartDirections,
   ChartExportInterface,
   ChartInterface,
   ChartTypes,
-} from '../chart/chart';
-import {chartConstructPropsDTO} from '../chart/chart-dto';
-import {NumberFormatInterface} from "../../helpers/number-formatter/number-formatter";
+} from '../chart';
+import {NumberFormatInterface} from '../../helpers/number-formatter/number-formatter';
+import {NumberFormatFactory} from '../../helpers/number-format-factory/number-format-factory';
+import {chartRangeCalculator, ChartRanges} from '../helpers';
 
 export interface MetricChartInterface {
   comparisonValue?: number;
@@ -16,18 +18,10 @@ export interface MetricChartInterface {
   color?: string;
 }
 
-interface MetricChartConstructInterface extends ChartConstructPropsInterface {
-  ratioNumberFormat: NumberFormatInterface;
-  direction: ChartDirections;
-  // data: {
-  //   ratio?: number
-  //   ratioFormatted?: number | string
-  //   comparisonValue?: number
-  //   comparisonValueFormatted?: number | string
-  //   color?: string
-  //   value: number
-  //   valueFormatted: number | string
-  // },
+interface MetricChartConstructInterface extends Omit<ChartConstructPropsInterface, 'numberFormat'> {
+  numberFormat?: NumberFormatInterface;
+  ratioNumberFormat?: NumberFormatInterface;
+  direction?: ChartDirections;
 }
 
 export interface MetricChartExportInterface extends ChartExportInterface {
@@ -55,9 +49,19 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
   public arrowDirection: ChartDirections;
 
   constructor(chartProps: MetricChartConstructInterface) {
-    super(chartProps);
-    this.ratioNumberFormat = chartProps.ratioNumberFormat;
-    this.direction = chartProps.direction;
+    const numberFormat = chartProps?.numberFormat ?? NumberFormatFactory.numberFixedFactory(2);
+
+    super({
+      ...chartProps,
+      numberFormat,
+    });
+
+    const { direction, ratioNumberFormat } = chartProps;
+
+    this.ratioNumberFormat = ratioNumberFormat ?? NumberFormatFactory.percentageFactory(2);
+
+    this.direction = direction ?? ChartDirections.Up;
+
     this.type = ChartTypes.Metric;
   }
 
@@ -120,3 +124,8 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
     });
   }
 }
+
+new MetricChart({
+  title: '',
+  range: chartRangeCalculator(ChartRanges.Range7),
+}).setValue({ value: 50 });

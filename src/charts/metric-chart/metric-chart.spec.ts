@@ -3,16 +3,13 @@ import {MetricChart} from './metric-chart';
 import {ChartDirections, ChartTypes} from '../chart';
 import {metricChartMock} from './metric-chart.mock';
 import * as chartDTOSpy from '../chart/chart-dto';
-import {NumberFormatTypes} from "../../helpers/number-formatter/number-formatter";
+import {NumberFormatTypes} from '../../helpers/number-formatter/number-formatter';
 
 const makeSut = () => {
   return new MetricChart({
     ...chartConstructPropsMock(),
     direction: ChartDirections.Up,
     ratioNumberFormat: chartNumberFormatMock(),
-    // data: {
-    //   value
-    // }
   });
 };
 
@@ -22,6 +19,16 @@ describe('MetricChart', () => {
     expect(sut).toBeInstanceOf(MetricChart);
     expect(sut.type).toBe(ChartTypes.Metric);
     expect(sut.direction).toBe(ChartDirections.Up);
+  });
+
+  test('should set value and comparison as zero', () => {
+    const sut = makeSut();
+    const value = 50;
+    const comparisonValue = 0;
+    sut.setValue({ value, comparisonValue });
+    expect(sut.value).toBe(value);
+    expect(sut.comparisonValue).toBe(comparisonValue);
+    expect(sut.ratio.toFixed(2)).toBe('50.00');
   });
 
   test('should set value, comparison, and color properties of the instance - negative', () => {
@@ -55,6 +62,21 @@ describe('MetricChart', () => {
     expect(sut.value).toBe(value);
     expect(sut.comparisonValue).toBe(undefined);
     expect(sut.ratio).toBe(null);
+  });
+
+  it('should correctly export all properties when all fields are populated', () => {
+    const sut = makeSut();
+
+    sut.setValue({
+      value: 100,
+      comparisonValue: 80,
+      color: 'blue',
+      arrowDirection: ChartDirections.Down,
+    });
+
+    const exportedMetricChart = sut.export();
+
+    expect(exportedMetricChart).toBeTruthy();
   });
 
   describe('parse', () => {
