@@ -1,16 +1,30 @@
-import {Chart, ChartConstructPropsInterface, ChartExportInterface, ChartInterface, ChartTypes,} from '../chart/chart';
-import {chartConstructPropsDTO} from '../chart/chart-dto';
+import {
+  Chart,
+  chartConstructPropsDTO,
+  ChartConstructPropsInterface,
+  ChartDirections,
+  ChartExportInterface,
+  ChartInterface,
+  ChartTypes,
+} from '../chart';
+import { sortChartSeries } from '../helpers/sort-chart-series/sort-chart-series';
+import { RandomGenerator } from '../../helpers/random-generator/random-generator';
 
 export interface PieChartInterface {
   type: ChartTypes;
+  direction: ChartDirections;
   series: PieChartSerieInterface[];
 }
 
 export interface PieChartExportInterface extends ChartExportInterface {
   series: PieChartSerieInterface[];
+  direction: ChartDirections;
   totalValue: number;
 }
 
+export interface PieChartConstructPropsInterface extends ChartConstructPropsInterface {
+  direction?: ChartDirections;
+}
 export interface PieChartSerieInterface {
   key: string;
   name: string;
@@ -27,10 +41,11 @@ interface PieChartAddSerieInterface {
 }
 
 export class PieChart extends Chart implements PieChartInterface, ChartInterface {
+  public direction: ChartDirections = ChartDirections.Neutral;
   public series: PieChartSerieInterface[];
   public totalValue: number = 0;
 
-  constructor(chartProps: ChartConstructPropsInterface) {
+  constructor(chartProps: PieChartConstructPropsInterface) {
     super(chartProps);
     this.type = ChartTypes.Pie;
   }
@@ -47,7 +62,7 @@ export class PieChart extends Chart implements PieChartInterface, ChartInterface
 
   addSerie({ value, name, color, key }: PieChartAddSerieInterface) {
     const data = {
-      key: key ?? this.generateRandomKey(),
+      key: key ?? RandomGenerator.generateString(),
       value,
       valueFormatted: this.formatValue(value),
       name,
@@ -58,7 +73,18 @@ export class PieChart extends Chart implements PieChartInterface, ChartInterface
     } else {
       this.series = [data];
     }
+
+    this.sortSeries(this.direction);
+
     this.totalValue += value;
+    return this;
+  }
+
+  sortSeries(direction: ChartDirections) {
+    this.series = sortChartSeries({
+      series: this.series,
+      direction: direction,
+    });
     return this;
   }
 
@@ -72,6 +98,7 @@ export class PieChart extends Chart implements PieChartInterface, ChartInterface
   export(): PieChartExportInterface {
     return this.prepareExport<PieChartExportInterface>({
       series: this.series,
+      direction: this.direction,
       totalValue: this.totalValue,
     });
   }

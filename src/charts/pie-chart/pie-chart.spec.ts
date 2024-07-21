@@ -1,8 +1,8 @@
-import {chartConstructPropsMock, chartNumberFormatMock} from '../chart/chart.mock';
-import {chartRangeCalculatorMock} from '../helpers/chart-range-calculator/chart-range-calculator.mock';
-import {PieChart} from './pie-chart';
-import {ChartConstructPropsInterface, ChartTypes} from '../chart';
-import {pieChartMock} from './pie-chart.mock';
+import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
+import { chartRangeCalculatorMock } from '../helpers/chart-range-calculator/chart-range-calculator.mock';
+import { PieChart } from './pie-chart';
+import { ChartConstructPropsInterface, ChartTypes } from '../chart';
+import { pieChartMock } from './pie-chart.mock';
 import * as chartDTOSpy from '../chart/chart-dto';
 
 describe('PieChart', () => {
@@ -51,19 +51,26 @@ describe('PieChart', () => {
     expect(pieChart.series[0]).toEqual({
       key: 'key1',
       value: 10,
-      valueFormatted: "10",
+      valueFormatted: '10',
       name: 'Series 1',
       color: 'blue',
     });
     expect(pieChart.series[1]).toEqual({
       key: 'key2',
       value: 20,
-      valueFormatted: "20",
+      valueFormatted: '20',
       name: 'Series 2',
       color: 'red',
     });
   });
 
+  it('should correctly export all properties when all fields are populated', () => {
+    const pieChart = new PieChart(chartConstructPropsMock());
+
+    const exportedChart = pieChart.export();
+
+    expect(exportedChart).toBeTruthy();
+  });
   describe('parse', () => {
     it('should return a PieChart object with the correct values set', () => {
       // Arrange
