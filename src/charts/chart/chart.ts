@@ -69,6 +69,13 @@ export enum ChartDirections {
   Neutral = 'Neutral',
 }
 
+export enum ChartLabelDirections {
+  LabelAsc = 'LabelAsc',
+  LabelDesc = 'LabelDesc',
+}
+
+export type ChartDirectionsTypes = ChartLabelDirections | ChartDirections;
+
 export enum ChartGroupBy {
   Day = 'Day',
   Month = 'Month',

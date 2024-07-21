@@ -9,20 +9,21 @@ import {
 } from '../chart';
 import { sortChartSeries } from '../helpers/sort-chart-series/sort-chart-series';
 import { RandomGenerator } from '../../helpers/random-generator/random-generator';
+import { ChartDirectionsTypes } from '../chart/chart';
 
 export interface FunnelChartInterface {
   type: ChartTypes;
-  direction: ChartDirections;
+  direction: ChartDirectionsTypes;
   series: FunnelChartSerieInterface[];
 }
 
 export interface FunnelChartConstructPropsInterface extends ChartConstructPropsInterface {
-  direction?: ChartDirections;
+  direction?: ChartDirectionsTypes;
 }
 
 export interface FunnelChartExportInterface extends ChartExportInterface {
   series: FunnelChartSerieInterface[];
-  direction: ChartDirections;
+  direction: ChartDirectionsTypes;
   totalValue: number;
 }
 
@@ -42,7 +43,7 @@ interface FunnelChartAddSerieInterface {
 }
 
 export class FunnelChart extends Chart implements FunnelChartInterface, ChartInterface {
-  public direction: ChartDirections = ChartDirections.Neutral;
+  public direction: ChartDirectionsTypes = ChartDirections.Neutral;
   public series: FunnelChartSerieInterface[];
   public totalValue: number = 0;
 
@@ -92,7 +93,7 @@ export class FunnelChart extends Chart implements FunnelChartInterface, ChartInt
     return this;
   }
 
-  sortSeries(direction: ChartDirections) {
+  sortSeries(direction: ChartDirectionsTypes) {
     this.series = sortChartSeries({
       series: this.series,
       direction: direction,

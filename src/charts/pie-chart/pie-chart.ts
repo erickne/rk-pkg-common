@@ -9,21 +9,22 @@ import {
 } from '../chart';
 import { sortChartSeries } from '../helpers/sort-chart-series/sort-chart-series';
 import { RandomGenerator } from '../../helpers/random-generator/random-generator';
+import { ChartDirectionsTypes } from '../chart/chart';
 
 export interface PieChartInterface {
   type: ChartTypes;
-  direction: ChartDirections;
+  direction: ChartDirectionsTypes;
   series: PieChartSerieInterface[];
 }
 
 export interface PieChartExportInterface extends ChartExportInterface {
   series: PieChartSerieInterface[];
-  direction: ChartDirections;
+  direction: ChartDirectionsTypes;
   totalValue: number;
 }
 
 export interface PieChartConstructPropsInterface extends ChartConstructPropsInterface {
-  direction?: ChartDirections;
+  direction?: ChartDirectionsTypes;
 }
 export interface PieChartSerieInterface {
   key: string;
@@ -41,13 +42,14 @@ interface PieChartAddSerieInterface {
 }
 
 export class PieChart extends Chart implements PieChartInterface, ChartInterface {
-  public direction: ChartDirections = ChartDirections.Neutral;
+  public direction: ChartDirectionsTypes = ChartDirections.Neutral;
   public series: PieChartSerieInterface[];
   public totalValue: number = 0;
 
   constructor(chartProps: PieChartConstructPropsInterface) {
     super(chartProps);
     this.type = ChartTypes.Pie;
+    this.direction = chartProps.direction ?? ChartDirections.Neutral;
   }
 
   static parse(data: PieChartExportInterface): PieChart {
@@ -80,7 +82,7 @@ export class PieChart extends Chart implements PieChartInterface, ChartInterface
     return this;
   }
 
-  sortSeries(direction: ChartDirections) {
+  sortSeries(direction: ChartDirectionsTypes) {
     this.series = sortChartSeries({
       series: this.series,
       direction: direction,
