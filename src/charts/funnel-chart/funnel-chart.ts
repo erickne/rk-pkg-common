@@ -79,9 +79,7 @@ export class FunnelChart extends Chart implements FunnelChartInterface, ChartInt
       this.series = [data];
     }
 
-    if (this.direction !== ChartDirections.Neutral) {
-      this.sortSeries(this.direction);
-    }
+    this.sortSeries(this.direction);
 
     this.totalValue += value;
     return this;
