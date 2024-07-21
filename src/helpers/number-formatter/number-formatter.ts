@@ -1,4 +1,4 @@
-import {EnvironmentVariables} from '../environment-variables/environment-variables';
+import { EnvironmentVariables } from '../environment-variables/environment-variables';
 
 export enum NumberFormatTypes {
   Number = 'number',
@@ -65,7 +65,6 @@ export class NumberFormatter {
       maximumFractionDigits: format.digits,
       minimumFractionDigits: format.digits,
     });
-
 
     switch (format.type) {
       case NumberFormatTypes.NumberFixed:
