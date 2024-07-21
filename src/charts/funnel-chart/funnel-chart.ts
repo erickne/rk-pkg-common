@@ -8,6 +8,7 @@ import {
   ChartTypes,
 } from '../chart';
 import { sortChartSeries } from '../helpers/sort-chart-series/sort-chart-series';
+import { RandomGenerator } from '../../helpers/random-generator/random-generator';
 
 export interface FunnelChartInterface {
   type: ChartTypes;
@@ -66,7 +67,7 @@ export class FunnelChart extends Chart implements FunnelChartInterface, ChartInt
 
   addSerie({ value, name, color, key }: FunnelChartAddSerieInterface) {
     const data = {
-      key: key ?? this.generateRandomKey(),
+      key: key ?? RandomGenerator.generateString(),
       value,
       valueFormatted: this.formatValue(value),
       name,
