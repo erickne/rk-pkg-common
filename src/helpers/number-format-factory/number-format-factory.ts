@@ -34,7 +34,7 @@ export class NumberFormatFactory {
   static numberFactory = (digits?: number, suffix?: string): NumberFormatInterface => {
     return {
       digits: digits || 2,
-      type: NumberFormatTypes.Percentage,
+      type: NumberFormatTypes.Number,
       suffix,
     };
   };
