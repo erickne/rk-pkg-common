@@ -7,7 +7,7 @@ import {
   ChartInterface,
   ChartTypes,
 } from '../chart';
-import {NumberFormatInterface} from '../../helpers/number-formatter/number-formatter';
+import { NumberFormatInterface, NumberFormatter } from '../../helpers/number-formatter/number-formatter';
 import {NumberFormatFactory} from '../../helpers/number-format-factory/number-format-factory';
 import {chartRangeCalculator, ChartRanges} from '../helpers';
 
@@ -113,10 +113,7 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
         value: this.value,
         comparisonValue: this.comparisonValue ?? (this.comparisonValue === 0 ? 0 : null),
         ratio: this.ratio,
-        ratioFormatted: {
-          value: this.ratio,
-          numberFormat: this.ratioNumberFormat,
-        },
+        ratioFormatted: NumberFormatter.format(this.ratio, this.numberFormat),
         valueFormatted: this.formatValue(this.value),
         comparisonValueFormatted: this.formatValue(this.comparisonValue),
         arrowDirection: this.arrowDirection,
