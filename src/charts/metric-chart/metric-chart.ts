@@ -113,7 +113,7 @@ export class MetricChart extends Chart implements MetricChartInterface, ChartInt
         value: this.value,
         comparisonValue: this.comparisonValue ?? (this.comparisonValue === 0 ? 0 : null),
         ratio: this.ratio,
-        ratioFormatted: NumberFormatter.format(this.ratio, this.numberFormat),
+        ratioFormatted: NumberFormatter.format(this.ratio, this.ratioNumberFormat),
         valueFormatted: this.formatValue(this.value),
         comparisonValueFormatted: this.formatValue(this.comparisonValue),
         arrowDirection: this.arrowDirection,
