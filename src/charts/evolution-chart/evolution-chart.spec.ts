@@ -67,12 +67,12 @@ describe('EvolutionChart', () => {
       color: 'blue',
       type: EvolutionChartSerieTypes.Line,
       values: [
-        { value: 10, xLabel: '2021-01' },
-        { value: 20, xLabel: '2021-02' },
-        { value: 30, xLabel: '2021-03' },
+        { value: 10, xLabel: '01/21' },
+        { value: 20, xLabel: '02/21' },
+        { value: 30, xLabel: '03/21' },
       ],
     };
-
+    console.log(sut.xAxisValues);
     // Act
     sut.addSerie(serie);
 
@@ -93,12 +93,12 @@ describe('EvolutionChart', () => {
       color: 'blue',
       type: EvolutionChartSerieTypes.Line,
       values: [
-        { value: 10, xLabel: '2021-01' },
-        { value: 20, xLabel: '2021-02' },
-        { value: 30, xLabel: '2021-03' },
+        { value: 10, xLabel: '01/21' },
+        { value: 20, xLabel: '02/21' },
+        { value: 30, xLabel: '03/21' },
       ],
     };
-
+    console.log(sut.xAxisValues);
     // Act
     sut.addSerie(serie);
 
@@ -187,12 +187,12 @@ describe('EvolutionChart', () => {
             values: [
               {
                 value: 10,
-                xLabel: '2021-01-01',
+                xLabel: '01/01/21',
                 valueFormatted: 10,
               },
               {
                 value: 20,
-                xLabel: '2021-01-02',
+                xLabel: '02/01/21',
                 valueFormatted: 20,
               },
             ],
@@ -204,12 +204,12 @@ describe('EvolutionChart', () => {
             values: [
               {
                 value: 10,
-                xLabel: '2021-01-01',
+                xLabel: '01/01/21',
                 valueFormatted: 10,
               },
               {
                 value: 20,
-                xLabel: '2021-01-02',
+                xLabel: '02/01/21',
                 valueFormatted: 20,
               },
             ],

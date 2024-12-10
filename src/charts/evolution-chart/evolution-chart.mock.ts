@@ -38,12 +38,12 @@ export const evolutionChartSerieMock = (data?: EvolutionChartSerie): EvolutionCh
     values: [
       {
         value: 10,
-        xLabel: '2021-01-01',
+        xLabel: '01/01/21',
         valueFormatted: 10,
       },
       {
         value: 20,
-        xLabel: '2021-01-02',
+        xLabel: '02/01/21',
         valueFormatted: 20,
       },
     ],

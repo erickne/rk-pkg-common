@@ -23,7 +23,7 @@ describe('NumberFormatFactory', () => {
     const result = NumberFormatFactory.numberFactory(2, 'unit');
     expect(result).toEqual({
       digits: 2,
-      type: NumberFormatTypes.Percentage, // Note: This seems like a potential bug in the original factory method.
+      type: NumberFormatTypes.Number, // Note: This seems like a potential bug in the original factory method.
       suffix: 'unit',
     });
   });
