@@ -103,14 +103,13 @@ export class AclResourceService<Roles, Resources> {
   }
 
   async getResourceQuery(resource: Resources, action: AclResourceActionType): Promise<any> {
-    const authUser = {id: 99}
     const query = this.rules?.find(
       (rule) =>
         rule.resource === resource &&
         (rule.action === action || rule.action === AclActionBaseEnum.MANAGE),
     )?.query;
     if(typeof query === 'function'){
-      return await query(authUser);
+      return await query(this.authUser);
     }
     return query;
   }
