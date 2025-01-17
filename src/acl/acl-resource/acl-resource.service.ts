@@ -2,22 +2,23 @@ import { AclActionBaseEnum, AclResourceBaseEnum } from '../interfaces/acl.interf
 import { AclPermissionError } from '../helpers/acl-permission-error';
 
 export type AclResourceActionType = AclActionBaseEnum | string;
+type QueryType = ((authUser: {id:number } & Record<string, any>) => Promise<Record<string,any>>) | Record<string, any>;
 
 export interface AclResourceRuleInterface<Roles, Subjects> {
   resource: Subjects | AclResourceBaseEnum;
   roleCode: Roles;
   action: AclResourceActionType;
-  query?: any;
+  query?: QueryType;
 }
-
 export interface AclResourceQueryMapInterface<Roles, Subjects>
   extends AclResourceRuleInterface<Roles, Subjects> {
-  query: any;
+  query: QueryType;
 }
 
 export class AclResourceService<Roles, Resources> {
   rules: AclResourceRuleInterface<Roles, Resources>[] = [];
   queryMap?: AclResourceQueryMapInterface<Roles, Resources>[] = [];
+  authUser?: { id: number } & Record<string, any>;
 
   constructor() {}
 
@@ -25,7 +26,7 @@ export class AclResourceService<Roles, Resources> {
     return new AclResourceService();
   }
 
-  add(roleCode: Roles, resource: Resources, action: AclResourceActionType, query?: any) {
+  add(roleCode: Roles, resource: Resources, action: AclResourceActionType, query?: QueryType) {
     // Check if the rule already exists
     const existingRule = this.rules.find(
       (rule) => rule.roleCode === roleCode && rule.resource === resource && rule.action === action,
@@ -47,8 +48,23 @@ export class AclResourceService<Roles, Resources> {
   setQueryMap(queryMap: AclResourceQueryMapInterface<Roles, Resources>[]) {
     this.queryMap = queryMap;
   }
+  setAuthUser(authUser: { id: number } & Record<string, any>) {
+    this.authUser = authUser;
+  }
 
   parse(rules?: AclResourceRuleInterface<Roles, Resources>[]) {
+    for (const rule of rules) {
+      const { roleCode, resource, action } = rule;
+      const query = this.queryMap?.find(
+        (value) =>
+          value.resource === resource && value.roleCode === roleCode && value.action === action,
+      )?.query;
+
+      this.add(roleCode, resource as Resources, action, query);
+    }
+  }
+
+  parseFromDB(rules?: AclResourceRuleInterface<Roles, Resources>[]) {
     for (const rule of rules) {
       const { roleCode, resource, action } = rule;
       const query = this.queryMap?.find(
@@ -86,11 +102,16 @@ export class AclResourceService<Roles, Resources> {
     }
   }
 
-  getResourceQuery(resource: Resources, action: AclResourceActionType): any {
-    return this.rules?.find(
+  async getResourceQuery(resource: Resources, action: AclResourceActionType): Promise<any> {
+    const authUser = {id: 99}
+    const query = this.rules?.find(
       (rule) =>
         rule.resource === resource &&
         (rule.action === action || rule.action === AclActionBaseEnum.MANAGE),
     )?.query;
+    if(typeof query === 'function'){
+      return await query(authUser);
+    }
+    return query;
   }
 }
