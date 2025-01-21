@@ -53,6 +53,7 @@ export class AclResourceService<Roles, Resources> {
   }
 
   parse(rules?: AclResourceRuleInterface<Roles, Resources>[]) {
+    this.rules = [];
     for (const rule of rules) {
       const { roleCode, resource, action } = rule;
       const query = this.queryMap?.find(
