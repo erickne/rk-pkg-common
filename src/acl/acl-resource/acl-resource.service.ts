@@ -1,17 +1,26 @@
 import { AclActionBaseEnum, AclResourceBaseEnum } from '../interfaces/acl.interface';
 import { AclPermissionError } from '../helpers/acl-permission-error';
+import debug from 'debug';
+
+const log = debug('rk-node:acl-resource');
 
 export type AclResourceActionType = AclActionBaseEnum | string;
-type QueryType = ((authUser: {id:number } & Record<string, any>) => Promise<Record<string,any>>) | Record<string, any>;
+type QueryType =
+  | ((
+      authUser: { id: number } & Record<string, any>,
+      aclResourceService: AclResourceService<any, any>,
+    ) => Promise<Record<string, any>>)
+  | Record<string, any>;
 
-export interface AclResourceRuleInterface<Roles, Subjects> {
-  resource: Subjects | AclResourceBaseEnum;
+export interface AclResourceRuleInterface<Roles, Resources> {
+  resource: Resources | AclResourceBaseEnum;
   roleCode: Roles;
   action: AclResourceActionType;
   query?: QueryType;
 }
-export interface AclResourceQueryMapInterface<Roles, Subjects>
-  extends AclResourceRuleInterface<Roles, Subjects> {
+
+export interface AclResourceQueryMapInterface<Roles, Resources>
+  extends AclResourceRuleInterface<Roles, Resources> {
   query: QueryType;
 }
 
@@ -92,10 +101,14 @@ export class AclResourceService<Roles, Resources> {
 
   can(resource: Resources, action: AclResourceActionType): boolean {
     if (this.isFullManager() || this.isManager(resource)) {
+      log(`Checking permission for ${resource} ${action} - granted as MANAGER`);
       return true;
     }
 
-    return !!this.rules?.find((rule) => rule.resource === resource && rule.action === action);
+    const can = !!this.rules?.find((rule) => rule.resource === resource && rule.action === action);
+
+    log(`Checking permission for ${resource} ${action} - ${can ? 'granted' : 'denied'}`);
+    return can;
   }
   canOrThrow(resource: Resources, action: AclResourceActionType): never | void {
     if (!this.can(resource, action)) {
@@ -103,14 +116,20 @@ export class AclResourceService<Roles, Resources> {
     }
   }
 
-  async getResourceQuery(resource: Resources, action: AclResourceActionType): Promise<any> {
+  async getResourceQuery(
+    resource: Resources,
+    action: AclResourceActionType,
+  ): Promise<Record<string, any>> {
     const query = this.rules?.find(
       (rule) =>
         rule.resource === resource &&
         (rule.action === action || rule.action === AclActionBaseEnum.MANAGE),
     )?.query;
-    if(typeof query === 'function'){
-      return await query(this.authUser);
+
+    log(`getResourceQuery for ${resource} ${action}: ${query}`);
+
+    if (typeof query === 'function') {
+      return await query(this.authUser, this);
     }
     return query;
   }

@@ -8,7 +8,7 @@ pipeline {
   }
   environment {
     SENTRY_ENVIRONMENT = 'production'
-    SENTRY_RELEASE = "1.0.$BUILD_ID"
+    SENTRY_RELEASE = "1.$BUILD_ID.0"
     SLACK_CHANNEL = '#_jenkins'
     CLICKUP_PROJECT_ID = '31586744'
     SONAR_PROJECT_ID='rk-package_rk-common_AY36nNedzKRWXtDx98LU'
