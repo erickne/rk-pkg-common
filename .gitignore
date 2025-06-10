@@ -39,3 +39,4 @@ lib
 
 jest-erick-config.js
 docs
+.aider*
