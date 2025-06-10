@@ -21,10 +21,10 @@ export enum ChartRanges {
 }
 
 interface ChartCustomRangeInterface {
-  actualDateStart: Moment;
-  actualDateEnd: Moment;
-  compareDateStart?: Moment | null;
-  compareDateEnd?: Moment | null;
+  actualDateStart: Date | Moment;
+  actualDateEnd: Date | Moment;
+  compareDateStart?: Date | Moment | null;
+  compareDateEnd?: Date | Moment | null;
 }
 
 export interface ChartRangeInterface {
@@ -181,10 +181,10 @@ export const chartRangeCalculator = (
       }
       return {
         key: range,
-        actualDateStart: customRange.actualDateStart,
-        actualDateEnd: customRange.actualDateEnd,
-        compareDateStart: customRange.compareDateStart,
-        compareDateEnd: customRange.compareDateEnd,
+        actualDateStart: moment(customRange.actualDateStart),
+        actualDateEnd: moment(customRange.actualDateEnd),
+        compareDateStart: moment(customRange.compareDateStart),
+        compareDateEnd: moment(customRange.compareDateEnd),
         defaultGroupBy: ChartGroupBy.Month,
       };
     default:
