@@ -57,7 +57,7 @@ describe('AclResourceService', () => {
     });
   });
   describe('AclResourceService.getResourceQuery', () => {
-    it('should return the query when there is a matching rule for the given resource and action', () => {
+    it('should return the query when there is a matching rule for the given resource and action', async () => {
       const aclService = new AclResourceService();
 
       const resource = 'SOME_RESOURCE';
@@ -67,10 +67,10 @@ describe('AclResourceService', () => {
       // Add a rule with a specific query
       aclService.add('ROLE_USER', resource, action, query);
 
-      expect(aclService.getResourceQuery(resource, action)).toEqual(query);
+      expect(await aclService.getResourceQuery(resource, action)).toEqual(query);
     });
 
-    it('should return the query for AclActionBase.MANAGE if no exact match for the action is found', () => {
+    it('should return the query for AclActionBase.MANAGE if no exact match for the action is found', async () => {
       const aclService = new AclResourceService();
 
       const resource = 'SOME_RESOURCE';
@@ -80,23 +80,23 @@ describe('AclResourceService', () => {
       aclService.add('ROLE_MANAGER', resource, AclActionBaseEnum.MANAGE, manageQuery);
 
       // Query for a different action, but it should fall back to MANAGE
-      expect(aclService.getResourceQuery(resource, 'CUSTOM_ACTION')).toEqual(manageQuery);
+      expect(await aclService.getResourceQuery(resource, 'CUSTOM_ACTION')).toEqual(manageQuery);
     });
 
-    it('should return undefined when there is no matching rule for the resource and action', () => {
+    it('should return undefined when there is no matching rule for the resource and action', async () => {
       const aclService = new AclResourceService();
 
       const resource = 'SOME_RESOURCE';
 
       // No rules added for the resource
-      expect(aclService.getResourceQuery(resource, 'CUSTOM_ACTION')).toBeUndefined();
+      expect(await aclService.getResourceQuery(resource, 'CUSTOM_ACTION')).toBeUndefined();
     });
 
-    it('should return undefined when the rules array is empty', () => {
+    it('should return undefined when the rules array is empty', async () => {
       const aclService = new AclResourceService();
 
       // No rules added
-      expect(aclService.getResourceQuery('SOME_RESOURCE', 'CUSTOM_ACTION')).toBeUndefined();
+      expect(await aclService.getResourceQuery('SOME_RESOURCE', 'CUSTOM_ACTION')).toBeUndefined();
     });
   });
   describe('AclResourceService.can', () => {
@@ -308,6 +308,154 @@ describe('AclResourceService', () => {
       aclService.parse(rules); // Parse two identical rules
 
       expect(aclService.rules).toHaveLength(1); // Only one rule should be added
+    });
+
+    it('should clear existing rules before parsing new ones', () => {
+      const aclService = new AclResourceService();
+
+      // Add initial rules
+      aclService.add('ROLE_INITIAL', 'INITIAL_RESOURCE', 'INITIAL_ACTION');
+      expect(aclService.rules).toHaveLength(1);
+
+      const newRules = [
+        {
+          roleCode: 'ROLE_NEW',
+          resource: 'NEW_RESOURCE',
+          action: 'NEW_ACTION',
+        },
+      ];
+
+      aclService.parse(newRules);
+
+      expect(aclService.rules).toHaveLength(1);
+      expect(aclService.rules[0]).toEqual({
+        roleCode: 'ROLE_NEW',
+        resource: 'NEW_RESOURCE',
+        action: 'NEW_ACTION',
+        query: undefined,
+      });
+    });
+  });
+
+  describe('AclResourceService.parseFromDB', () => {
+    it('should parse and add rules from the input array without clearing existing rules', () => {
+      const aclService = new AclResourceService();
+
+      // Add initial rule
+      aclService.add('ROLE_INITIAL', 'INITIAL_RESOURCE', 'INITIAL_ACTION');
+
+      const rules = [
+        {
+          roleCode: 'ROLE_ADMIN',
+          resource: 'RESOURCE_1',
+          action: 'ACTION_1',
+        },
+      ];
+
+      aclService.parseFromDB(rules);
+
+      expect(aclService.rules).toHaveLength(2);
+      expect(aclService.rules[0]).toEqual({
+        roleCode: 'ROLE_INITIAL',
+        resource: 'INITIAL_RESOURCE',
+        action: 'INITIAL_ACTION',
+        query: undefined,
+      });
+      expect(aclService.rules[1]).toEqual({
+        roleCode: 'ROLE_ADMIN',
+        resource: 'RESOURCE_1',
+        action: 'ACTION_1',
+        query: undefined,
+      });
+    });
+
+    it('should add rules with queries if queryMap is provided and matches the rule', () => {
+      const queryMap = [
+        {
+          roleCode: 'ROLE_ADMIN',
+          resource: 'RESOURCE_1',
+          action: 'ACTION_1',
+          query: { filter: 'adminFilter' },
+        },
+      ];
+
+      const aclService = new AclResourceService();
+      aclService.setQueryMap(queryMap);
+
+      const rules = [
+        {
+          roleCode: 'ROLE_ADMIN',
+          resource: 'RESOURCE_1',
+          action: 'ACTION_1',
+        },
+      ];
+
+      aclService.parseFromDB(rules);
+
+      expect(aclService.rules).toHaveLength(1);
+      expect(aclService.rules[0]).toEqual({
+        roleCode: 'ROLE_ADMIN',
+        resource: 'RESOURCE_1',
+        action: 'ACTION_1',
+        query: { filter: 'adminFilter' },
+      });
+    });
+  });
+
+  describe('AclResourceService.canOrThrow', () => {
+    it('should not throw when user has permission', () => {
+      const aclService = new AclResourceService();
+      aclService.add('ROLE_USER', 'SOME_RESOURCE', 'CUSTOM_ACTION');
+
+      expect(() => {
+        aclService.canOrThrow('SOME_RESOURCE', 'CUSTOM_ACTION');
+      }).not.toThrow();
+    });
+
+    it('should throw AclPermissionError when user does not have permission', () => {
+      const aclService = new AclResourceService();
+
+      expect(() => {
+        aclService.canOrThrow('SOME_RESOURCE', 'CUSTOM_ACTION');
+      }).toThrow();
+    });
+  });
+
+  describe('AclResourceService.setQueryMap', () => {
+    it('should set the query map', () => {
+      const aclService = new AclResourceService();
+      const queryMap = [
+        {
+          roleCode: 'ROLE_ADMIN',
+          resource: 'RESOURCE_1',
+          action: 'ACTION_1',
+          query: { filter: 'adminFilter' },
+        },
+      ];
+
+      aclService.setQueryMap(queryMap);
+
+      expect(aclService.queryMap).toEqual(queryMap);
+    });
+  });
+
+  describe('AclResourceService.setAuthUser', () => {
+    it('should set the authenticated user', () => {
+      const aclService = new AclResourceService();
+      const authUser = { id: 1, name: 'Test User' };
+
+      aclService.setAuthUser(authUser);
+
+      expect(aclService.authUser).toEqual(authUser);
+    });
+  });
+
+  describe('AclResourceService.factory', () => {
+    it('should create a new instance of AclResourceService', () => {
+      const aclService = AclResourceService.factory();
+
+      expect(aclService).toBeInstanceOf(AclResourceService);
+      expect(aclService.rules).toEqual([]);
     });
   });
 });

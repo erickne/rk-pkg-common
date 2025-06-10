@@ -57,6 +57,7 @@ export class AclResourceService<Roles, Resources> {
   setQueryMap(queryMap: AclResourceQueryMapInterface<Roles, Resources>[]) {
     this.queryMap = queryMap;
   }
+
   setAuthUser(authUser: { id: number } & Record<string, any>) {
     this.authUser = authUser;
   }
