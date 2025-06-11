@@ -1,4 +1,5 @@
-import { NumberFormatFactory, NumberFormatTypes } from './number-format-factory';
+import { NumberFormatFactory } from './number-format-factory';
+import { NumberFormatTypes } from '../number-formatter/number-formatter';
 
 describe('NumberFormatFactory', () => {
   it('currencyFactory should return correct format object', () => {
