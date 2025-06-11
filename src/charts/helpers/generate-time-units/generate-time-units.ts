@@ -1,8 +1,8 @@
-import {Moment} from 'moment/moment';
-import moment from 'moment';
-import {ChartGroupBy} from '../../chart';
+import moment, { Moment } from 'moment';
+import { ChartGroupBy } from '../../chart/chart';
+import { LoggerService } from '../../../services/logger/logger.service';
 
-const log = require('debug')('rk-common:generate-time-units');
+const log = new LoggerService('rk-common:generate-time-units');
 
 export interface TimeUnitsBetweenDates {
   date: Moment;
@@ -23,7 +23,7 @@ export const generateTimeUnitsBetweenDates = ({
   const result: TimeUnitsBetweenDates[] = [];
 
   if (start > end) {
-    log('Start date cannot be after end date: ', start, end);
+    log.log(['Start date cannot be after end date: ', start, end]);
     throw new Error('Start date cannot be after end date');
   }
 
@@ -62,6 +62,8 @@ export const generateTimeUnitsBetweenDates = ({
     }
   }
 
-  log('Generated time units between dates: ', result);
+  log.log('Generated time units between dates: ');
+  log.log(result);
+
   return result;
 };

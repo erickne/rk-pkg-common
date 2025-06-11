@@ -2,9 +2,9 @@ import { ChartConstructPropsInterface, ChartGroupBy, ChartMessageTypes } from '.
 import { ChartStub } from './chart.stub';
 import moment from 'moment';
 import { chartConstructPropsMock } from './chart.mock';
-import { ChartRanges } from '../helpers';
 import { NumberFormatTypes } from '../../helpers/number-formatter/number-formatter';
 import { NumberFormatFactory } from '../../helpers/number-format-factory/number-format-factory';
+import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
 
 const makeSut = (chartProps: ChartConstructPropsInterface) => {
   return {

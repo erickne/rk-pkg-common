@@ -1,9 +1,9 @@
 import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
 import { chartRangeCalculatorMock } from '../helpers/chart-range-calculator/chart-range-calculator.mock';
 import { PieChart } from './pie-chart';
-import { ChartConstructPropsInterface, ChartTypes } from '../chart';
 import { pieChartMock } from './pie-chart.mock';
 import * as chartDTOSpy from '../chart/chart-dto';
+import { ChartConstructPropsInterface, ChartTypes } from '../chart/chart';
 
 describe('PieChart', () => {
   test('should set the type property to "Pie" when creating a new instance', () => {

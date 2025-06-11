@@ -1,8 +1,8 @@
 import { chartConstructPropsMock } from '../chart/chart.mock';
 import { FunnelChart } from './funnel-chart';
-import { ChartDirections, ChartTypes } from '../chart';
 import { funnelChartMock } from './funnel-chart.mock';
 import * as chartDTOSpy from '../chart/chart-dto';
+import { ChartDirections, ChartTypes } from '../chart/chart';
 
 describe('FunnelChart', () => {
   test('should set the type property to "Funnel" when creating a new instance', () => {

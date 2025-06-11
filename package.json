@@ -12,7 +12,7 @@
     "test:ci:jenkins": "npm test -- -c jest-ci-config.js --coverage",
     "rk-publish": "npm version patch ; npm run build ; npm publish",
     "prepare": "husky install",
-    "typedoc": "typedoc src/index.ts",
+    "typedoc": "typedoc --entryPointStrategy Expand src --exclude \"**/*+(index|.spec|.test|.e2e).ts\"",
     "circular-deps": "dpdm --no-warning --no-tree ./src/index.ts"
   },
   "keywords": [],

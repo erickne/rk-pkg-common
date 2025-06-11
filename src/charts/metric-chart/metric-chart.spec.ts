@@ -1,9 +1,9 @@
-import {chartConstructPropsMock, chartNumberFormatMock} from '../chart/chart.mock';
-import {MetricChart} from './metric-chart';
-import {ChartDirections, ChartTypes} from '../chart';
-import {metricChartMock} from './metric-chart.mock';
 import * as chartDTOSpy from '../chart/chart-dto';
-import {NumberFormatTypes} from '../../helpers/number-formatter/number-formatter';
+import { ChartDirections, ChartTypes } from '../chart/chart';
+import { chartConstructPropsMock, chartNumberFormatMock } from '../chart/chart.mock';
+import { MetricChart } from './metric-chart';
+import { metricChartMock } from './metric-chart.mock';
+import { NumberFormatTypes } from '../../helpers/number-formatter/number-formatter';
 
 const makeSut = () => {
   return new MetricChart({

@@ -1,7 +1,6 @@
-import { ChartDirections } from '../../chart';
 import { sortChartSeries } from './sort-chart-series';
 import { pieChartSerieMock } from '../../pie-chart/pie-chart.mock';
-import { ChartLabelDirections } from '../../chart/chart';
+import { ChartDirections, ChartLabelDirections } from '../../chart/chart';
 
 const series = [
   pieChartSerieMock({ name: 'A', value: 3 }),

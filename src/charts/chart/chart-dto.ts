@@ -17,7 +17,7 @@ import { ProgressChart, ProgressChartExportInterface } from '../progress-chart/p
 import { PieChart, PieChartExportInterface } from '../pie-chart/pie-chart';
 import { MetricChart, MetricChartExportInterface } from '../metric-chart/metric-chart';
 import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
-import { FunnelChart, FunnelChartExportInterface } from '../funnel-chart';
+import { FunnelChart, FunnelChartExportInterface } from '../funnel-chart/funnel-chart';
 
 export const chartRangeDTO = (data: ChartRangeExportInterface): ChartRangeInterface => {
   if (!moment(data.actualDateStart).isValid()) {

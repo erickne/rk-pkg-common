@@ -1,6 +1,6 @@
-import { FunnelChartSerieInterface } from '../../funnel-chart';
-import { PieChartSerieInterface } from '../../pie-chart';
 import { ChartDirections, ChartDirectionsTypes, ChartLabelDirections } from '../../chart/chart';
+import { FunnelChartSerieInterface } from '../../funnel-chart/funnel-chart';
+import { PieChartSerieInterface } from '../../pie-chart/pie-chart';
 
 type SeriesTypes = FunnelChartSerieInterface | PieChartSerieInterface;
 

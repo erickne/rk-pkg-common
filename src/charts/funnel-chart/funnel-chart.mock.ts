@@ -1,7 +1,7 @@
 import { FunnelChartExportInterface, FunnelChartSerieInterface } from './funnel-chart';
 import { chartExportMock } from '../chart/chart.mock';
 import { faker } from '@faker-js/faker';
-import { ChartDirections, ChartTypes } from '../chart';
+import { ChartDirections, ChartTypes } from '../chart/chart';
 
 export const funnelChartMock = (
   data?: Partial<FunnelChartExportInterface>,

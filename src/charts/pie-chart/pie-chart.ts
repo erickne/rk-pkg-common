@@ -1,15 +1,15 @@
+import { sortChartSeries } from '../helpers/sort-chart-series/sort-chart-series';
+import { RandomGenerator } from '../../helpers/random-generator/random-generator';
 import {
   Chart,
-  chartConstructPropsDTO,
   ChartConstructPropsInterface,
   ChartDirections,
+  ChartDirectionsTypes,
   ChartExportInterface,
   ChartInterface,
   ChartTypes,
-} from '../chart';
-import { sortChartSeries } from '../helpers/sort-chart-series/sort-chart-series';
-import { RandomGenerator } from '../../helpers/random-generator/random-generator';
-import { ChartDirectionsTypes } from '../chart/chart';
+} from '../chart/chart';
+import { chartConstructPropsDTO } from '../chart/chart-dto';
 
 export interface PieChartInterface {
   type: ChartTypes;

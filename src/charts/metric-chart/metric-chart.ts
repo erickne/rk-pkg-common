@@ -1,15 +1,21 @@
 import {
   Chart,
-  chartConstructPropsDTO,
   ChartConstructPropsInterface,
   ChartDirections,
   ChartExportInterface,
   ChartInterface,
   ChartTypes,
-} from '../chart';
-import { NumberFormatInterface, NumberFormatter } from '../../helpers/number-formatter/number-formatter';
-import {NumberFormatFactory} from '../../helpers/number-format-factory/number-format-factory';
-import {chartRangeCalculator, ChartRanges} from '../helpers';
+} from '../chart/chart';
+import { NumberFormatFactory } from '../../helpers/number-format-factory/number-format-factory';
+import { chartConstructPropsDTO } from '../chart/chart-dto';
+import {
+  NumberFormatInterface,
+  NumberFormatter,
+} from '../../helpers/number-formatter/number-formatter';
+import {
+  chartRangeCalculator,
+  ChartRanges,
+} from '../helpers/chart-range-calculator/chart-range-calculator';
 
 export interface MetricChartInterface {
   comparisonValue?: number;

@@ -10,14 +10,14 @@ import { progressChartMock } from '../progress-chart/progress-chart.mock';
 import { pieChartMock } from '../pie-chart/pie-chart.mock';
 import { metricChartMock } from '../metric-chart/metric-chart.mock';
 import { evolutionChartMock } from '../evolution-chart/evolution-chart.mock';
-import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart';
-import { ChartRanges } from '../helpers';
-import { ProgressChart, ProgressChartExportInterface } from '../progress-chart';
-import { PieChart, PieChartExportInterface } from '../pie-chart';
-import { MetricChart, MetricChartExportInterface } from '../metric-chart';
-import { NumberFormatTypes } from '../../helpers/number-formatter/number-formatter';
+import { ChartRanges } from '../helpers/chart-range-calculator/chart-range-calculator';
+import { ProgressChart, ProgressChartExportInterface } from '../progress-chart/progress-chart';
+import { PieChart, PieChartExportInterface } from '../pie-chart/pie-chart';
+import { MetricChart, MetricChartExportInterface } from '../metric-chart/metric-chart';
+import { EvolutionChart, EvolutionChartExportInterface } from '../evolution-chart/evolution-chart';
+import { FunnelChart, FunnelChartExportInterface } from '../funnel-chart/funnel-chart';
 import { funnelChartMock } from '../funnel-chart/funnel-chart.mock';
-import { FunnelChart, FunnelChartExportInterface } from '../funnel-chart';
+import { NumberFormatTypes } from '../../helpers/number-formatter/number-formatter';
 
 describe('chartDTO', () => {
   describe('chartConstructPropsDTO', () => {
