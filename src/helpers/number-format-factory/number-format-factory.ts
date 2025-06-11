@@ -1,18 +1,4 @@
-export enum NumberFormatTypes {
-  Number = 'number',
-  NumberFixed = 'number-fixed',
-  NumberMinFixed = 'number-min-fixed',
-  NumberSuffix = 'number-suffix',
-  Currency = 'currency',
-  Percentage = 'percentage',
-}
-
-export interface NumberFormatInterface {
-  digits: number;
-  type: NumberFormatTypes;
-  currencyPrefix?: string;
-  suffix?: string;
-}
+import { NumberFormatInterface, NumberFormatTypes } from '../number-formatter/number-formatter';
 
 export class NumberFormatFactory {
   static currencyFactory = (currencyPrefix?: string, digits?: number): NumberFormatInterface => {
